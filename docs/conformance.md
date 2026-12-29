@@ -6,7 +6,7 @@
 Suite: did not run (38 spec files; `ng test` refuses to start).
 Type check: fails, 4 errors. Build: fails.
 
-Measured at commit 48480ca, in a temporary copy, with Node 26.15.1:
+Measured at commit adbbaf0, in a temporary copy, with Node 26.15.1:
 - `npm ci`: fails with ERESOLVE. `@angular-devkit/build-angular` 21 needs
   `@angular/compiler-cli` 21; the project has 19.
 - With `npm ci --legacy-peer-deps` the install completes, and then:

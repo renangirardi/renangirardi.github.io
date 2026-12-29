@@ -1,7 +1,7 @@
 # Architecture
 
 > The project as it is, documented by Loremaster in `/quest-adopt` on
-> 2026-12-29, from the code at commit 48480ca. It is not the design of the
+> 2026-12-29, from the code at commit adbbaf0. It is not the design of the
 > new site. Modules and their dependencies: `docs/codemap.md`. Tools and
 > commands: `guilds/stack/`. Deviations: `docs/conformance.md`.
 
