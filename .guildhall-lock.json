@@ -3,7 +3,7 @@
   "agentTemplatesVersion": "0.1.28",
   "cliVersion": "0.12.0",
   "questType": "web-app",
-  "stack": "nextjs-vercel",
+  "stack": "custom",
   "installedGuilds": [
     "architecture",
     "security",

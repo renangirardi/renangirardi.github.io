@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pantry Planner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
+<style>
+body{margin:0;background:#030d10}
+a{color:#f6cb45}a:hover{color:#ffe08a}
+a:focus-visible,button:focus-visible{outline:3px solid #f6cb45;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Schibsted Grotesk', system-ui, sans-serif; color: #eaf4f1; background: #030d10; overflow-x: clip">
+<header style="background: #030d10; padding-left: max(5vw, 20px); padding-right: max(5vw, 20px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; padding: 18px 0">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #ffffff; text-decoration: none; font-size: 19px; font-weight: 800"><img src="images/logo.svg" alt="" style="width: 40px; height: 40px">Renan Girardi</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(14px, 2vw, 26px)">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500">Projects</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500">Résumé</a>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500">About</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: 500">Contact</a>
+<button type="button" style="min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px; border: 2px solid #3f8f8a; background: transparent; color: #ffffff; font: inherit; font-size: 15px; font-weight: 700" aria-label="Ver em português">PT</button>
+</nav>
+</div>
+</header><main>
+<section style="background: #0a2227; color: #ffffff; padding-left: max(5vw, 20px); padding-right: max(5vw, 20px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 32px 56px; padding-top: 48px">
+<div style="flex: 1 1 400px; min-width: 0; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 48px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #f6cb45; font-size: 17px; font-weight: 700; text-underline-offset: 4px">All projects</a>
+<h1 style="margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 0.98; font-weight: 900; letter-spacing: -0.03em">Pantry Planner</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; max-width: 44ch">An Android app that makes supermarket trips shorter by sorting the shopping list in the order of the store’s aisles.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px"><li style="padding: 5px 12px; border: 1.5px solid #7fb9ae; border-radius: 6px; font-size: 14px; font-weight: 500; color: #ffffff">React Native</li><li style="padding: 5px 12px; border: 1.5px solid #7fb9ae; border-radius: 6px; font-size: 14px; font-weight: 500; color: #ffffff">Expo</li><li style="padding: 5px 12px; border: 1.5px solid #7fb9ae; border-radius: 6px; font-size: 14px; font-weight: 500; color: #ffffff">TypeScript</li><li style="padding: 5px 12px; border: 1.5px solid #7fb9ae; border-radius: 6px; font-size: 14px; font-weight: 500; color: #ffffff">NativeWind</li></ul>
+<a href="https://github.com/renangirardi/pantry-planner-mobile" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: 8px; background: #f6cb45; color: #061f24; border: 2px solid #f6cb45; font-size: 16px; font-weight: 700; text-decoration: none">View code</a>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; justify-content: center; align-items: flex-start; gap: 24px; height: clamp(380px, 46vw, 560px); overflow: hidden">
+<div style="width: min(50%, 290px); box-sizing: border-box; padding: 9px; border-radius: 34px; background: #05080a; border: 1.5px solid #59696b; "><img src="images/pantry-planner-shopping.png" alt="Shopping list sorted by aisle" style="display: block; width: 100%; border-radius: 25px"></div><div style="width: min(50%, 290px); box-sizing: border-box; padding: 9px; border-radius: 34px; background: #05080a; border: 1.5px solid #59696b; margin-top: 72px"><img src="images/pantry-planner-market.png" alt="Aisles of a market, in order" style="display: block; width: 100%; border-radius: 25px"></div>
+</div>
+</div>
+</section>
+<div style="padding-left: max(5vw, 20px); padding-right: max(5vw, 20px); padding-top: 56px; padding-bottom: 72px"><div style="max-width: 1200px; margin: 0 auto">
+<section style="display: flex; flex-wrap: wrap; gap: 12px 64px; padding: 0 0 36px"><h2 style="flex: 1 1 220px; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">The problem</h2><div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; font-size: 18px">Supermarket trips take longer than they need to when the list ignores the layout of the store. I wanted a list that follows the path I walk.</p></div></section>
+<section style="display: flex; flex-wrap: wrap; gap: 12px 64px; padding: 36px 0; border-top: 1.5px solid #14363b"><h2 style="flex: 1 1 220px; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">My role</h2><div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; font-size: 18px">I designed and built the whole app on my own, from the interface to the data on the device.</p></div></section>
+<section style="display: flex; flex-wrap: wrap; gap: 12px 64px; padding: 36px 0; border-top: 1.5px solid #14363b"><h2 style="flex: 1 1 220px; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">What it does</h2><div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 1.5"><li>Groups the list by aisle, for each market you use</li><li>Follows the trip step by step, with progress and quantities</li><li>Works without a connection</li><li>Exports all data to a file and brings it back</li></ul></div></section>
+<section style="display: flex; flex-wrap: wrap; gap: 12px 64px; padding: 36px 0; border-top: 1.5px solid #14363b"><h2 style="flex: 1 1 220px; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">The hardest part</h2><div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; font-size: 18px">A list often misses an item, a category or a market that does not exist yet. I layered native modals so you can create it on the spot and return to the list where you left it.</p></div></section>
+<section style="display: flex; flex-wrap: wrap; gap: 12px 64px; padding: 36px 0; border-top: 1.5px solid #14363b"><h2 style="flex: 1 1 220px; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800">Where it stands</h2><div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; font-size: 18px">Built for my own shopping first. It is not on the Play Store yet: shared lists come before the release.</p></div></section>
+</div></div>
+<section aria-label="Next project" style="background: #0a2227; padding-left: max(5vw, 20px); padding-right: max(5vw, 20px)"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 48px 0"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 16px">Next project</span><strong style="margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -0.015em">Sticker Story</strong></div><a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: 8px; background: transparent; color: #ffffff; border: 2px solid #7fb9ae; font-size: 16px; font-weight: 700; text-decoration: none">Back to projects</a></div></section>
+</main><footer id="contact" style="background: #020809; color: #ffffff; padding-left: max(5vw, 20px); padding-right: max(5vw, 20px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 40px 48px; padding-top: 88px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 72px">
+<h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance">Want to talk about work or ideas?</h2>
+<a href="https://www.linkedin.com/in/renan-girardi-freitas-6603b01a1/" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 22px; border-radius: 8px; background: #f6cb45; color: #061f24; border: 2px solid #f6cb45; font-size: 16px; font-weight: 700; text-decoration: none">Message me on LinkedIn</a>
+<p style="margin: 24px 0 0; font-size: 15px; color: #a9d8c8">© 2026 Renan Girardi. Porto Alegre, Brazil.</p>
+</div>
+<img src="images/tentacles-footer.svg" alt="" style="flex: 0 1 480px; min-width: 0; width: 100%; max-width: 480px; display: block; opacity: 0.72">
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2106}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

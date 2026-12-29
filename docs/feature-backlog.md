@@ -1,8 +1,8 @@
 # Feature backlog
 
 Candidate features for this Quest, in loose one-to-two-sentence
-form — not full specifications. Written by Herald in Vision Mode
-during `/quest-embark`, and added to by Herald in Feature Brief
+form — not full specifications. Written by Herald in Adopt mode
+during `/quest-adopt`, and added to by Herald in Feature Brief
 Mode whenever `/quest-forge <feature>` forges a feature that
 wasn't already listed here. See the Product/Ideation Guild,
 "Feature backlog format," for the full rule this file follows.
@@ -12,7 +12,97 @@ Each entry: one to two sentences, tagged with a status.
 - **Status values**: `planned` (not yet forged) | `in-progress`
   (a `/quest-forge` invocation is under way) | `done`
   (implemented, tested, and reviewed).
+- **`(pre-existing)`**: found in the code at adoption, with no Feature Brief. Here `done` means
+  the capability exists, not that it was tested or reviewed in this flow.
+
+Approved texts: `docs/approved/site-texts.md`. Approved design: `docs/approved/design/`.
+The order below is a suggestion; Renan chooses what to forge next.
 
 ## Entries
 
-(none yet — populated by `/quest-embark`)
+### Existing
+
+- **home-page** — `done` (pre-existing). Welcome, short introduction, AI section, and a summary of
+  experience and education.
+- **site-navigation** — `done` (pre-existing). Header with a mobile menu, and a footer with a
+  LinkedIn link.
+- **about-story** — `done` (pre-existing). Personal story and interests, with photos.
+- **cthulhu-gallery** — `done` (pre-existing). AI-made Cthulhu images that open enlarged, with a
+  link to the Instagram account.
+- **cv-summary** — `done` (pre-existing). Objectives, professional summary, and skill bars with
+  percentages.
+- **cv-experience** — `done` (pre-existing). List of jobs with description and skills.
+- **cv-education** — `done` (pre-existing). Degrees, and certificates sortable by year, name or
+  institution.
+- **project-list** — `done` (pre-existing). Grid of projects with summary and technologies.
+- **project-details** — `done` (pre-existing). One page per project with description, image slider,
+  features and technologies.
+- **contact-page** — `done` (pre-existing). Page with the LinkedIn profile badge.
+
+### Planned: groundwork
+
+- **clean-clone-build** — `planned`. Align the Angular package versions and repair outdated tests,
+  so that install, build and tests run without special flags.
+- **content-in-repository** — `planned`. Move experience, education, certificates, projects and
+  gallery data from the Gists into the repository. A clean clone cannot build until this is done.
+- **direct-links** — `planned`. Half-built: the pages have addresses, but opening an inner one
+  directly returns 404 on GitHub Pages. Every inner page should open from its own link.
+- **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
+  page with a way back instead of an empty or broken one.
+- **bilingual-site** — `planned`. English at the main address and Portuguese under `/pt`, with the
+  mechanism that later entries use to supply their texts in both languages.
+- **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu
+  illustration style, shared by all pages. Replaces the current colors and logo.
+
+### Planned: every page
+
+- **site-header** — `planned`. New top bar with links to Projects, Résumé, About and the contact
+  footer, plus the language button. Replaces the current header and mobile menu.
+- **contact-footer** — `planned`. Footer on every page inviting visitors to message Renan on
+  LinkedIn. Replaces the current footer, and removes the contact page and its LinkedIn badge.
+
+### Planned: Home
+
+- **home-opening** — `planned`. Name, title, short introduction, Cthulhu illustration and a button
+  to the projects. Replaces the current welcome banner and its image slider.
+- **home-projects** — `planned`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
+  Sticker Story. Replaces a half-built section that is switched off and holds sample content.
+- **home-approach** — `planned`. Portrait and two short texts: business background, and working
+  with AI agents. Replaces the current introduction and AI sections.
+- **home-experience** — `planned`. Short list of jobs, periods and companies. Replaces the current
+  experience and education summary.
+
+### Planned: Projects
+
+- **projects-page** — `planned`. All six items, the Dell work and five projects, with a link to
+  each page. Replaces the current project grid.
+- **project-page** — `planned`. Short case format (problem, role, what was done, hardest part,
+  result), first used for Pantry Planner, which has a design. Replaces the current details page.
+- **project-code-links** — `planned`. Half-built: the data has a links field, but the page shows
+  an empty block. Show the code link where the repository is public; none for Dell, Sticker Story
+  or the Storva app.
+- **dell-page** — `planned`. Dell work in the case format, with no internal screens or data.
+- **guildhall-page** — `planned`. Guildhall in the case format.
+- **storva-page** — `planned`. Storva in the case format.
+- **sticker-story-page** — `planned`. Sticker Story in the case format.
+- **this-site-page** — `planned`. This site in the case format.
+
+### Planned: Résumé
+
+- **resume-summary** — `planned`. New professional summary as Senior Fullstack Engineer. Replaces
+  the current objectives and summary texts.
+- **resume-experience** — `planned`. Updated job list, adding the current senior role at Dell and
+  the Decision IT job, which the current site lacks.
+- **resume-skills** — `planned`. Technologies in groups, without percentages. Replaces the skill
+  bars.
+- **resume-certificates** — `planned`. Degrees kept, a few certificates highlighted and the rest
+  behind "see all". Replaces the current sortable list.
+- **resume-pdf** — `planned`. Résumé download in English and Portuguese, without an e-mail
+  address, from Home and Résumé.
+
+### Planned: About
+
+- **about-page** — `planned`. Short text about Renan and his interests. Replaces the current,
+  longer story.
+- **about-gallery** — `planned`. The Cthulhu gallery and Instagram link, kept and adapted to the
+  new look.
