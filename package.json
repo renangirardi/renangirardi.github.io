@@ -30,7 +30,7 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.3.2",
+    "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
     "@eslint/css": "^0.10.0",
@@ -38,6 +38,7 @@
     "@types/jasmine": "~5.1.0",
     "eslint": "^10.0.0",
     "globals": "^16.3.0",
+    "istanbul-lib-instrument": "^6.0.0",
     "jasmine-core": "~5.4.0",
     "jiti": "^2.5.1",
     "karma": "~6.4.0",
