@@ -6,6 +6,10 @@
 /out-tsc
 /bazel-out
 
+# Environment files: never committed. .env.example holds names only.
+.env*
+!.env.example
+
 # Node
 /node_modules
 npm-debug.log

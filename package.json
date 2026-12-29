@@ -9,7 +9,10 @@
     "test": "ng test",
     "test:coverage": "ng test --code-coverage",
     "deploy": "npx angular-cli-ghpages --dir=dist/angular-site/browser",
-    "check-code": "eslint ."
+    "check-code": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
+    "format:check": "prettier --check .",
+    "audit:deps": "npm audit --audit-level=high"
   },
   "private": true,
   "dependencies": {
