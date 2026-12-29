@@ -11,6 +11,7 @@ describe('FadeInDirective', () => {
   class MockIntersectionObserver implements IntersectionObserver {
     public root: Element | Document | null = null;
     public rootMargin: string = '';
+    public scrollMargin: string = '';
     public thresholds: ReadonlyArray<number> = [];
     constructor(
       public callback: IntersectionObserverCallback,

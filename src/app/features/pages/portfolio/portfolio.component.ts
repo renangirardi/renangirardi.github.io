@@ -41,7 +41,7 @@ export class PortfolioComponent {
     this.router.navigate(['portfolio/portfolio-item', item.route]);
   }
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onResize() {
     this.checkViewport();
   }

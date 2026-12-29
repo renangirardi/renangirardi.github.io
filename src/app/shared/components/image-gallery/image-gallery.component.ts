@@ -24,7 +24,7 @@ export class ImageGalleryComponent {
 
   imageGalleryItems: ImageGalleryItem[] = [];
 
-  @HostListener('document:keydown.escape', ['$event'])
+  @HostListener('document:keydown.escape')
   onEscKey() {
     this.closeModal();
   }
