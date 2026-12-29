@@ -9,6 +9,8 @@ describe('EducationService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(EducationService);
+    service.educationUrl = 'https://example.invalid/education.json';
+    service.certificatesUrl = 'https://example.invalid/certificates.json';
 
     // Mock global fetch
     spyOn(window, 'fetch').and.callFake((input: RequestInfo | URL) => {

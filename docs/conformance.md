@@ -68,12 +68,11 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
    technical reason recorded. ADR 0001.
 2. The services in `src/app/core/services/` import the Gists module, which
    is not in the repository (the 4 errors in "Before"). Covered by
-   `content-in-repository`. `image-gallery.service.spec.ts` calls methods
-   its service does not have, and `cv-experience.component.spec.ts` fakes
-   a promise with a list. Covered by `test-suite-repair`.
+   `content-in-repository`. `test-suite-repair` repaired the two specs that
+   did not compile.
    Type errors never go into the violation baseline.
 3. There is no type-check script. Adding one needs no new package. It fails
-   until row 2 is done.
+   on a clean clone until row 2 is done.
    Artificer added `npm run typecheck`, as decided in row 3.
 4. The type check runs nowhere automatically. A CI job can only pass after
    `clean-clone-build` and `content-in-repository`, so it comes after them.
@@ -113,8 +112,8 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     measured). `high`/`critical` are in the backlog by choice, and still block `/quest-ship`.
 17. The deploy command downloads whatever version of `angular-cli-ghpages`
     is current and runs it. To settle with row 11.
-18. The tests do not start, so there is no coverage to set a floor from.
-    After `clean-clone-build`.
+18. No threshold is set. `test-suite-repair` got the tests running; the
+    floor comes later, with CI.
 19. Tests ran in a fixed order (`random: false`), which can hide shared
     state. `test-suite-repair` set `random: true` in `karma.conf.js`.
 20. Type check, tests and build cannot pass on a clean clone yet. Install,
@@ -123,8 +122,8 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     Proposed: one CI pull request, with row 4.
 21. A `commit-msg` hook would work today with no package. It needs a git
     setting on each clone, and rejects commit messages that are not
-    Conventional Commits. A `pre-push` hook that runs the tests would stop
-    every push until the suite passes (`test-suite-repair`).
+    Conventional Commits. A `pre-push` hook that runs the tests would pass
+    only where the local Gists module exists (`test-suite-repair`).
 22. Commits up to and including this adoption mostly do not follow
     the format. History is not rewritten for that; new commits follow it.
 23. `gitleaks` is not installed and there is no CI job. A text search of the
@@ -140,7 +139,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 29. `visual-identity`, `resume-certificates`. Includes reduced motion.
 31. `contact-footer` (script), `content-in-repository`, `visual-identity` (fonts).
 32. `content-in-repository`, `about-gallery`, `contact-footer`, `home-opening`.
-33. `test-suite-repair` (tests that use the network), `content-in-repository`.
+33. `content-in-repository`. `test-suite-repair` took the tests off the network.
 34. `home-projects`, `content-in-repository` (unused component and images).
 35. `clean-clone-build` (3 packages), `resume-skills` (whole icon library).
 36. Comments: `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).

@@ -33,8 +33,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 
 ### Type check
 - `npm run typecheck` runs `tsc --noEmit` on `tsconfig.app.json` and then
-  on `tsconfig.spec.json`. With the local Gists module the first passes and
-  the second fails on two specs (`docs/conformance.md`, row 2). The second
+  on `tsconfig.spec.json`. With the local Gists module both pass. The second
   config runs only once the first passes.
 - `tsc` does not read Angular templates. Only `npm run build` checks them,
   so a green `tsc` alone does not mean the types are right.
@@ -47,7 +46,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 | `/components` | `src/app/shared/components/`, `src/app/features/components/` |
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
 | UI behavior | `src/app/core/directives/` |
-| `/testing` | does not exist; create it only when suites share helpers |
+| `/testing` | `src/testing/`: test entry point, network guard, fakes |
 
 Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 

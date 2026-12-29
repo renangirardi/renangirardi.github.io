@@ -5,6 +5,7 @@ import { CvEducationComponent } from './cv-education.component';
 import { EducationService } from '../../../../core/services/education.service';
 import { Education } from '../../../../core/models/education';
 import { Certificate } from '../../../../core/models/certificate';
+import { deferred } from '../../../../../testing/deferred';
 
 // mock data
 const mockEducationItems: Education[] = [
@@ -38,10 +39,10 @@ const mockCertificates: Certificate[] = [
 
 class MockEducationService {
   getEducationItems() {
-    return mockEducationItems;
+    return Promise.resolve(mockEducationItems);
   }
   getCertificates() {
-    return [...mockCertificates]; // clone
+    return Promise.resolve([...mockCertificates]); // clone
   }
 }
 
@@ -59,6 +60,8 @@ describe('CvEducationComponent', () => {
 
     fixture = TestBed.createComponent(CvEducationComponent);
     component = fixture.componentInstance;
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
   });
 
@@ -86,9 +89,9 @@ describe('CvEducationComponent', () => {
     expect(certs.length).toBe(mockCertificates.length);
   });
 
-  it('should sort certificates by name', () => {
+  it('should sort certificates by name', async () => {
     const event = { target: { value: 'name' } } as unknown as Event;
-    component.sortCertificates(event);
+    await component.sortCertificates(event);
 
     const sorted = [...mockCertificates].sort((a, b) =>
       a.name.localeCompare(b.name),
@@ -98,9 +101,9 @@ describe('CvEducationComponent', () => {
     );
   });
 
-  it('should sort certificates by year (desc)', () => {
+  it('should sort certificates by year (desc)', async () => {
     const event = { target: { value: 'year' } } as unknown as Event;
-    component.sortCertificates(event);
+    await component.sortCertificates(event);
 
     const sorted = [...mockCertificates].sort((a, b) => b.year - a.year);
     expect(component.sortedCertificates.map((c) => c.year)).toEqual(
@@ -108,9 +111,9 @@ describe('CvEducationComponent', () => {
     );
   });
 
-  it('should sort certificates by institution', () => {
+  it('should sort certificates by institution', async () => {
     const event = { target: { value: 'institution' } } as unknown as Event;
-    component.sortCertificates(event);
+    await component.sortCertificates(event);
 
     const sorted = [...mockCertificates].sort((a, b) =>
       a.institution.localeCompare(b.institution),
@@ -118,5 +121,38 @@ describe('CvEducationComponent', () => {
     expect(component.sortedCertificates.map((c) => c.institution)).toEqual(
       sorted.map((c) => c.institution),
     );
+  });
+});
+
+describe('CvEducationComponent when the data arrives', () => {
+  it('shows the education item and the certificate without a manual change detection', async () => {
+    const educations = deferred<Education[]>();
+    const certificates = deferred<Certificate[]>();
+    await TestBed.configureTestingModule({
+      imports: [CvEducationComponent],
+      providers: [
+        {
+          provide: EducationService,
+          useValue: {
+            getEducationItems: () => educations.promise,
+            getCertificates: () => certificates.promise,
+          },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CvEducationComponent);
+    fixture.autoDetectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('app-cv-education-item')).toBeNull();
+    expect(page.querySelector('app-cv-education-certificate')).toBeNull();
+
+    educations.resolve([mockEducationItems[0]]);
+    certificates.resolve([mockCertificates[0]]);
+    await fixture.whenStable();
+
+    expect(page.querySelector('.cv__course')?.textContent).toBe('CS');
+    expect(
+      page.querySelector('.cv-education-certificate__title')?.textContent,
+    ).toBe('Angular Basics');
   });
 });

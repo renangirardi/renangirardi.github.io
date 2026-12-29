@@ -61,9 +61,9 @@ npm run test:coverage
 
 - `npm start`: local development server (fails today)
 - `npm run build`: production build (fails today)
-- `npm test`, `npm run test:coverage`: unit tests, with coverage (do not start today)
+- `npm test`, `npm run test:coverage`: unit tests, with coverage (fail on a clean clone)
 - `npm run check-code`: ESLint
-- `npm run typecheck`: TypeScript type check (fails today)
+- `npm run typecheck`: TypeScript type check (fails on a clean clone)
 - `npm run format:check`: Prettier check (fails today)
 - `npm run audit:deps`: dependency audit (fails today)
 - `npm run deploy`: publishes the last build to GitHub Pages

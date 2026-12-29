@@ -4,12 +4,15 @@ import { RouterModule } from '@angular/router';
 
 import { CvComponent } from './cv.component';
 import { NextPageComponent } from '../../components/next-page/next-page.component';
+import { fakeFetch } from '../../../../testing/fake-fetch';
 
 describe('CvComponent', () => {
   let component: CvComponent;
   let fixture: ComponentFixture<CvComponent>;
 
   beforeEach(async () => {
+    fakeFetch([]);
+
     await TestBed.configureTestingModule({
       imports: [CvComponent, RouterModule.forRoot([])],
     }).compileComponents();
@@ -26,7 +29,8 @@ describe('CvComponent', () => {
   it('should render InnerBannerComponent with title "Curriculum vitæ"', () => {
     const innerBanner = fixture.debugElement.query(By.css('app-inner-banner'));
     expect(innerBanner).toBeTruthy();
-    expect(innerBanner.attributes['ng-reflect-title']).toBe('Curriculum vitæ');
+    const heading = fixture.nativeElement.querySelector('h1');
+    expect(heading?.textContent?.trim()).toBe('Curriculum vitæ');
   });
 
   it('should render CvSummaryComponent', () => {
