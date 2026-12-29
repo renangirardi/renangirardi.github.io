@@ -43,7 +43,7 @@ The order below is a suggestion; Renan chooses what to forge next.
 
 The first three entries share one branch, in this order, and one pull request when all are done.
 
-- **test-suite-repair** — `in-progress`. Match the build tools to Angular 19 and repair the tests,
+- **test-suite-repair** — `done`. Match the build tools to Angular 19 and repair the tests,
   so that the whole suite passes without the network before the framework is updated.
 - **clean-clone-build** — `planned`. Move the framework and build tools to Angular 22, one major
   version at a time with the suite green at each, so that install, build and tests need no flags.
@@ -52,6 +52,7 @@ The first three entries share one branch, in this order, and one pull request wh
   - Drop the unused `['$event']` in `portfolio.component.ts` and `image-gallery.component.ts`, and
     add `scrollMargin` to the fake in `fade-in.directive.spec.ts`; the newer versions need both.
   - Remove `@angular/animations`, `forms` and `platform-browser-dynamic`; `karma-coverage` to ~2.2.
+    `src/testing/test-main.ts` imports `platform-browser-dynamic`: change it in the same step.
   - As the last step, use `@angular/build` instead of `build-angular`; if it fails, keep the old.
   - Node: `engines` with Angular 22's range (`^22.22.3 || ^24.15.0 || >=26`), `.nvmrc` 26.15.1.
   - Measure `npm audit` again: no finding in shipped packages, none `high` or `critical`.
@@ -61,6 +62,8 @@ The first three entries share one branch, in this order, and one pull request wh
   Then remove `inner-wip-content` and unused images, once their references are visible.
   Tests on the real content, taken out of `test-suite-repair`: a Dell entry that lists Angular,
   unique job titles, a skill and a description in every job, and 12 gallery images with alt text.
+  Known defect (read in the code, not tested): in the experience, education and portfolio services,
+  a response with an invalid body rejects instead of giving an empty list.
 - **direct-links** — `planned`. Half-built: the pages have addresses, but opening an inner one
   directly returns 404 on GitHub Pages. Every inner page should open from its own link, and the old
   addresses, including `/portfolio/portfolio-item/...`, should lead to the new pages.
@@ -97,6 +100,7 @@ The first three entries share one branch, in this order, and one pull request wh
   each page. Replaces the current project grid.
 - **project-page** — `planned`. Short case format (problem, role, what was done, hardest part,
   result), first used for Pantry Planner, which has a design. Replaces the current details page.
+  Known defect: with two images, the slider shows both and marks no dot until the first click.
 - **project-code-links** — `planned`. Half-built: the data has a links field, but the page shows
   an empty block. Show the code link where the repository is public; none for Dell, Sticker Story
   or the Storva app.

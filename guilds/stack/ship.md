@@ -14,16 +14,16 @@ the step numbers of the Ops/Infra Guild:
 |---|---|---|
 | 1. Branch name | none | **Missing** |
 | 2. Commit message | none | **Missing** |
-| 3. Install | `npm ci` | fails until `clean-clone-build` |
+| 3. Install | `npm ci` | passes |
 | 4. Lint, size limits | `npm run check-code` | passes |
 | 4. Module boundaries | none | **Missing** |
 | 4. Markdown size | the `guildhall` line below | passes |
 | 5. Format check | `npm run format:check` | fails, row 12 |
-| 6. Type check | `npm run typecheck` | fails, rows 2 and 3 |
-| 7. Tests, coverage | `npm run test:coverage`, options in `test.md` | does not start |
+| 6. Type check | `npm run typecheck` | fails on a clean clone, row 2 |
+| 7. Tests, coverage | `npm run test:coverage` (see `test.md`) | fails on a clean clone, row 2 |
 | 8. Secret scan | none (`gitleaks`) | **Missing** |
 | 9. Dependency audit | `npm run audit:deps` | fails, row 16 |
-| 10. Build | `npm run build` | fails |
+| 10. Build | `npm run build` | fails on a clean clone, row 2 |
 | 11. Accessibility audit | none; see `ui.md` | **Missing** |
 
 Markdown size: `npx --yes github:renangirardi/guildhall#v0.12.0 check .`
@@ -31,8 +31,8 @@ Markdown size: `npx --yes github:renangirardi/guildhall#v0.12.0 check .`
 - The build (step 10) is also what checks the types in Angular templates.
 - Git hooks (`commit-msg`, `pre-push`): none. **Missing**.
 - Proposed order: `clean-clone-build` and `content-in-repository` first.
-  Before them, steps 3, 6, 7 and 10 can only fail, and a pre-push hook that
-  runs the tests would stop every push.
+  Before the second, steps 6, 7 and 10 can only fail in CI, and a pre-push hook
+  that runs the tests would pass only where the local Gists module exists.
 
 ## Host
 GitHub Pages, at the repository's own address, with `/` as base path.
@@ -90,6 +90,6 @@ Only after the developer confirms (Ops/Infra Guild, "Rollback").
 3. Repeat the dependency audit and the secret scan on that commit.
 4. Follow with a revert commit on `main`.
 
-Commits before `clean-clone-build` cannot be rebuilt this way. For those,
+Commits before `content-in-repository` cannot be rebuilt this way. For those,
 the previous state of the `gh-pages` branch would have to be published
 again; the exact steps are (to confirm).

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-29T19:50:49Z",
+  "updatedAt": "2026-12-29T20:38:40Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -17,7 +17,8 @@
     {
       "slug": "test-suite-repair",
       "brief": "docs/features/test-suite-repair.md",
-      "status": "in-progress",
+      "status": "done",
+      "note": "Warden: 5 non-blocking findings. The developer accepted 3 and 5 as-is, and had 1, 2, 4 and the file count of conformance row 12 fixed as text and one comment by the orchestrator, without the fix cycle or a new review. That departs from the Guild and was approved on 2026-12-29.",
       "forgedAt": "2026-12-29T18:48:39Z",
       "baseline": {
         "recordedAt": "2026-12-29T18:48:39Z",
@@ -30,7 +31,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "pending", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

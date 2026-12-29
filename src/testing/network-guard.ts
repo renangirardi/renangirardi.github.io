@@ -2,7 +2,9 @@
 // that calls `fetch` without a fake, or adds a script from another host to the
 // page, even when the code under test catches the error. Both are blocked.
 // Not covered: XMLHttpRequest, images, styles, fonts, iframes, WebSocket,
-// sendBeacon, and a request made after the last test of the run.
+// sendBeacon, and a request made after the last test of the run. Nor a script
+// added with ShadowRoot.append, Range.insertNode, document.write, setAttributeNS,
+// or before/after/replaceWith on a text node.
 import { recordViolation, takeViolations } from './network-violations';
 
 type Method = (this: Node, ...args: unknown[]) => unknown;

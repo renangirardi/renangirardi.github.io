@@ -43,7 +43,8 @@
   fake service) and stop scripts from other hosts from being added. The
   guard fails a test on an unfaked `fetch` or a foreign script, even when the
   code catches the error. It does not watch XMLHttpRequest, images, styles,
-  fonts, iframes, WebSocket or `sendBeacon`, or anything after the last test.
+  fonts, iframes, WebSocket or `sendBeacon`, a few rare ways of adding a script
+  (listed in `network-guard.ts`), or anything after the last test.
 
 ## Coverage
 - `/lib` here is `src/app/core/utils/`: at least 80% of lines.
