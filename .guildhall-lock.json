@@ -1,0 +1,35 @@
+{
+  "guildhallVersion": "0.1.57",
+  "agentTemplatesVersion": "0.1.28",
+  "cliVersion": "0.12.0",
+  "questType": "web-app",
+  "stack": "nextjs-vercel",
+  "installedGuilds": [
+    "architecture",
+    "security",
+    "code-style",
+    "testing-qa",
+    "ops-infra",
+    "data",
+    "monitoring",
+    "ai-agents",
+    "ux-frontend",
+    "documentation",
+    "product-ideation"
+  ],
+  "installedAgents": [
+    "herald",
+    "loremaster",
+    "artificer",
+    "sentinel",
+    "warden",
+    "quartermaster",
+    "scribe"
+  ],
+  "installedSkills": [
+    "quest-adopt",
+    "quest-embark",
+    "quest-forge",
+    "quest-ship"
+  ]
+}

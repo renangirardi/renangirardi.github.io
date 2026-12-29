@@ -1,0 +1,26 @@
+# Guild proposals
+
+Candidate Guild rules found while building this Quest: a decision
+that would apply the same way to five unrelated Quests. Rules:
+`guilds/ai-agents/proposals-and-gaps.md`, "How the two logs are
+stored" and "Logging a `guild-proposals/` entry".
+
+- One file per entry, `YYYY-MM-DD-short-title.md`, at most 80 lines.
+- Add its line under "Open entries" in the same step.
+- Resolved entries move to `archive/` and leave the index.
+
+Entry format:
+
+    ## Proposal: <title>
+
+    **Guild**: <affected Guild>
+    **Context**: <what prompted it>
+    **Proposed rule**: <the rule itself>
+    **Evidence**: <Quest and date>
+    **Generalization test**: <why it applies to other Quests>
+    **Status**: open
+
+## Open entries
+
+Format: `- [Title](file.md) — <Guild> — <Quest, date>`
+
