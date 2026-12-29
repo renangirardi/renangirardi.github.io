@@ -7,22 +7,22 @@
 > file confirms or no run has shown to work here.
 
 ## CI commands
-There is no CI: the repository has no `.github/` folder. **Missing**. By the
-step numbers of the Ops/Infra Guild:
+There is no CI: `.github/` holds only the Dependabot config. **Missing**. By
+the step numbers of the Ops/Infra Guild:
 
 | Step | Command here | State |
 |---|---|---|
 | 1. Branch name | none | **Missing** |
 | 2. Commit message | none | **Missing** |
 | 3. Install | `npm ci` | fails until `clean-clone-build` |
-| 4. Lint | `npm run check-code` | passes |
+| 4. Lint, size limits | `npm run check-code` | passes |
 | 4. Module boundaries | none | **Missing** |
-| 4. Markdown size | the `guildhall` line below | not run by Loremaster |
-| 5. Format check | none; Prettier is installed | **Missing** |
-| 6. Type check | no script; see `build.md`, "Type check" | **Missing** |
+| 4. Markdown size | the `guildhall` line below | passes |
+| 5. Format check | `npm run format:check` | fails, row 12 |
+| 6. Type check | `npm run typecheck` | fails, rows 2 and 3 |
 | 7. Tests, coverage | `npm run test:coverage`, options in `test.md` | does not start |
 | 8. Secret scan | none (`gitleaks`) | **Missing** |
-| 9. Dependency audit | `npm audit --audit-level=high` (to confirm) | not in a script |
+| 9. Dependency audit | `npm run audit:deps` | fails, row 16 |
 | 10. Build | `npm run build` | fails |
 | 11. Accessibility audit | none; see `ui.md` | **Missing** |
 
@@ -73,9 +73,7 @@ row 11):
   that is on `main`, built just before, and note which commit it was.
 
 ## Environment variables
-None, in the build or at runtime, and no secrets. `.env.example` does not
-exist. **Missing**: the Ops/Infra Guild asks for one in every Quest, even if
-it only says that there are no variables.
+None, in the build or at runtime, and no secrets. `.env.example` says so.
 
 ## Logs, metrics and alerts
 - Runtime logs and metrics: none available. Errors in the visitor's browser

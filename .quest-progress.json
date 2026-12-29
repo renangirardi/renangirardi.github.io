@@ -1,14 +1,14 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-29T18:11:35Z",
+  "updatedAt": "2026-12-29T18:24:58Z",
   "foundation": {
     "origin": "adopt",
     "status": "in-progress",
     "steps": {
       "herald": { "status": "done", "checkpoint": "approved" },
       "loremaster": { "status": "done", "checkpoint": "approved" },
-      "artificer": { "status": "pending", "checkpoint": "pending" },
+      "artificer": { "status": "done", "checkpoint": "approved" },
       "warden": { "status": "pending", "checkpoint": "pending" }
     }
   },

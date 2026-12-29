@@ -23,15 +23,16 @@ No extra files. The other profile files are `test.md`, `ship.md` and
   Node versions it requires are (to confirm) when forging. This section is
   updated when it is done.
 - Node: the build tools installed today (21) accept `^20.19.0 || ^22.12.0 || >=24.0.0`.
-  `package.json` pins no version. **Missing**.
+  `package.json` pins no version. **Missing**: chosen with Angular 22, in
+  `clean-clone-build`.
 - TypeScript runs with `strict`, and Angular with `strictTemplates`
   (`tsconfig.json`). Neither is ever turned off.
 - Commands: `npm start` (local server), `npm run build` (production).
 
 ### Type check
-- No script exists. **Missing**. Proposed: a `typecheck` script running
-  `tsc --noEmit -p tsconfig.app.json`, the command measured at adoption,
-  and the same for `tsconfig.spec.json` (to confirm).
+- `npm run typecheck` runs `tsc --noEmit` on `tsconfig.app.json` and then
+  on `tsconfig.spec.json`. It fails today (`docs/conformance.md`, rows 2
+  and 3); the second config runs only once the first passes.
 - `tsc` does not read Angular templates. Only `npm run build` checks them,
   so a green `tsc` alone does not mean the types are right.
 
@@ -65,19 +66,19 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 - **ESLint** 10, config in `eslint.config.mts`: the recommended presets of
   `@eslint/js`, `typescript-eslint` and `@eslint/css`. Command:
   `npm run check-code`. It passes.
-- It does not check, and the Guilds ask for:
-  - file and function size (`max-lines` 300, `max-lines-per-function` 50,
-    blank lines and comments not counted, test files exempt from the second).
-    **Missing**; both rules come with ESLint, so no package is needed;
-  - Angular templates. **Missing**. Proposed: `angular-eslint`
-    (to confirm), in the version that matches Angular 22.
-- **Prettier** 3.6.2 is installed. **Missing**: its config file,
-  `.prettierignore`, and a check script. The values are chosen at
-  Artificer's Checkpoint; `.editorconfig` already asks for 2 spaces and, in
-  TypeScript, single quotes.
-- The current ESLint presets were not checked for conflicts with Prettier.
-  `eslint-config-prettier` is not installed; whether it is needed is
-  (to confirm).
+- Size limits, in the JavaScript and TypeScript files: `max-lines` 300 and
+  `max-lines-per-function` 50, blank lines and comments not counted; test
+  files are exempt from the second. No file breaks them, so there is no
+  violation baseline. CSS and HTML files are not measured.
+- It does not check Angular templates. **Missing**. Proposed:
+  `angular-eslint` (to confirm), in the version that matches Angular 22.
+- **Prettier** 3.6.2: config in `.prettierrc.json` (its defaults, with
+  single quotes in `*.ts`), ignored paths in `.prettierignore`. Command:
+  `npm run format:check`. It fails: the code was not written with it
+  (`docs/conformance.md`, row 12). Line endings are not checked
+  (`endOfLine: auto`), because git may check files out with CRLF.
+- The enabled ESLint presets have no formatting rules, so
+  `eslint-config-prettier` is not needed.
 - Generated and ignored by ESLint: `dist/`, `.angular/`, `coverage/`.
 
 ## Naming
@@ -108,4 +109,8 @@ See `docs/architecture.md`, "Persistence".
 - Content fetched from outside is not validated today. Zod, the Guild's
   default, is not a dependency of this project (it is in the lock file only
   through another package).
-- **Missing**: `.env*` in `.gitignore`, secret scan, Dependabot.
+- `.gitignore` ignores `.env*` except `.env.example`.
+- Dependencies: `npm run audit:deps` (fails on `high` or `critical`), and
+  Dependabot in `.github/dependabot.yml`, which leaves new major and minor
+  versions of Angular and TypeScript to `clean-clone-build`.
+- **Missing**: secret scan.
