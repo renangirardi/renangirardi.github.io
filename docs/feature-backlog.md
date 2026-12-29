@@ -45,18 +45,10 @@ The first three entries share one branch, in this order, and one pull request wh
 
 - **test-suite-repair** — `done`. Match the build tools to Angular 19 and repair the tests,
   so that the whole suite passes without the network before the framework is updated.
-- **clean-clone-build** — `planned`. Move the framework and build tools to Angular 22, one major
+- **clean-clone-build** — `in-progress`. Move the framework and build tools to Angular 22, one major
   version at a time with the suite green at each, so that install, build and tests need no flags.
-  The site looks and behaves as today. Decided on 2026-12-29:
-  - Keep `zone.js` and the eager change detection strategy.
-  - Drop the unused `['$event']` in `portfolio.component.ts` and `image-gallery.component.ts`, and
-    add `scrollMargin` to the fake in `fade-in.directive.spec.ts`; the newer versions need both.
-  - Remove `@angular/animations`, `forms` and `platform-browser-dynamic`; `karma-coverage` to ~2.2.
-    `src/testing/test-main.ts` imports `platform-browser-dynamic`: change it in the same step.
-  - As the last step, use `@angular/build` instead of `build-angular`; if it fails, keep the old.
-  - Node: `engines` with Angular 22's range (`^22.22.3 || ^24.15.0 || >=26`), `.nvmrc` 26.15.1.
-  - Measure `npm audit` again: no finding in shipped packages, none `high` or `critical`.
-  - Remove the Dependabot rules that hold Angular and TypeScript back; update the stack documents.
+  The site looks and behaves as today. Decisions of 2026-12-29 and detail:
+  `docs/features/clean-clone-build.md`.
 - **content-in-repository** — `planned`. Move experience, education, certificates, projects and
   gallery data from the Gists into the repository; a clean clone cannot build until this is done.
   Then remove `inner-wip-content` and unused images, once their references are visible.
