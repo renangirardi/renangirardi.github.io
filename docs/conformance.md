@@ -70,7 +70,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
    is not in the repository (the 4 errors in "Before"). Covered by
    `content-in-repository`. `image-gallery.service.spec.ts` calls methods
    its service does not have, and `cv-experience.component.spec.ts` fakes
-   a promise with a list. Covered by `clean-clone-build`.
+   a promise with a list. Covered by `test-suite-repair`.
    Type errors never go into the violation baseline.
 3. There is no type-check script. Adding one needs no new package. It fails
    until row 2 is done.
@@ -119,7 +119,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 18. The tests do not start, so there is no coverage to set a floor from.
     After `clean-clone-build`.
 19. Tests run in a fixed order (`random: false`), which can hide shared
-    state. After `clean-clone-build`.
+    state. Covered by `test-suite-repair`.
 20. Install, type check, tests and build cannot pass yet. Lint, the markdown
     size check, a secret scan and the commit and branch checks could run in
     CI today; lint needs an install, so it cannot until `npm ci` works.
@@ -143,7 +143,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 29. `visual-identity`, `resume-certificates`. Includes reduced motion.
 31. `contact-footer` (script), `content-in-repository`, `visual-identity` (fonts).
 32. `content-in-repository`, `about-gallery`, `contact-footer`, `home-opening`.
-33. `clean-clone-build`, `content-in-repository` (tests that use the network).
+33. `test-suite-repair` (tests that use the network), `content-in-repository`.
 34. `home-projects`, `content-in-repository` (unused component and images).
 35. `clean-clone-build` (3 packages), `resume-skills` (whole icon library).
 36. Comments: `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).

@@ -7,6 +7,3 @@ for the required sections (Title, Context, Scope, Out of scope,
 Acceptance criteria, Edge cases, Open questions / assumptions),
 and `docs/feature-backlog.md` for the loose, pre-detail list of
 candidate features this directory expands on one at a time.
-
-This directory has no Feature Briefs yet — nothing here until the
-first `/quest-forge` invocation.
