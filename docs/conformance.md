@@ -79,8 +79,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
    `clean-clone-build` and `content-in-repository`, so it comes after them.
 5. No tool checks that pure logic does not import from the UI, or that
    there are no circular imports. Reading the imports found no violation.
-   Adding a package before `clean-clone-build` would need the install flag
-   that entry removes, so it comes after it.
+   A tool would be a new package: it comes after `clean-clone-build`.
 6. Logic inside components, each covered by the entry that replaces it:
    - `cv-education.component.ts`, certificate order: `resume-certificates`
    - `image-gallery.component.ts`, which images to show: `about-gallery`
@@ -108,26 +107,24 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     `clean-clone-build`, in the version that matches Angular 22.
 15. No Node version is pinned. The version to pin depends on Angular 22, so
     it is set in the same pull request as `clean-clone-build`.
-16. `npm audit`, 2026-12-29: 77 findings (2 low, 32 moderate, 32 high, 11
-    critical). In the published packages: 4 high (`@angular/core`, `common`,
-    `compiler`, `router`), 4 moderate, 0 critical. `clean-clone-build` is
-    expected to clear most of them (not measured). `high` and `critical`
-    were sent to the backlog by the developer's explicit choice, and keep
-    blocking `/quest-ship`.
+16. `npm audit`, 2026-12-29: 77 findings at adoption, 83 after `test-suite-repair` (3 low,
+    36 moderate, 34 high, 10 critical). Published packages, both times: 4 high (`@angular/core`,
+    `common`, `compiler`, `router`), 4 moderate. `clean-clone-build` should clear most (not
+    measured). `high`/`critical` are in the backlog by choice, and still block `/quest-ship`.
 17. The deploy command downloads whatever version of `angular-cli-ghpages`
     is current and runs it. To settle with row 11.
 18. The tests do not start, so there is no coverage to set a floor from.
     After `clean-clone-build`.
-19. Tests run in a fixed order (`random: false`), which can hide shared
-    state. Covered by `test-suite-repair`.
-20. Install, type check, tests and build cannot pass yet. Lint, the markdown
-    size check, a secret scan and the commit and branch checks could run in
-    CI today; lint needs an install, so it cannot until `npm ci` works.
+19. Tests ran in a fixed order (`random: false`), which can hide shared
+    state. `test-suite-repair` set `random: true` in `karma.conf.js`.
+20. Type check, tests and build cannot pass on a clean clone yet. Install,
+    lint, the markdown size check, a secret scan and the commit and branch
+    checks could run in CI today.
     Proposed: one CI pull request, with row 4.
 21. A `commit-msg` hook would work today with no package. It needs a git
     setting on each clone, and rejects commit messages that are not
     Conventional Commits. A `pre-push` hook that runs the tests would stop
-    every push until `clean-clone-build`.
+    every push until the suite passes (`test-suite-repair`).
 22. Commits up to and including this adoption mostly do not follow
     the format. History is not rewritten for that; new commits follow it.
 23. `gitleaks` is not installed and there is no CI job. A text search of the

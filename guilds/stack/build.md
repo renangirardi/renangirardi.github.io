@@ -14,25 +14,28 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 ## Framework
 - Angular 19 (`@angular/*` `^19.0.0`, 19.2.25 in the lock file), with
   standalone components and `zone.js`.
-- Build tools: `@angular/cli` and `@angular-devkit/build-angular` 21. They
-  need Angular 21 and TypeScript `>=5.9 <6.0`; the project has TypeScript
-  5.6.3. Until `clean-clone-build` is done, `npm ci` fails, and with
-  `--legacy-peer-deps` the build and the tests refuse to start.
+- Build tools: `@angular/cli` and `@angular-devkit/build-angular` 19 (19.2.27
+  in the lock file), with TypeScript `~5.8` (they accept `>=5.5 <5.9`).
+  `npm ci` needs no flags. A clean clone still does not compile: the Gists
+  module is not in the repository.
 - Decided at the Loremaster Checkpoint (2026-12-29): that entry moves the
   framework and the build tools together to Angular 22. The TypeScript and
   Node versions it requires are (to confirm) when forging. This section is
   updated when it is done.
-- Node: the build tools installed today (21) accept `^20.19.0 || ^22.12.0 || >=24.0.0`.
+- Node: the build tools installed today (19) accept `^18.19.1 || ^20.11.1 || >=22.0.0`.
+  Seen working: Node 26.15.1.
   `package.json` pins no version. **Missing**: chosen with Angular 22, in
   `clean-clone-build`.
 - TypeScript runs with `strict`, and Angular with `strictTemplates`
   (`tsconfig.json`). Neither is ever turned off.
-- Commands: `npm start` (local server), `npm run build` (production).
+- Commands: `npm ci` (install), `npm start` (local server, to confirm),
+  `npm run build` (production).
 
 ### Type check
 - `npm run typecheck` runs `tsc --noEmit` on `tsconfig.app.json` and then
-  on `tsconfig.spec.json`. It fails today (`docs/conformance.md`, rows 2
-  and 3); the second config runs only once the first passes.
+  on `tsconfig.spec.json`. With the local Gists module the first passes and
+  the second fails on two specs (`docs/conformance.md`, row 2). The second
+  config runs only once the first passes.
 - `tsc` does not read Angular templates. Only `npm run build` checks them,
   so a green `tsc` alone does not mean the types are right.
 

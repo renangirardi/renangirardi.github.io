@@ -14,8 +14,8 @@ sort control. The build produces static files, which GitHub Pages serves.
 | Part | Today | Reason |
 |---|---|---|
 | Framework | Angular 19, standalone components | Angular kept by the Brief; version: not recorded |
-| Build tools | `@angular/cli` and `build-angular` 21 | reason not recorded |
-| Language | TypeScript 5.6, `strict` | reason not recorded |
+| Build tools | `@angular/cli` and `build-angular` 19 | matches the framework |
+| Language | TypeScript 5.8, `strict` | the newest line Angular 19 accepts |
 | Styling | plain CSS, one file per component | own components instead of a UI library (README) |
 | Icons | `simple-icons`, Material Symbols from Google | reason not recorded |
 | Tests | Karma and Jasmine | reason not recorded |
@@ -25,12 +25,13 @@ The Quest's `stack` is `custom`: Angular on GitHub Pages is a deviation from
 the Architecture Guild default, accepted with the host's limits in
 [ADR 0001](adr/0001-angular-on-github-pages.md).
 
-**The versions do not match.** The framework is 19 and the build tools are
-21, which require Angular 21 and TypeScript 5.9 (peer ranges in
-`package-lock.json`). Install, build and tests fail because of it
-(`docs/conformance.md`, "Before"). Decided: `clean-clone-build` moves the
-framework and the build tools together to Angular 22, with the TypeScript
-that version requires (to confirm when forging).
+**The framework and the build tools are on the same major version, 19**, so
+`npm ci` needs no flags. At adoption the build tools were on 21 and nothing
+installed (`docs/conformance.md`, "Before"); `test-suite-repair` brought
+them down, for the time being. A clean clone still does not compile (see
+"Persistence"). Decided: `clean-clone-build` moves the framework and the
+build tools together to Angular 22, with the TypeScript that version
+requires (to confirm when forging).
 
 ## Persistence
 **No database, and none is needed**: the site stores nothing about its

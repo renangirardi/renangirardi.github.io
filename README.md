@@ -35,7 +35,7 @@ I'm a Senior Fullstack Engineer, and I architected this project focusing on main
 
 ## 🚀 How to Run Locally
 
-> **Note:** a clean clone does not install, build or test yet. The `clean-clone-build` and `content-in-repository` entries in the [feature backlog](docs/feature-backlog.md) fix this; until then, the steps below do not all work.
+> **Note:** a clean clone installs, but does not build or test yet. The `clean-clone-build` and `content-in-repository` entries in the [feature backlog](docs/feature-backlog.md) fix this; until then, the steps below do not all work.
 
 1. **Clone the repository:**
    git clone https://github.com/renangirardi/renangirardi.github.io.git
