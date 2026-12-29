@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   AfterViewInit,
   Component,
   ElementRef,
@@ -8,6 +9,7 @@ import {
 
 @Component({
   selector: 'app-skill-bar',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
   templateUrl: './skill-bar.component.html',
   styleUrl: './skill-bar.component.css',

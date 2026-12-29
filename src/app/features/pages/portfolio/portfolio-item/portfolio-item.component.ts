@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { PortfolioItem } from '../../../../core/models/portfolio-item';
@@ -10,6 +10,7 @@ import { ImageSliderComponent } from '../../../../shared/components/image-slider
 
 @Component({
   selector: 'app-portfolio-item',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     InnerBannerComponent,
     CommonModule,

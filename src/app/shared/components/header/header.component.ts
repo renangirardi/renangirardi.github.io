@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 
 @Component({
   selector: 'app-header',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [RouterModule, CommonModule, ButtonComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'

@@ -1,4 +1,9 @@
-import { Component, ElementRef, AfterViewInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  AfterViewInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
@@ -6,6 +11,7 @@ import { LoadingIndicatorComponent } from '../../../shared/components/loading-in
 
 @Component({
   selector: 'app-contact',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [InnerBannerComponent, CommonModule, LoadingIndicatorComponent],
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',

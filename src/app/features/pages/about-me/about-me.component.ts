@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
 import { AboutMeContentComponent } from './about-me-content/about-me-content.component';
@@ -7,6 +7,7 @@ import { NextPageComponent } from '../../components/next-page/next-page.componen
 
 @Component({
   selector: 'app-about-me',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     InnerBannerComponent,
     AboutMeContentComponent,

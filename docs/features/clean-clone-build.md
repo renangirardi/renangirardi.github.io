@@ -50,6 +50,9 @@ A script drives Chrome headless over two production builds: commit `50a5b1b`, an
   their attributes, console errors, and a full-page screenshot. The clock is fixed and animations
   are stopped. Only these are ignored: attributes and comments Angular generates (`_ngcontent-*`,
   `_nghost-*`, `ng-version`, `ng-reflect-*`), and hashes in file names.
+- **One accepted difference.** From 22.2 on, the build switches the global stylesheet on with a small
+  inline script and `data-beasties-media`, instead of the link's `onload`. Only that attribute, that
+  `onload` and that exact script may differ, and the link must still end with `media="all"`.
 - **Self-check.** Two runs over the `50a5b1b` build must show no difference before it is used.
 
 The script, data and images it produces stay in a temporary folder outside the repository until
@@ -125,6 +128,8 @@ The procedure in `docs/features/test-suite-repair.md`, "The local placeholder", 
 - One major at a time, `zone.js` and eager change detection kept, the packages and code edits of
   step 1, the last-step builder with its fallback, the Node versions, and the audit target.
 - One branch, `chore/clean-clone-build`, and one pull request, shared with `content-in-repository`.
+- The accepted difference in "The page comparison", when step 3 stopped on it: screenshots, text and
+  every other element were identical in all 78 states. Any other difference still stops the work.
 
 ### Proposed defaults, confirmed at the Herald Checkpoint (2026-12-29)
 - **Commits.** Artificer does all steps in one pass and saves a patch for each; after approval, each

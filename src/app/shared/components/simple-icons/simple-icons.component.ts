@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import * as simpleIcons from 'simple-icons';
 import { simpleIconsSlugs } from './../../../core/utils/simple-icons-slugs/simple-icons-slugs';
 
 @Component({
   selector: 'app-simple-icons',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './simple-icons.component.html',
   styleUrl: './simple-icons.component.css',

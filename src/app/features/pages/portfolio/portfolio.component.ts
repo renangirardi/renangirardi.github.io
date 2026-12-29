@@ -1,4 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -11,6 +15,7 @@ import { TagComponent } from '../../../shared/components/tag/tag.component';
 
 @Component({
   selector: 'app-portfolio',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     InnerBannerComponent,
     NextPageComponent,
