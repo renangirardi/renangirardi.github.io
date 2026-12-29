@@ -41,12 +41,13 @@ The order below is a suggestion; Renan chooses what to forge next.
 
 ### Planned: groundwork
 
-- **clean-clone-build** — `planned`. Align the Angular package versions and repair outdated tests,
-  so that install, build and tests run without special flags.
+- **clean-clone-build** — `planned`. Move the framework and build tools together to Angular 22 and
+  repair outdated tests, so that install, build and tests run without special flags.
 - **content-in-repository** — `planned`. Move experience, education, certificates, projects and
   gallery data from the Gists into the repository. A clean clone cannot build until this is done.
 - **direct-links** — `planned`. Half-built: the pages have addresses, but opening an inner one
-  directly returns 404 on GitHub Pages. Every inner page should open from its own link.
+  directly returns 404 on GitHub Pages. Every inner page should open from its own link, and the old
+  addresses, including `/portfolio/portfolio-item/...`, should lead to the new pages.
 - **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
   page with a way back instead of an empty or broken one.
 - **bilingual-site** — `planned`. English at the main address and Portuguese under `/pt`, with the

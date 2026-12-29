@@ -54,7 +54,9 @@ A public website, with no login, whose content is maintained only by Renan:
 
 ### Decided at the Herald Checkpoint (2026-12-29)
 - **Current addresses** (`/about-me`, `/cv`, `/portfolio`, `/contact`) lead to the new pages. The
-  names of the new addresses are still open, for the Feature Briefs.
+  names of the new addresses are still open, for the Feature Briefs. Added at the Loremaster
+  Checkpoint (2026-12-29): the old project addresses (`/portfolio/portfolio-item/...`) also lead to
+  the new pages.
 - **Pages without a design** (Projects, Résumé, About) follow the approved look of Home and the
   Pantry Planner page, with no separate design first.
 - **Missing texts** (About, résumé job descriptions, full project cases) are drafted by Claude and
