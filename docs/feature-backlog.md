@@ -65,7 +65,8 @@ The first three entries share one branch, in this order, and one pull request wh
   mechanism that later entries use to supply their texts in both languages.
 - **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu
   illustration style and buttons (`app-button`), shared by all pages; replaces the current colors
-  and logo. Respects reduced motion, shows tall blocks despite the fade-in, and decides how fonts
+  and logo. Known defect: images have no dimensions, so the page shifts as they load.
+  Respects reduced motion, shows tall blocks despite the fade-in, and decides how fonts
   are hosted.
 
 ### Planned: every page
@@ -83,8 +84,10 @@ The first three entries share one branch, in this order, and one pull request wh
   Sticker Story. Replaces a half-built section that is switched off and holds sample content.
 - **home-approach** — `planned`. Portrait and two short texts: business background, and working
   with AI agents. Replaces the current introduction and AI sections.
+  Known defect: `homepage.component.html` has a value, `quaternary-background`, with no attribute.
 - **home-experience** — `planned`. Short list of jobs, periods and companies. Replaces the current
   experience and education summary.
+  Possible defect (not checked with the font): the icon name `School`, with a capital, may not show.
 
 ### Planned: Projects
 

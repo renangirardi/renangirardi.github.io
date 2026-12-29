@@ -13,9 +13,9 @@ sort control. The build produces static files, which GitHub Pages serves.
 ## Stack
 | Part | Today | Reason |
 |---|---|---|
-| Framework | Angular 19, standalone components | Angular kept by the Brief; version: not recorded |
-| Build tools | `@angular/cli` and `build-angular` 19 | matches the framework |
-| Language | TypeScript 5.8, `strict` | the newest line Angular 19 accepts |
+| Framework | Angular 22, standalone components, `zone.js` | Angular kept by the Brief |
+| Build tools | `@angular/cli` and `@angular/build` 22 | matches the framework |
+| Language | TypeScript 6.0, `strict` | the line Angular 22 accepts |
 | Styling | plain CSS, one file per component | own components instead of a UI library (README) |
 | Icons | `simple-icons`, Material Symbols from Google | reason not recorded |
 | Tests | Karma and Jasmine | reason not recorded |
@@ -25,13 +25,11 @@ The Quest's `stack` is `custom`: Angular on GitHub Pages is a deviation from
 the Architecture Guild default, accepted with the host's limits in
 [ADR 0001](adr/0001-angular-on-github-pages.md).
 
-**The framework and the build tools are on the same major version, 19**, so
-`npm ci` needs no flags. At adoption the build tools were on 21 and nothing
-installed (`docs/conformance.md`, "Before"); `test-suite-repair` brought
-them down, for the time being. A clean clone still does not compile (see
-"Persistence"). Decided: `clean-clone-build` moves the framework and the
-build tools together to Angular 22, with the TypeScript that version
-requires (to confirm when forging).
+**The framework and the build tools are on the same major version, 22**, so
+`npm ci` needs no flags. At adoption the build tools were on 21, the
+framework on 19 and nothing installed (`docs/conformance.md`, "Before").
+`clean-clone-build` moved both to 22. A clean clone still does not compile
+(see "Persistence").
 
 ## Persistence
 **No database, and none is needed**: the site stores nothing about its
@@ -71,6 +69,10 @@ there is sits inside components (`docs/conformance.md`, row 6). The role of
 each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
 
 ### Behavior worth knowing
+- Angular 22's defaults, no `zone.js` and OnPush, are not used:
+  `app.config.ts` turns `zone.js` change detection on, and every component
+  the site uses declares `ChangeDetectionStrategy.Eager`. A new component
+  needs it too, or data that arrives later may not show.
 - Pages are loaded together: no route is lazy-loaded. Reason not recorded.
 - Each component fetches its content when it is created, with no cache.
   Changing the certificate order fetches the certificates again.
@@ -140,10 +142,6 @@ detailed. They name the decision to take, not the answer.
 9. **Design tokens** — `visual-identity`. Colors are CSS variables plus
    loose values in the components. The UX/Frontend Guild asks for one
    TypeScript token file, which plain CSS files cannot read by themselves.
-10. **Angular 22** — `clean-clone-build`. The target is decided; its effect
-    is not measured. The framework moves up three major versions, so code
-    and tests may need changes, and whether the Karma setup still works
-    there is (to confirm). Study risks 1 to 3 on version 22.
 
 ## Not decided here
 The new site's structure, its language mechanism, its page addresses and

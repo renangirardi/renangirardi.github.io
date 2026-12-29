@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-29T20:43:58Z",
+  "updatedAt": "2026-12-29T23:47:59Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -38,6 +38,7 @@
       "slug": "clean-clone-build",
       "brief": "docs/features/clean-clone-build.md",
       "status": "in-progress",
+      "note": "Artificer stopped at step 3 (Angular 22) on a difference in how the built index.html switches the stylesheet on. The developer accepted that one difference on 2026-12-29; it is recorded in the Brief. Any other still stops the work.",
       "forgedAt": "2026-12-29T20:39:18Z",
       "baseline": {
         "recordedAt": "2026-12-29T20:39:18Z",
@@ -46,7 +47,7 @@
       },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }

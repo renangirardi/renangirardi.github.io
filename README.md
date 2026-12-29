@@ -1,6 +1,6 @@
 # 🚀 Renan Girardi | Personal Portfolio
 
-A modern, highly modular personal portfolio website built with **Angular 19**. This application serves as an interactive resume and project showcase, designed with a focus on component-driven architecture, clean code principles, and a seamless, responsive user experience.
+A modern, highly modular personal portfolio website built with **Angular 22**. This application serves as an interactive resume and project showcase, designed with a focus on component-driven architecture, clean code principles, and a seamless, responsive user experience.
 
 Check out the live version here: [renangirardi.github.io](https://renangirardi.github.io)
 
@@ -15,8 +15,9 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 
 ## 🛠 Tech Stack
 
-- **Framework:** Angular 19
-- **Language:** TypeScript
+- **Framework:** Angular 22
+- **Language:** TypeScript 6
+- **Runtime:** Node.js `^22.22.3 || ^24.15.0 || >=26` (`.nvmrc` holds the version used)
 - **Styling:** CSS3 (Native CSS with modern features)
 - **Icons:** Simple Icons
 - **Testing:** Karma & Jasmine
@@ -35,7 +36,7 @@ I'm a Senior Fullstack Engineer, and I architected this project focusing on main
 
 ## 🚀 How to Run Locally
 
-> **Note:** a clean clone installs, but does not build or test yet. The `clean-clone-build` and `content-in-repository` entries in the [feature backlog](docs/feature-backlog.md) fix this; until then, the steps below do not all work.
+> **Note:** a clean clone installs, but does not build or test yet. The `content-in-repository` entry in the [feature backlog](docs/feature-backlog.md) fixes this; until then, the steps below do not all work.
 
 1. **Clone the repository:**
    git clone https://github.com/renangirardi/renangirardi.github.io.git
@@ -59,13 +60,13 @@ npm run test:coverage
 
 ## 📜 npm Scripts
 
-- `npm start`: local development server (fails today)
-- `npm run build`: production build (fails today)
+- `npm start`: local development server (fails on a clean clone)
+- `npm run build`: production build (fails on a clean clone)
 - `npm test`, `npm run test:coverage`: unit tests, with coverage (fail on a clean clone)
 - `npm run check-code`: ESLint
 - `npm run typecheck`: TypeScript type check (fails on a clean clone)
 - `npm run format:check`: Prettier check (fails today)
-- `npm run audit:deps`: dependency audit (fails today)
+- `npm run audit:deps`: dependency audit
 - `npm run deploy`: publishes the last build to GitHub Pages
 
 ## 📚 Documentation

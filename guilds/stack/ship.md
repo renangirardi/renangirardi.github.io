@@ -22,7 +22,7 @@ the step numbers of the Ops/Infra Guild:
 | 6. Type check | `npm run typecheck` | fails on a clean clone, row 2 |
 | 7. Tests, coverage | `npm run test:coverage` (see `test.md`) | fails on a clean clone, row 2 |
 | 8. Secret scan | none (`gitleaks`) | **Missing** |
-| 9. Dependency audit | `npm run audit:deps` | fails, row 16 |
+| 9. Dependency audit | `npm run audit:deps` | passes |
 | 10. Build | `npm run build` | fails on a clean clone, row 2 |
 | 11. Accessibility audit | none; see `ui.md` | **Missing** |
 
@@ -30,8 +30,9 @@ Markdown size: `npx --yes github:renangirardi/guildhall#v0.12.0 check .`
 
 - The build (step 10) is also what checks the types in Angular templates.
 - Git hooks (`commit-msg`, `pre-push`): none. **Missing**.
-- Proposed order: `clean-clone-build` and `content-in-repository` first.
-  Before the second, steps 6, 7 and 10 can only fail in CI, and a pre-push hook
+- When there is a CI, its Node version comes from `.nvmrc`.
+- Proposed order: `content-in-repository` first.
+  Before it, steps 6, 7 and 10 can only fail in CI, and a pre-push hook
   that runs the tests would pass only where the local Gists module exists.
 
 ## Host

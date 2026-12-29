@@ -12,23 +12,21 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 `ui.md`, in this folder.
 
 ## Framework
-- Angular 19 (`@angular/*` `^19.0.0`, 19.2.25 in the lock file), with
-  standalone components and `zone.js`.
-- Build tools: `@angular/cli` and `@angular-devkit/build-angular` 19 (19.2.27
-  in the lock file), with TypeScript `~5.8` (they accept `>=5.5 <5.9`).
-  `npm ci` needs no flags. A clean clone still does not compile: the Gists
-  module is not in the repository.
-- Decided at the Loremaster Checkpoint (2026-12-29): that entry moves the
-  framework and the build tools together to Angular 22. The TypeScript and
-  Node versions it requires are (to confirm) when forging. This section is
-  updated when it is done.
-- Node: the build tools installed today (19) accept `^18.19.1 || ^20.11.1 || >=22.0.0`.
-  Seen working: Node 26.15.1.
-  `package.json` pins no version. **Missing**: chosen with Angular 22, in
-  `clean-clone-build`.
+- Angular 22 (`@angular/*` `^22.3.4`), with standalone components and
+  `zone.js` `~0.15`.
+- Build tools: `@angular/cli` and `@angular/build` 22 (`^22.3.2`), with
+  TypeScript `~6.0` (they accept `>=6.0 <6.1`). `npm ci` needs no flags. A
+  clean clone still does not compile: the Gists module is not in the
+  repository.
+- Change detection: Angular 22's defaults, no `zone.js` and OnPush, are not
+  used. `app.config.ts` calls `provideZoneChangeDetection`, and every
+  component the site uses declares `ChangeDetectionStrategy.Eager`. A new
+  component needs it too, unless an entry decides to move the site off them.
+- Node: `engines.node` is `^22.22.3 || ^24.15.0 || >=26`, the range Angular
+  22 accepts. `.nvmrc` holds 26.15.1, the version seen working.
 - TypeScript runs with `strict`, and Angular with `strictTemplates`
   (`tsconfig.json`). Neither is ever turned off.
-- Commands: `npm ci` (install), `npm start` (local server, to confirm),
+- Commands: `npm ci` (install), `npm start` (local server),
   `npm run build` (production).
 
 ### Type check
@@ -113,6 +111,5 @@ See `docs/architecture.md`, "Persistence".
   through another package).
 - `.gitignore` ignores `.env*` except `.env.example`.
 - Dependencies: `npm run audit:deps` (fails on `high` or `critical`), and
-  Dependabot in `.github/dependabot.yml`, which leaves new major and minor
-  versions of Angular and TypeScript to `clean-clone-build`.
+  Dependabot in `.github/dependabot.yml`.
 - **Missing**: secret scan.

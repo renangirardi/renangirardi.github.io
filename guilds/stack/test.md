@@ -21,20 +21,21 @@
   ordinary failing test, which blocks.
 
 ## Tools
-- Runner: Karma 6.4, started by `ng test`.
+- Runner: Karma 6.4, started by `ng test` (`@angular/build:karma`).
 - Test library: Jasmine 5.4, with Angular's `TestBed`.
 - Browser: Chrome, through `karma-chrome-launcher`. It must be installed on
   the machine that runs the tests.
-- Coverage: `karma-coverage`.
-- The installed build tools (19) accept Karma. Whether version 22, the
-  target of `clean-clone-build`, does is (to confirm). Changing the runner
-  is a decision for the developer, not part of this profile.
+- Coverage: `karma-coverage` 2.2, with `istanbul-lib-instrument` 6, which
+  `@angular/build` needs for it.
+- Changing the runner is a decision for the developer, not part of this
+  profile.
 
 ## Setup
 - `karma.conf.js` and the `test` target in `angular.json`;
   `tsconfig.spec.json` adds Jasmine's types.
 - The `test` target's `main` is `src/testing/test-main.ts`: it starts
-  Angular's test environment and the network guard. Shared fakes are also in
+  Angular's test environment, with `zone.js` change detection, and the network
+  guard. Shared fakes are also in
   `src/testing/`, which coverage excludes.
 - There are no import aliases to resolve.
 - Tests run in random order (`random: true`). To replay a run, set `seed` in
@@ -50,7 +51,7 @@
 - `/lib` here is `src/app/core/utils/`: at least 80% of lines.
 - No threshold is set. **Missing**. Proposed: the `check` option of
   `karma-coverage`, limited to that folder (to confirm). The HTML report
-  stops with an error in `istanbul`; the totals are still printed.
+  and the totals are both written.
 - Reports go to `coverage/angular-site/`, which git ignores.
 - Its two files, `calculate-age.ts` and `simple-icons-slugs.ts`, have no
   test of their own.
@@ -67,7 +68,7 @@
     `@HostListener` or changes its own state. A script can find the first
     and third; the rest is reviewed by an agent.
   - Do not check `ng-reflect-*` attributes: they are a debugging aid, and
-    newer Angular versions stop writing them (to confirm). No test does.
+    Angular writes them only with `provideNgReflectAttributes()`. No test does.
   - To check that data shows when it arrives, use `autoDetectChanges()` and
     a promise the test resolves (`deferred`), with no `detectChanges()` after.
-- Tests sit next to the file they test, as `<name>.spec.ts`. All 38 do.
+- Tests sit next to the file they test, as `<name>.spec.ts`. All 39 do.
