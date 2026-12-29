@@ -67,5 +67,13 @@ Found while documenting; not a full accessibility review.
 - Images with no `alt`: `homepage-about`, `homepage-banner`,
   `image-slider`, and the enlarged image of `image-gallery`.
 - An `<h1>` in both the header and the footer.
+- Two tab stops for one button: where the page imports `RouterModule`,
+  `routerLink` applies to `app-button` and again to its inner `<button>`
+  (from reading, not tried).
+- Links with no name: `footer.component.html` line 62 (icon only) and
+  `contact.component.html` line 18 (empty).
+- Contrast below 4.5:1 for normal text: white on `#4a90e2` is 3.29:1, and on
+  `#738fa7` 3.38:1.
+- `prefers-reduced-motion` is ignored: no style or script reads it.
 
-`docs/accessibility.md` does not exist. **Missing**.
+What is checked and what is not: `docs/accessibility.md`.

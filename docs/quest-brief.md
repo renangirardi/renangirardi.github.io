@@ -75,7 +75,7 @@ A public website, with no login, whose content is maintained only by Renan:
 
 ### For Loremaster and later agents
 - `.guildhall-lock.json` has type `web-app` and stack `custom`; neither conflicts with this Brief.
-  `guilds/stack/` does not exist yet.
+  The stack profile is in `guilds/stack/`.
 - Site data is still fetched from GitHub Gists in the visitor's browser. The module with their
   addresses is ignored by git and missing from a clean clone, so criterion 5 depends on moving the
   content into the repository as well as on aligning the Angular packages.

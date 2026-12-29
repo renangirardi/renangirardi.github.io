@@ -38,8 +38,11 @@
 - Tests run in a fixed order (`random: false`), which can hide state that
   leaks from one test into the next. Proposed: turn random order on once
   the suite runs.
-- Requests are faked with `spyOn(window, 'fetch')`. A test never reaches the
-  network; the tests of `image-gallery.service` fake nothing today.
+- Rule: a test never reaches the network; requests are faked, for example
+  with `spyOn(window, 'fetch')`. **Not met today**:
+  `experience.service.spec.ts` reads the real Gist, other specs render
+  components with the real services, and the contact page's spec loads
+  LinkedIn's script.
 
 ## Coverage
 - `/lib` here is `src/app/core/utils/`: at least 80% of lines.
@@ -70,3 +73,7 @@ Backlog: `clean-clone-build`.
 - `src/app/core/services/image-gallery.service.spec.ts` calls
   `getAboutMeImages1` and `getAboutMeImages2`, which the service does not
   have. It expects lists, and the service returns a promise.
+- `cv-experience.component.spec.ts` has a type error: its fake returns a
+  list where the service returns a promise.
+- `cv-education.component.spec.ts` fakes the service with plain lists where
+  the component expects promises (from reading, not run).

@@ -1,7 +1,7 @@
 # Architecture
 
 > The project as it is, documented by Loremaster in `/quest-adopt` on
-> 2026-12-29, from the code at commit adbbaf0. It is not the design of the
+> 2026-12-29, from the code at commit fa5991d. It is not the design of the
 > new site. Modules and their dependencies: `docs/codemap.md`. Tools and
 > commands: `guilds/stack/`. Deviations: `docs/conformance.md`.
 
@@ -43,7 +43,9 @@ visitors. It reads content only.
   not compile. Reason not recorded.
 - The response is used as if it had the expected type; nothing checks its
   shape or its HTTP status. Three of the four services return an empty list
-  when the request itself fails. The gallery service has no error handling.
+  when the request itself fails, but they return `response.json()` without
+  `await`, so a response that cannot be read is not caught. The gallery
+  service has no error handling.
 - The Brief moves this content into the repository. Backlog:
   `content-in-repository`. After that, git is the only store.
 
@@ -100,8 +102,11 @@ detailed. They name the decision to take, not the answer.
 
 1. **Direct links on a static host** — `direct-links`, `not-found-page`.
    Only `/` exists as a file. A fallback `404.html` can show the right page,
-   but still answers with status 404 (to confirm), which would fail the
-   Brief's criterion 2. Each address then needs a real file at build time.
+   but still answers with status 404, which would fail the
+   Brief's criterion 2. The `gh-pages` branch already holds a
+   `404.html` identical to `index.html`, so an inner address answers with
+   status 404 today (tried on the site, 2026-12-29).
+   Each address then needs a real file at build time.
 2. **Generating pages at build time** — `direct-links`, `bilingual-site`.
    Angular's package for this (`@angular/ssr`) is not installed. Four places
    use browser-only features while a component starts, and would fail

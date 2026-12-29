@@ -6,7 +6,7 @@
 Suite: did not run (38 spec files; `ng test` refuses to start).
 Type check: fails, 4 errors. Build: fails.
 
-Measured at commit adbbaf0, in a temporary copy, with Node 26.15.1:
+Measured at commit fa5991d, in a temporary copy, with Node 26.15.1:
 - `npm ci`: fails with ERESOLVE. `@angular-devkit/build-angular` 21 needs
   `@angular/compiler-cli` 21; the project has 19.
 - With `npm ci --legacy-peer-deps` the install completes, and then:
@@ -22,7 +22,7 @@ Measured at commit adbbaf0, in a temporary copy, with Node 26.15.1:
 | # | Guild rule | Where | Found by | Decision |
 |---|---|---|---|---|
 | 1 | Architecture, "Default stack" | Angular, GitHub Pages | Loremaster | accept |
-| 2 | Architecture, "Type checking" | 4 services, 1 test | Loremaster | backlog |
+| 2 | Architecture, "Type checking" | 4 services, 2 tests | Loremaster | backlog |
 | 3 | Architecture, "Type checking" | `package.json` | Loremaster | fix now |
 | 4 | Architecture, "Type checking" | no CI job | Loremaster | tooling |
 | 5 | Architecture, "Separation of concerns" | no tool | Loremaster | tooling |
@@ -46,9 +46,22 @@ Measured at commit adbbaf0, in a temporary copy, with Node 26.15.1:
 | 23 | Security, "Secrets" | no secret scan | Artificer | tooling |
 | 24 | Ops/Infra, "What blocks a deploy" | `main` | Artificer | tooling |
 | 25 | Security, "Input validation" | 4 services | Artificer | backlog |
+| 26 | Documentation, "README format" | `README.md` | Warden | fix now |
+| 27 | UX/Frontend, accessibility (controls) | note 27 | Warden | backlog |
+| 28 | UX/Frontend, accessibility (names) | note 28 | Warden | backlog |
+| 29 | UX/Frontend, contrast and tokens | note 29 | Warden | backlog |
+| 30 | UX/Frontend, "Accessibility documentation" | `docs/` | Warden | fix now |
+| 31 | Security, third-party content | note 31 | Warden | backlog |
+| 32 | Testing/QA, "Error and edge cases" | 4 services, 3 components | Warden | backlog |
+| 33 | Testing/QA, "Test types by layer" | 18 of 38 spec files | Warden | backlog |
+| 34 | Code Style, "No dead code" | note 34 | Warden | backlog |
+| 35 | Security, "Dependencies" (necessity) | `package.json`, icons | Warden | backlog |
+| 36 | Code Style, "Language" | 2 comments, `docs/approved/` | Warden | backlog; accept |
+| 37 | Documentation, accuracy | new docs | Warden | fix now |
+| 38 | Security, personal data | git history | Warden | closed |
 
 Rows 1 to 11 were decided by the developer at the Loremaster Checkpoint, and
-rows 12 to 25 at the Artificer Checkpoint, both on 2026-12-29.
+rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 
 ### Notes
 1. The Brief keeps Angular and GitHub Pages as a constraint, with no
@@ -56,8 +69,9 @@ rows 12 to 25 at the Artificer Checkpoint, both on 2026-12-29.
 2. The services in `src/app/core/services/` import the Gists module, which
    is not in the repository (the 4 errors in "Before"). Covered by
    `content-in-repository`. `image-gallery.service.spec.ts` calls methods
-   its service does not have (read, not run). Covered by
-   `clean-clone-build`. Type errors never go into the violation baseline.
+   its service does not have, and `cv-experience.component.spec.ts` fakes
+   a promise with a list. Covered by `clean-clone-build`.
+   Type errors never go into the violation baseline.
 3. There is no type-check script. Adding one needs no new package. It fails
    until row 2 is done.
    Artificer added `npm run typecheck`, as decided in row 3.
@@ -95,9 +109,9 @@ rows 12 to 25 at the Artificer Checkpoint, both on 2026-12-29.
 15. No Node version is pinned. The version to pin depends on Angular 22, so
     it is set in the same pull request as `clean-clone-build`.
 16. `npm audit`, 2026-12-29: 77 findings (2 low, 32 moderate, 32 high, 11
-    critical). The high ones include `@angular/core`, `common`, `compiler`
-    and `router`, which are part of the published site. `clean-clone-build`
-    is expected to clear most of them (not measured). `high` and `critical`
+    critical). In the published packages: 4 high (`@angular/core`, `common`,
+    `compiler`, `router`), 4 moderate, 0 critical. `clean-clone-build` is
+    expected to clear most of them (not measured). `high` and `critical`
     were sent to the backlog by the developer's explicit choice, and keep
     blocking `/quest-ship`.
 17. The deploy command downloads whatever version of `angular-cli-ghpages`
@@ -114,12 +128,23 @@ rows 12 to 25 at the Artificer Checkpoint, both on 2026-12-29.
     setting on each clone, and rejects commit messages that are not
     Conventional Commits. A `pre-push` hook that runs the tests would stop
     every push until `clean-clone-build`.
-22. Commits up to this adoption do not follow Conventional Commits. History
-    is not rewritten for that; new commits follow it.
+22. Commits up to and including this adoption mostly do not follow
+    the format. History is not rewritten for that; new commits follow it.
 23. `gitleaks` is not installed and there is no CI job. A text search of the
-    tracked files at adoption found no secret; it is not a full scan and did
-    not read the git history.
+    tracked files at adoption found no secret; it is not a full scan;
+    Warden's pattern search of the git history found none either.
 24. Branch protection on `main` is a repository setting, set by the
     developer by hand once there is a CI job to require. Not checked.
-25. The content fetched from the Gists is used without checking its shape.
-    Covered by `content-in-repository`.
+25. The content fetched from the Gists is used without checking its shape or
+    the HTTP status. Covered by `content-in-repository`.
+26. Done, as are 30 and 37.
+27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
+28. Home entries, `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
+29. `visual-identity`, `resume-certificates`. Includes reduced motion.
+31. `contact-footer` (script), `content-in-repository`, `visual-identity` (fonts).
+32. `content-in-repository`, `about-gallery`, `contact-footer`, `home-opening`.
+33. `clean-clone-build`, `content-in-repository` (tests that use the network).
+34. `home-projects`, `content-in-repository` (unused component and images).
+35. `clean-clone-build` (3 packages), `resume-skills` (whole icon library).
+36. Comments: `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).
+38. No longer applies: old author addresses were replaced in the history.

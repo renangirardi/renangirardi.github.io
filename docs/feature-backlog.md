@@ -44,7 +44,8 @@ The order below is a suggestion; Renan chooses what to forge next.
 - **clean-clone-build** — `planned`. Move the framework and build tools together to Angular 22 and
   repair outdated tests, so that install, build and tests run without special flags.
 - **content-in-repository** — `planned`. Move experience, education, certificates, projects and
-  gallery data from the Gists into the repository. A clean clone cannot build until this is done.
+  gallery data from the Gists into the repository; a clean clone cannot build until this is done.
+  Then remove `inner-wip-content` and unused images, once their references are visible.
 - **direct-links** — `planned`. Half-built: the pages have addresses, but opening an inner one
   directly returns 404 on GitHub Pages. Every inner page should open from its own link, and the old
   addresses, including `/portfolio/portfolio-item/...`, should lead to the new pages.
@@ -53,7 +54,9 @@ The order below is a suggestion; Renan chooses what to forge next.
 - **bilingual-site** — `planned`. English at the main address and Portuguese under `/pt`, with the
   mechanism that later entries use to supply their texts in both languages.
 - **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu
-  illustration style, shared by all pages. Replaces the current colors and logo.
+  illustration style and buttons (`app-button`), shared by all pages; replaces the current colors
+  and logo. Respects reduced motion, shows tall blocks despite the fade-in, and decides how fonts
+  are hosted.
 
 ### Planned: every page
 
@@ -94,8 +97,8 @@ The order below is a suggestion; Renan chooses what to forge next.
   the current objectives and summary texts.
 - **resume-experience** — `planned`. Updated job list, adding the current senior role at Dell and
   the Decision IT job, which the current site lacks.
-- **resume-skills** — `planned`. Technologies in groups, without percentages. Replaces the skill
-  bars.
+- **resume-skills** — `planned`. Technologies in groups, without percentages; replaces the skill
+  bars. Loads only the icons it uses.
 - **resume-certificates** — `planned`. Degrees kept, a few certificates highlighted and the rest
   behind "see all". Replaces the current sortable list.
 - **resume-pdf** — `planned`. Résumé download in English and Portuguese, without an e-mail
