@@ -42,6 +42,12 @@ and 320x568: 10.66:1 for the headings and 14.72:1 for the paragraphs. No text
 is cut or overlaps, also with the text at 200%; no horizontal scroll, no Tab
 stop, and nothing moves when the portrait arrives.
 
+Experience section of Home, built site, checked by a script and by screenshots,
+2026-12-30 (`home-experience`), on `/` and `/pt` at 1280x800, 768x1024, 375x667
+and 320x568: 19.65:1 for the heading, 17.5:1 for the jobs and 9.47:1 for the
+rest. No text is cut or overlaps, also with the text at 200%, where the heading
+breaks inside the word on phones; no horizontal scroll and no Tab stop.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only. The closed mobile menu is still in the tab order; it now opens

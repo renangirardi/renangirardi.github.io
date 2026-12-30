@@ -1,0 +1,95 @@
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. */
+.experience {
+  padding: 96px max(5vw, 20px) 104px;
+  color: var(--color-text);
+}
+
+.experience__column {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+}
+
+/* No `min-width: 0` here: the heading is one long word, and the list must keep
+   clear of it. */
+.intro {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intro__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+.intro__paragraph {
+  max-width: 34ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+
+/* On a phone, with enlarged text, the word breaks rather than leave the
+   screen. */
+@media (max-width: 600px) {
+  .intro__heading {
+    overflow-wrap: anywhere;
+  }
+}
+
+@supports (text-wrap: balance) {
+  .intro__heading {
+    text-wrap: balance;
+  }
+}
+
+@supports (text-wrap: pretty) {
+  .intro__paragraph {
+    text-wrap: pretty;
+  }
+}
+
+/* The large grow factor gives the list nearly all the spare width. */
+.jobs {
+  flex: 999 1 560px;
+  min-width: 0;
+  list-style: none;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 28px;
+  padding: 16px 0;
+  border-top: 1.5px solid var(--color-border);
+}
+
+.job__period {
+  flex: 0 0 120px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.job__title {
+  flex: 1 1 260px;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+}
+
+.job__company {
+  flex: 0 1 220px;
+  font-size: 17px;
+  color: var(--color-text-muted);
+}

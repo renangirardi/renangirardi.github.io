@@ -59,7 +59,7 @@ describe('Home approach on the site', () => {
         site.app.querySelector('app-homepage-projects'),
       );
       expect(section().nextElementSibling).toBe(
-        site.app.querySelector('app-homepage-cv'),
+        site.app.querySelector('app-homepage-experience'),
       );
     });
 
@@ -109,7 +109,7 @@ describe('Home approach on the site', () => {
     });
 
     // Criterion 3: language marking.
-    it(`marks its texts and portrait once as ${lang} at ${address}, and the experience as en`, async () => {
+    it(`marks its texts and portrait once as ${lang} at ${address}, and the experience as ${lang}`, async () => {
       await site.open(address);
 
       const marked = Array.from(section().querySelectorAll('[lang]'));
@@ -119,10 +119,10 @@ describe('Home approach on the site', () => {
         expect(langAround(node.parentElement!)).toBe(lang);
       }
       expect(langAround(section().querySelector('img')!)).toBe(lang);
-      for (const node of site.textNodes('app-homepage-cv')) {
+      for (const node of site.textNodes('app-homepage-experience')) {
         expect(langAround(node.parentElement!))
           .withContext(node.data.trim())
-          .toBe('en');
+          .toBe(lang);
       }
     });
 
