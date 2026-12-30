@@ -76,15 +76,12 @@ A public website, with no login, whose content is maintained only by Renan:
 ### For Loremaster and later agents
 - `.guildhall-lock.json` has type `web-app` and stack `custom`; neither conflicts with this Brief.
   The stack profile is in `guilds/stack/`.
-- Site data is still fetched from GitHub Gists in the visitor's browser. The module with their
-  addresses is ignored by git and missing from a clean clone, so criterion 5 depends on moving the
-  content into the repository as well as on aligning the Angular packages.
-- `docs/conformance.md`, "Before", records the failing install, build and tests. Read in the code,
-  not confirmed by a run:
-  - `image-gallery.service.spec.ts` calls methods its service no longer has.
+- The site's content is in `src/app/core/content/` since `content-in-repository` (2026-12-30), and a
+  clean clone installs, builds and passes its tests.
+- `docs/conformance.md`, "Before", records how install, build and tests failed at adoption. Read in
+  the code, not confirmed by a run:
   - `homepage.component.html` line 7 has a value with no attribute name.
   - `app.routes.ts` has no route for unknown addresses, and an unknown project address leaves the
     project page without data.
-- `README.md` describes a CI/CD pipeline that is not in the repository, says Gists supply code
-  snippets, and gives an outdated job level. It needs an update with the new site.
+- `README.md` needs an update with the new site.
 - No dependency on an application or service that does not exist yet was identified.

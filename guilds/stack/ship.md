@@ -89,6 +89,7 @@ Only after the developer confirms (Ops/Infra Guild, "Rollback").
 4. Follow with a revert commit on `main`.
 
 Commits before `content-in-repository` cannot be rebuilt this way: they need
-a file that is not in the repository. For those,
-the previous state of the `gh-pages` branch would have to be published
-again; the exact steps are (to confirm).
+a file that is not in the repository. For those, the previous state of the
+`gh-pages` branch would have to be published again; the exact steps are (to
+confirm). That version reads its content from the Gists, so they must still
+exist: do not delete them before the new version is live and accepted.

@@ -49,9 +49,9 @@ The first four entries share one branch, in this order, and one pull request whe
   version at a time with the suite green at each, so that install, build and tests need no flags.
   The site looks and behaves as today. Decisions of 2026-12-29 and detail:
   `docs/features/clean-clone-build.md`.
-- **content-in-repository** — `in-progress`. Move experience, education, certificates, projects and
-  gallery data from the Gists into the repository, unchanged, and test the real content; a clean
-  clone cannot build until this is done. Detail: `docs/features/content-in-repository.md`.
+- **content-in-repository** — `done`. Move experience, education, certificates, projects and
+  gallery data from the Gists into the repository, unchanged, and test the real content, so that
+  a clean clone builds. Detail: `docs/features/content-in-repository.md`.
 - **unused-files-cleanup** — `planned`. Delete what nothing uses; the site looks the same. Split
   from `content-in-repository`, and done right after it.
   - `src/app/features/components/inner-wip-content/`: `inner-wip-content.component.ts`, `.html`,
