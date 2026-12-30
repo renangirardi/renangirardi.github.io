@@ -41,8 +41,9 @@ It checks and never publishes. By the step numbers of the Ops/Infra Guild:
   sha256 are in the workflow, and Dependabot does not update them. A false
   alarm is ignored one finding at a time, with the reason: its fingerprint, in
   the log of the failed run, goes in `.gitleaksignore`.
-- A last commit with `[skip ci]` in its message starts no run: `CI passed` does
-  not report, and a required check then keeps the merge blocked.
+- A last commit with `[skip ci]` in its message starts no run, and neither does
+  a pull request in conflict with `main`: `CI passed` does not report, and a
+  required check then keeps the merge blocked.
 - Actions are pinned by commit SHA; Dependabot proposes updates monthly.
 - Git hooks (`commit-msg`, `pre-push`): none. **Missing**.
 
