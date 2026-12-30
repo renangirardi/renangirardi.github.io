@@ -103,7 +103,7 @@ detailed. They name the decision to take, not the answer.
    GitHub Pages answers 200 only for files that exist, so `npm run build`
    copies the application shell to the files of each page address
    (`scripts/write-page-files.mjs`; a route whose addresses it cannot list
-   fails the build). Left for `not-found-page`: unknown addresses and
+   fails the build or the test suite). Left for `not-found-page`: unknown addresses and
    unknown projects, including the `.html` forms of the page files, which
    answer 200 with no route behind them. The `gh-pages` branch holds a
    `404.html` identical to `index.html`, so an unknown address shows the

@@ -62,7 +62,7 @@ The first four entries share one branch, in this order, and one pull request whe
     `homepage/midjourney-seeklogo.svg` and `homepage/openai-svgrepo-com.svg`.
   - Not `homepage/coming-soon.png`, `homepage/porfolio-personal-website.png` or
     `homepage/portfolio-sticker-story.png`: the section `home-projects` replaces still names them.
-- **direct-links** — `in-progress`. Every address the site has today opens directly with status 200,
+- **direct-links** — `done`. Every address the site has today opens directly with status 200,
   from files the build makes, instead of the 404 that GitHub Pages returns now. Detail:
   `docs/features/direct-links.md`.
 - **new-addresses** — `planned`. Pages move to their new addresses, still to be named, and the
@@ -70,7 +70,8 @@ The first four entries share one branch, in this order, and one pull request whe
   `/portfolio/portfolio-item/...`) forward to them; `/contact` is handled with `contact-footer`.
   Split from `direct-links`.
 - **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
-  page with a way back instead of an empty or broken one.
+  page with a way back instead of an empty or broken one. A `**` route makes the build fail until
+  `list-page-addresses` skips it.
 - **bilingual-site** — `planned`. English at the main address and Portuguese under `/pt`, with the
   mechanism that later entries use to supply their texts in both languages.
 - **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu
@@ -107,7 +108,8 @@ The first four entries share one branch, in this order, and one pull request whe
   each page. Replaces the current project grid.
 - **project-page** — `planned`. Short case format (problem, role, what was done, hardest part,
   result), first used for Pantry Planner, which has a design. Replaces the current details page.
-  Known defect: with two images, the slider shows both and marks no dot until the first click.
+  Known defects: with two images, the slider shows both and marks no dot until the first click;
+  the browser tab does not show the project's name.
 - **project-code-links** — `planned`. Half-built: the data has a links field, but the page shows
   an empty block. Show the code link where the repository is public; none for Dell, Sticker Story
   or the Storva app.
