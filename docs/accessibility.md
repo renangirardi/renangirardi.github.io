@@ -28,7 +28,8 @@ on `/` and `/pt` at 1280x800, 375x667, 320x568 and 1920x1080, against the
 lightest pixel behind each text, illustration included: the lowest ratios were
 5.25:1 for the name, 6.17:1 for the title, 8.67:1 for the paragraph and 11.02:1
 for the button label. No horizontal scroll, one Tab stop on the button, and
-its focus outline shows whole.
+its focus outline shows whole. Since `resume-pdf` there is a second Tab stop,
+the download link.
 
 Projects section of Home, built site, checked by a script and by screenshots,
 2026-12-30 (`home-projects`), on `/` and `/pt` at 1280x800, 768x1024, 375x667
@@ -59,7 +60,8 @@ stop. The section causes no horizontal scroll. The page has 3 px of it at
 Summary of the Résumé, built site, checked by a script and by screenshots,
 2026-12-30 (`resume-summary`), on the same addresses and sizes: 19.65:1 for the
 heading and 15.2:1 for the paragraph. No text is cut or overlaps, also with the
-section's text at 200%; no Tab stop. The section adds no horizontal scroll.
+section's text at 200%; no Tab stop (one since `resume-pdf`, the download
+link). The section adds no horizontal scroll.
 
 Skills of the Résumé, built site, checked by a script and by screenshots,
 2026-12-30 (`resume-skills`), on the same addresses and sizes: 19.65:1 for the
@@ -76,6 +78,16 @@ rest at the lowest. No text is cut or overlaps, also with the sections' text at
 the button, and each of the 15 Tab stops (27 when open) shows its outline
 whole. The sections add no horizontal scroll: the page keeps its 3 px at
 320 px.
+
+Résumé download on Home and the Résumé, built site, checked by a script and by
+screenshots, 2026-12-30 (`resume-pdf`), on `/`, `/pt`, `/resume` and
+`/pt/resume` at 1280x800, 768x1024, 375x667 and 320x568: the link's text is at
+least 14.68:1 and its border 3.71:1. Each is one Tab stop, its focus outline
+shows whole, and Enter downloads the file. Nothing is cut or overlaps, also
+with the text at 200%; the link adds no horizontal scroll (the Résumé keeps its
+3 px at 320 px). The PDFs are tagged, with their language and title, headings,
+paragraphs, links and the language of each certificate's name; no PDF validator
+or screen reader has read them.
 
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus

@@ -7,6 +7,8 @@
 /bazel-out
 # Written from src/styles/tokens.ts before start, build and test
 /src/styles/tokens.css
+# The résumé PDF, written by scripts/write-resume-pdf.mjs
+/public/assets/resume/
 
 # Environment files: never committed. .env.example holds names only.
 .env*

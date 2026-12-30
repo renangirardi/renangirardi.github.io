@@ -29,6 +29,7 @@ const ENGLISH = {
   address: '/resume',
   lang: 'en',
   heading: 'Summary',
+  button: 'Download résumé (PDF)',
   paragraph:
     'Senior fullstack engineer working with Angular, React and Node.js. I have worked with the web since 2010, when I started building sites in WordPress as a marketing analyst, and have been at Dell Technologies since 2020.',
 };
@@ -36,6 +37,7 @@ const PORTUGUESE = {
   address: '/pt/resume',
   lang: 'pt-BR',
   heading: 'Resumo',
+  button: 'Baixar currículo (PDF)',
   paragraph:
     'Engenheiro fullstack sênior, trabalho com Angular, React e Node.js. Trabalho com web desde 2010, quando comecei a criar sites em WordPress como analista de marketing, e estou na Dell Technologies desde 2020.',
 };
@@ -69,6 +71,7 @@ describe('Résumé summary on the site', () => {
     expect(site.textsOf(SUMMARY)).toEqual([
       expected.heading,
       expected.paragraph,
+      expected.button,
     ]);
     const page = site.app.textContent!.replace(/\s+/g, ' ');
     expect(REMOVED.filter((text) => page.includes(text))).toEqual([]);
@@ -83,7 +86,7 @@ describe('Résumé summary on the site', () => {
       expectTexts(expected);
     });
 
-    it(`has one h2, then one p, and no image or control, before the skills at ${address}`, async () => {
+    it(`has one h2, then one p, no image and one link, before the skills at ${address}`, async () => {
       await site.open(address);
       const host = find('app-cv-summary');
       const section = find(SUMMARY);
@@ -98,10 +101,12 @@ describe('Résumé summary on the site', () => {
       ).toEqual(['H2', 'P']);
       expect(
         section.querySelectorAll(
-          'img, svg, picture, canvas, i, a, button, [role], app-button',
+          'img, svg, picture, canvas, i, button, [role], app-button',
         ).length,
       ).toBe(0);
-      expect(all.filter((e) => e.tabIndex >= 0)).toEqual([]);
+      const links = Array.from(section.querySelectorAll('a'));
+      expect(links.length).toBe(1);
+      expect(all.filter((e) => e.tabIndex >= 0)).toEqual(links);
       expect(
         [section, ...all].filter(
           (e) => getComputedStyle(e).backgroundImage !== 'none',
@@ -112,7 +117,7 @@ describe('Résumé summary on the site', () => {
     it(`has ${lang} around the summary at ${address}`, async () => {
       await site.open(address);
 
-      expect(languagesAround(SUMMARY)).toEqual([lang, lang]);
+      expect(languagesAround(SUMMARY)).toEqual([lang, lang, lang]);
       expect(find(SUMMARY).getAttribute('lang')).toBe(lang);
       expect(find('app-cv-summary').querySelectorAll('[lang]').length).toBe(1);
     });
@@ -128,7 +133,7 @@ describe('Résumé summary on the site', () => {
       await site.open(to.address);
 
       expectTexts(to);
-      expect(languagesAround(SUMMARY)).toEqual([to.lang, to.lang]);
+      expect(languagesAround(SUMMARY)).toEqual([to.lang, to.lang, to.lang]);
     });
   }
 });

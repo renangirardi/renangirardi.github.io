@@ -137,8 +137,8 @@ The first four entries share one branch, in this order, and one pull request whe
   icons it uses. Detail: `docs/features/resume-skills.md`.
 - **resume-certificates** — `done`. Degrees kept, a few certificates highlighted, the rest
   behind "see all". Replaces the sortable list. Detail: `docs/features/resume-certificates.md`.
-- **resume-pdf** — `planned`. Résumé download in English and Portuguese, without an e-mail
-  address, from Home and Résumé.
+- **resume-pdf** — `done`. Résumé download in English and Portuguese, without an e-mail
+  address, from Home and Résumé. Detail: `docs/features/resume-pdf.md`.
 
 ### Planned: About
 

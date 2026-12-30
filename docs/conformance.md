@@ -117,8 +117,8 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
 22. Commits up to and including this adoption mostly do not follow
     the format. History is not rewritten for that; new commits follow it.
 23. Done by `ci-checks`: `gitleaks` in CI, over the history.
-24. Branch protection on `main` is set by Renan by hand, once `CI passed` has run on
-    `main`. Steps: `guilds/stack/ship.md`.
+24. Done by `ci-checks`: since 2026-12-30 a ruleset, set by Renan, blocks a merge into
+    `main` until `CI passed` is green. Steps: `guilds/stack/ship.md`.
 25. Done by `content-in-repository`: no content is fetched, and the build
     checks each entry against its model.
 26. Done, as are 30 and 37.

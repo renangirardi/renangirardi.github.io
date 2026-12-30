@@ -48,7 +48,8 @@ It checks and never publishes. By the step numbers of the Ops/Infra Guild:
 - Git hooks (`commit-msg`, `pre-push`): none. **Missing**.
 
 ### Block the merge (by hand, by Renan)
-Not turned on yet. After the CI is on `main` and `CI passed` has run once:
+On since 2026-12-30: a ruleset named `main` blocks the merge of a pull request
+until `CI passed` is green. To set it up again:
 1. Repository **Settings**, **Rules**, **Rulesets**, **New branch ruleset**.
 2. Name it `main`, set enforcement to **Active**, leave the bypass list empty,
    and add the default branch as target.
@@ -56,7 +57,7 @@ Not turned on yet. After the CI is on `main` and `CI passed` has run once:
    could not merge alone.
 4. Turn on **Require status checks to pass**, and add `CI passed`, from GitHub
    Actions.
-5. Keep **Block force pushes** on, and save. A red pull request must now show
+5. Keep **Block force pushes** on, and save. A red pull request must then show
    the merge blocked.
 6. **Settings**, **General**, **Pull Requests**: leave only **Allow merge
    commits** on. A squash would put on `main` a message no check has read.

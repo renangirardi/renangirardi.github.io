@@ -40,7 +40,8 @@ visitors. It reads content only.
   entry. Git is the only store.
 - The summary, skills, experience, degrees and certificates of the Résumé are
   each a set of texts in two languages in the same folder, with its own type.
-  Their components read them directly, with no service.
+  Their components read them directly, with no service. The script that
+  writes the résumé PDF reads the same sets.
 - They are built into the application: the site makes no request for its
   content, and a content change needs a new deploy.
 - The content services in `src/app/core/services/` read these files and keep
@@ -89,7 +90,9 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   from `simple-icons`: the whole package would not fit.
 
 ## Publishing
-`npm run build` writes static files, and `npm run deploy` publishes them
+`npm run build` writes static files, the two résumé PDFs among them
+([ADR 0006](adr/0006-resume-pdf-written-before-each-build.md)), and
+`npm run deploy` publishes them
 from the developer's machine. A CI on GitHub Actions
 (`.github/workflows/ci.yml`) checks every pull request and push to `main`; it
 publishes nothing. Detail: `guilds/stack/ship.md`.
@@ -129,7 +132,7 @@ detailed. They name the decision to take, not the answer.
    with the page's language, and so are the summary, skills, experience,
    degrees and certificates of the Résumé. Left: the other page texts, still in
    English and marked `en` (`app.component.html`).
-4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
+4. **Content format** — `bilingual-texts`, `project-page`.
    The format gives one text in two languages one type, usable in interface
    texts and content files, with a check for a missing or empty side. The types
    of `core/models/` still hold one language, and dates are free text
@@ -149,8 +152,10 @@ detailed. They name the decision to take, not the answer.
    `src/app/app.routes.ts`, which keeps the query string and fragment and
    leaves no history entry. The host has no redirects, so each old address
    also gets its own files (`scripts/write-page-files.mjs`). Left: `/contact`.
-8. **Résumé PDF** — `resume-pdf`. Nothing in the project generates a PDF.
-   The PDF and the page need the same content source, or they will differ.
+8. **Résumé PDF** — settled by `resume-pdf`
+   ([ADR 0006](adr/0006-resume-pdf-written-before-each-build.md)): the PDF and
+   the page read the same sets of texts. Left: the files have two pages, and a
+   longer text fails the build.
 9. **Design tokens** — settled by `visual-identity`
    ([ADR 0005](adr/0005-design-tokens-and-font.md)). `src/styles/tokens.ts` is
    the only source; `scripts/write-token-css.mjs` writes it as CSS variables and

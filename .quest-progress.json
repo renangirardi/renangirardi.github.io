@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T17:05:00Z",
+  "updatedAt": "2026-12-30T18:35:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -333,6 +333,24 @@
       "baseline": {
         "recordedAt": "2026-12-30T17:05:47Z",
         "passing": 866,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "resume-pdf",
+      "brief": "docs/features/resume-pdf.md",
+      "status": "done",
+      "note": "main was merged in after the baseline, with ci-checks: 1060 passing, 0 failing on 2026-12-30. The developer approved every Checkpoint one by one. The orchestrator applied the guilds/stack edits. Warden: no blocking findings, 5 non-blocking. The developer had the orchestrator fix 1 (a file that cannot be written), 2 (links tagged in the PDF) and 3 (a message), without the fix cycle or a new review, which departs from the Guild. Accepted as they are: 4 (the glyph check reads a private property of pdfkit) and 5 (the branch name, which the environment sets).",
+      "forgedAt": "2026-12-30T17:48:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T17:42:46Z",
+        "passing": 970,
         "failing": []
       },
       "steps": {
