@@ -137,7 +137,8 @@ detailed. They name the decision to take, not the answer.
 5. **Content read through asynchronous services** — every entry that adds a
    page. The content is already in the application, but each consumer of a
    service still waits for a promise. The Résumé's summary, skills and
-   experience do not. Making the services synchronous changes all pages and their tests.
+   experience do not. Making the services synchronous changes all pages and
+   their tests.
 6. **Project fields** — `project-page`, `project-code-links`, `dell-page`.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.

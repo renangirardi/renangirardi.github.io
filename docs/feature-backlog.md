@@ -135,7 +135,7 @@ The first four entries share one branch, in this order, and one pull request whe
   Replaces the objectives, summary and picture. Detail: `docs/features/resume-summary.md`.
 - **resume-experience** — `done`. Six jobs with what he did, in both languages, adding the
   senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
-- **resume-skills** — `in-progress`. Technologies in groups replace the skill bars. Loads only the
+- **resume-skills** — `done`. Technologies in groups replace the skill bars. Loads only the
   icons it uses. Detail: `docs/features/resume-skills.md`.
 - **resume-certificates** — `planned`. Degrees kept, a few certificates highlighted and the rest
   behind "see all". Replaces the current sortable list.

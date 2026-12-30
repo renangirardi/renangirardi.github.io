@@ -290,7 +290,8 @@
     {
       "slug": "resume-skills",
       "brief": "docs/features/resume-skills.md",
-      "status": "in-progress",
+      "status": "done",
+      "note": "The developer approved every Checkpoint one by one, and asked on 2026-12-30 that every Checkpoint always stop, from now on. The Languages group and its levels are not in the approved texts; the developer approved them at the Herald Checkpoint. The orchestrator applied the guilds/stack edits the Brief asks for. Warden: 6 non-blocking findings. On 2026-12-30 the developer had them fixed by the orchestrator (4 texts, one test that every icon name draws an icon, this file), without the fix cycle or a new review, which departs from the Guild. Left open: the branch name, which the environment sets, and no permanent check of the build limits until there is CI.",
       "forgedAt": "2026-12-30T16:20:00Z",
       "baseline": {
         "recordedAt": "2026-12-30T16:34:09Z",
@@ -302,7 +303,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

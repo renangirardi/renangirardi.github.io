@@ -27,6 +27,7 @@ import {
   siWordpress,
 } from 'simple-icons';
 
+import { simpleIconsSlugs } from '../../../core/utils/simple-icons-slugs/simple-icons-slugs';
 import { SimpleIconsComponent } from './simple-icons.component';
 
 const NAMED_ICONS: [string, SimpleIcon][] = [
@@ -93,6 +94,15 @@ describe('SimpleIconsComponent icon by name', () => {
       expect(attribute(page, 'svg > path', 'fill')).toBe(`#${icon.hex}`);
     });
   }
+
+  // A name added to the list without importing its icon would show no icon.
+  it('draws an icon for every name in the list of names', () => {
+    const withoutIcon = Object.keys(simpleIconsSlugs).filter(
+      (iconName) => !render({ iconName }).querySelector('svg > path'),
+    );
+
+    expect(withoutIcon).toEqual([]);
+  });
 
   for (const name of OTHER_NAMES) {
     it(`draws nothing for "${name}"`, () => {
