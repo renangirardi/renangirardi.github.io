@@ -80,7 +80,7 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
    A tool would be a new package. `clean-clone-build`, which it waited for, is done.
 6. Logic inside components, each covered by the entry that replaces it:
    - `cv-education.component.ts`, certificate order: done by `resume-certificates`
-   - `image-gallery.component.ts`, which images to show: `about-gallery`
+   - `image-gallery.component.ts`, which images to show: done by `about-gallery`
    - `image-slider.component.ts`, next and previous image: `project-page`
    - `homepage-banner.component.ts`, rotation: removed by `home-opening`
 7. `src/app/core/` holds pure logic and Angular services
@@ -122,18 +122,18 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
 25. Done by `content-in-repository`: no content is fetched, and the build
     checks each entry against its model.
 26. Done, as are 30 and 37.
-27. Keyboard: `projects-page`, `about-gallery`, `project-page`. `site-header`:
+27. Keyboard: `projects-page`, `project-page`. `site-header` and `about-gallery`:
     done.
-28. `about-gallery`, `project-page`. `resume-skills`, `contact-footer` and
-    `site-header`: done.
+28. `project-page`. `resume-skills`, `contact-footer`, `site-header` and
+    `about-gallery`: done.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: done by `resume-certificates`. Reduced motion: `steady-pages`.
 31. The script: done by `contact-footer`. The text font is in the site since
     `visual-identity`; Material Symbols still comes from Google. The content part
     is done by `content-in-repository`.
-32. `about-gallery`; `home-opening` and `contact-footer` did their parts. `content-in-repository`
-    removed the services' requests and their error handling.
+32. Done: `home-opening`, `contact-footer` and `about-gallery` did their parts.
+    `content-in-repository` removed the services' requests and their error handling.
 33. `content-in-repository` tests the content through the services.
     `test-suite-repair` took the tests off the network.
 34. Done by `unused-files-cleanup` and `home-projects`, which removed the switched-off section.

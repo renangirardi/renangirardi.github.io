@@ -71,10 +71,11 @@ describe('The whole site under /pt', () => {
   const RESUME_EDUCATION = 'app-cv-education';
   const RESUME_CERTIFICATES = 'app-cv-certificates';
 
-  // The three translated parts of About; its galleries are still in English.
+  // The four translated parts of About.
   const ABOUT_INTRODUCTION = 'app-about-me > section:has(h1)';
   const ABOUT_INTERESTS = 'app-about-me > section:has(dl)';
   const ABOUT_CTHULHU = 'app-about-me-ai [lang]';
+  const ABOUT_GALLERY = 'app-image-gallery';
 
   // The text of the contents, without that of the translated parts.
   function textOutsideTranslated(): string {
@@ -91,6 +92,7 @@ describe('The whole site under /pt', () => {
     copy.querySelector(ABOUT_INTRODUCTION)?.remove();
     copy.querySelector(ABOUT_INTERESTS)?.remove();
     copy.querySelector(ABOUT_CTHULHU)?.remove();
+    copy.querySelector(ABOUT_GALLERY)?.remove();
     return copy.textContent!;
   }
 
@@ -119,7 +121,7 @@ describe('The whole site under /pt', () => {
       expect(textsOf('.nav a:not([lang])')).toEqual(menu);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
       // The page contents are still in English, but for four parts of Home,
-      // five sections of the Résumé and three parts of About.
+      // five sections of the Résumé and four parts of About.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -170,9 +172,12 @@ describe('The whole site under /pt', () => {
         expect(degrees.getAttribute('lang')).toBe('pt-BR');
         expect(certificates.getAttribute('lang')).toBe('pt-BR');
       } else if (english === '/about') {
-        const parts = [ABOUT_INTRODUCTION, ABOUT_INTERESTS, ABOUT_CTHULHU].map(
-          (part) => contents().querySelector(part)!,
-        );
+        const parts = [
+          ABOUT_INTRODUCTION,
+          ABOUT_INTERESTS,
+          ABOUT_CTHULHU,
+          ABOUT_GALLERY,
+        ].map((part) => contents().querySelector(part)!);
         expect(marked).toEqual(parts);
         for (const part of parts) {
           expect(part.getAttribute('lang')).toBe('pt-BR');

@@ -1,70 +1,70 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
-  ElementRef,
-  HostListener,
-  Input,
-  ViewChild,
+  inject,
+  OnInit,
 } from '@angular/core';
-import { ImageGalleryService } from '../../../core/services/image-gallery.service';
-import { ImageGalleryItem } from '../../../core/models/image-gallery-item';
 
+import { INTERFACE_TEXTS } from '../../../core/content/interface-texts';
+import { ImageGalleryItem } from '../../../core/models/image-gallery-item';
+import { ImageGalleryService } from '../../../core/services/image-gallery.service';
+import { LanguageService } from '../../../core/services/language.service';
+
+/** The images in a grid, each enlarged in one modal dialog. */
 @Component({
   selector: 'app-image-gallery',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [CommonModule],
   templateUrl: './image-gallery.component.html',
-  styleUrl: './image-gallery.component.css',
+  styleUrls: [
+    './image-gallery.component.css',
+    './image-gallery-dialog.component.css',
+  ],
+  host: { '[attr.lang]': 'language.current' },
 })
-export class ImageGalleryComponent {
-  @ViewChild('myImg') myImg!: ElementRef;
-  @ViewChild('modal') modal!: ElementRef;
-  @ViewChild('img01') img01!: ElementRef;
-  @ViewChild('close') close!: ElementRef;
-  @Input() galleryImages!: string;
+export class ImageGalleryComponent implements OnInit {
+  protected readonly language = inject(LanguageService);
+  protected readonly texts = INTERFACE_TEXTS;
+  private readonly service = inject(ImageGalleryService);
+  private readonly changes = inject(ChangeDetectorRef);
 
-  imageGalleryItems: ImageGalleryItem[] = [];
+  protected images: ImageGalleryItem[] = [];
+  protected opened?: ImageGalleryItem;
+  private opener?: HTMLElement;
 
-  @HostListener('document:keydown.escape')
-  onEscKey() {
-    this.closeModal();
+  protected get caption(): string {
+    return this.opened ? this.language.text(this.opened.alt) : '';
   }
 
-  constructor(private imageGalleryService: ImageGalleryService) {}
-
-  ngOnInit() {
-    this.loadGalleryImages();
+  async ngOnInit(): Promise<void> {
+    this.images = await this.service.getAboutMeImages();
   }
 
-  loadGalleryImages() {
-    if (this.galleryImages === 'about-me-1') {
-      this.imageGalleryService.getAboutMeImages().then((images) => {
-        for (let index = 0; index < 6; index++) {
-          this.imageGalleryItems.push(images[index]);
-        }
-      });
-    } else if (this.galleryImages === 'about-me-2') {
-      this.imageGalleryService.getAboutMeImages().then((images) => {
-        for (let index = 6; index < 12; index++) {
-          this.imageGalleryItems.push(images[index]);
-        }
-      });
-    }
+  protected open(
+    image: ImageGalleryItem,
+    opener: HTMLElement,
+    dialog: HTMLDialogElement,
+  ): void {
+    this.opened = image;
+    this.opener = opener;
+    // Before opening: the app coalesces events, and would write the image and
+    // the name of the dialog only in the next frame.
+    this.changes.detectChanges();
+    dialog.showModal();
+    // The browser keeps the scroll of the last time.
+    dialog.scrollTop = 0;
   }
 
-  openModal(myImg: HTMLImageElement) {
-    this.modal.nativeElement.style.display = 'block';
-    this.img01.nativeElement.src = myImg.src;
+  // The figure and the button are children: only a click around them has the
+  // dialog itself as its target.
+  protected closeOnOutsideClick(event: MouseEvent): void {
+    const dialog = event.currentTarget as HTMLDialogElement;
+    if (event.target === dialog) dialog.close();
   }
 
-  closeModal() {
-    this.modal.nativeElement.style.display = 'none';
-  }
-
-  onBackgroundClick(event: MouseEvent) {
-    if (event.target === this.modal.nativeElement) {
-      this.closeModal();
-    }
+  // Safari does not focus a button on click, so the browser alone would not
+  // give the focus back to it.
+  protected returnFocus(): void {
+    this.opener?.focus();
   }
 }

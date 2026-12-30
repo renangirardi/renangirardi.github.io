@@ -66,18 +66,18 @@ describe('about-page look', () => {
   });
 
   // Width, size of the h1, the h2 and the introduction's paragraphs, side
-  // padding, interests per row, and the gap between the galleries.
+  // padding, interests per row, and the gallery's columns and gap.
   const widths = [
-    [1280, '64px', '52px', '21px', '64px', 4, 24],
-    [768, '40px', '33.792px', '18px', '38.4px', 2, 12.8],
-    [375, '40px', '32px', '18px', '20px', 1, 12.8],
-    [320, '40px', '32px', '18px', '20px', 1, 12.8],
+    [1280, '64px', '52px', '21px', '64px', 4, 4, '20px'],
+    [768, '40px', '33.792px', '18px', '38.4px', 2, 3, '16px'],
+    [375, '40px', '32px', '18px', '20px', 1, 2, '12px'],
+    [320, '40px', '32px', '18px', '20px', 1, 2, '12px'],
   ] as const;
-  for (const [width, h1, h2, text, side, columns, gap] of widths) {
+  for (const [width, h1, h2, text, side, columns, tiles, gap] of widths) {
     it(`has the sizes, columns and spacing of ${width} px, with no sideways scroll`, () => {
       const measured = inWidth(page, width, () => {
         const interests = all('dl > div').map(box);
-        const [first, second] = all('app-image-gallery').map(box);
+        const images = all('app-image-gallery li').map(box);
         const portrait = box(one('.portrait'));
         const texts = box(one('.introduction__texts'));
         return {
@@ -91,7 +91,8 @@ describe('about-page look', () => {
           stacked: texts.top >= portrait.bottom,
           columns: interests.filter(({ top }) => top === interests[0].top)
             .length,
-          gap: second.top - first.bottom,
+          tiles: images.filter(({ top }) => top === images[0].top).length,
+          gap: css('app-image-gallery ul', 'row-gap', 'column-gap'),
           overflow: overflowOf(page),
         };
       });
@@ -101,7 +102,8 @@ describe('about-page look', () => {
       expect(measured.portrait).toEqual([200, 236]);
       expect(measured.stacked).toBe(width < 600);
       expect(measured.columns).toBe(columns);
-      expect(measured.gap).toBeCloseTo(gap, 1);
+      expect(measured.tiles).toBe(tiles);
+      expect(measured.gap).toEqual([gap, gap]);
       expect(measured.overflow).toBe(0);
     });
   }

@@ -8,7 +8,7 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 
 - **Dynamic Portfolio & CV:** Structured presentation of professional experience, education, and projects, from typed content files.
 - **Custom UI Components:** Fully custom-built, lightweight UI elements (Image Galleries, Sliders, and Tags) crafted without relying on heavy external component libraries (like Material or Bootstrap).
-- **About Page:** A short introduction and interests in English and Portuguese, followed by a gallery of AI-made images of Cthulhu.
+- **About Page:** A short introduction and interests in English and Portuguese, followed by a gallery of AI-made images of Cthulhu, which open enlarged by mouse or keyboard.
 - **Content in the Repository:** The site's content (experience, education, certificates, projects and gallery images) is kept in typed TypeScript files in `src/app/core/content/`, so the build checks every entry.
 - **Deployment:** Published to GitHub Pages with `angular-cli-ghpages`, by a command run by hand. A CI on GitHub Actions checks every pull request and publishes nothing.
 

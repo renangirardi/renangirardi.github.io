@@ -8,7 +8,7 @@ import { restoreDocument } from '../testing/restore-document';
 
 const PAGE = 'app-about-me';
 const INSTAGRAM = 'https://www.instagram.com/ai.cthulhu';
-// The close button of each gallery's enlarged image.
+// The close button of the gallery's enlarged image.
 const CLOSE = '×';
 
 const ENGLISH = {
@@ -80,7 +80,6 @@ describe('about-page on the site', () => {
       '@ai.cthulhu',
       '.',
       CLOSE,
-      CLOSE,
     ]);
     // The space before the link, and none before the full stop.
     expect(
@@ -93,7 +92,9 @@ describe('about-page on the site', () => {
     expect(all(`${PAGE} dt`).length).toBe(4);
     expect(all(`${PAGE} dd`).length).toBe(4);
     expect(
-      all('app-inner-banner, app-next-page, app-button, app-about-me button'),
+      all(
+        'app-inner-banner, app-next-page, app-button, app-about-me button:not(app-image-gallery button)',
+      ),
     ).toEqual([]);
   }
 
@@ -106,7 +107,7 @@ describe('about-page on the site', () => {
       expectContent(expected);
     });
 
-    it(`criterion 2: marks every new text and the portrait ${lang}, and the galleries en, at ${address}`, async () => {
+    it(`criterion 2: marks every new text and the portrait and images ${lang}, at ${address}`, async () => {
       await site.open(address);
 
       const added = all(
@@ -115,8 +116,8 @@ describe('about-page on the site', () => {
       expect(added.length).toBe(16);
       expect(added.map(langAround)).toEqual(added.map(() => lang));
       const images = all('app-image-gallery img');
-      expect(images.length).toBeGreaterThan(12);
-      expect(images.map(langAround)).toEqual(images.map(() => 'en'));
+      expect(images.length).toBe(13);
+      expect(images.map(langAround)).toEqual(images.map(() => lang));
     });
   }
 
@@ -164,46 +165,39 @@ describe('about-page on the site', () => {
     expect([image.offsetWidth, image.offsetHeight]).toEqual([200, 248]);
   });
 
-  it('criterion 3: has no animation or transition outside the galleries', async () => {
+  it('criterion 3: has no animation or transition', async () => {
     await site.open('/pt/about');
-
-    all('app-image-gallery').forEach((gallery) => gallery.remove());
 
     expect(moving(one(PAGE))).toEqual([]);
   });
 
-  it('criterion 4: holds the 12 images in two galleries, in order, after the Cthulhu paragraph', async () => {
+  it('criterion 4: holds the 12 images in one gallery, in order, after the Cthulhu paragraph', async () => {
     await site.open('/about');
 
     const paragraph = one(`${PAGE} a`).parentElement!;
     const galleries = all('app-image-gallery');
-    expect(galleries.length).toBe(2);
-    for (const gallery of galleries) {
-      expect(paragraph.compareDocumentPosition(gallery)).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING,
-      );
-    }
-    const numbers = galleries.map((gallery) =>
-      Array.from(gallery.querySelectorAll('.imageItem img'), (image) =>
-        image.getAttribute('src'),
-      ),
+    expect(galleries.length).toBe(1);
+    expect(paragraph.compareDocumentPosition(galleries[0])).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    const sources = all('app-image-gallery li img').map((image) =>
+      image.getAttribute('src'),
     );
     const source = (n: number) =>
       `assets/images/about-me/ai.cthulhu__${String(n).padStart(2, '0')}.jpg`;
-    expect(numbers).toEqual([
-      [1, 2, 3, 4, 5, 6].map(source),
-      [7, 8, 9, 10, 11, 12].map(source),
-    ]);
+    expect(sources).toEqual(
+      Array.from({ length: 12 }, (_, i) => source(i + 1)),
+    );
   });
 
-  // Nothing around the galleries may confine the enlarged image.
+  // Nothing around the gallery may confine the enlarged image.
   it('criterion 4: enlarges an image over the whole window, above the page and the header', async () => {
     await site.open('/about');
 
-    all('app-image-gallery .imageItem img')[11].click();
+    all('app-image-gallery li img')[11].click();
     await site.settle();
 
-    const modal = all('app-image-gallery .modal')[1];
+    const modal = one('app-image-gallery dialog');
     const { x, y, width, height } = modal.getBoundingClientRect();
     const root = document.documentElement;
     expect([x, y, width, height]).toEqual([

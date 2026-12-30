@@ -32,28 +32,18 @@ describe('ImageGalleryComponent with images', () => {
   let page: HTMLElement;
 
   const thumbnails = () =>
-    Array.from(page.querySelectorAll<HTMLImageElement>('.imageItem img'));
+    Array.from(page.querySelectorAll<HTMLImageElement>('li img'));
   const sources = () => thumbnails().map((img) => img.getAttribute('src'));
-  const modal = () => page.querySelector<HTMLElement>('.modal')!;
-  const names = (from: number, to: number) =>
-    fakeImages(12)
-      .slice(from - 1, to)
-      .map((image) => image.src);
+  const dialog = () => page.querySelector('dialog')!;
 
-  function render(gallery: string) {
+  function render() {
     fixture = TestBed.createComponent(ImageGalleryComponent);
-    fixture.componentRef.setInput('galleryImages', gallery);
     fixture.autoDetectChanges();
     page = fixture.nativeElement;
   }
 
   async function imagesArrive() {
     images.resolve(fakeImages(12));
-    await fixture.whenStable();
-  }
-
-  async function press(key: string) {
-    document.dispatchEvent(new KeyboardEvent('keydown', { key }));
     await fixture.whenStable();
   }
 
@@ -74,7 +64,7 @@ describe('ImageGalleryComponent with images', () => {
   });
 
   it('shows an image once the data arrives, without a manual change detection', async () => {
-    render('about-me-1');
+    render();
     expect(thumbnails().length).toBe(0);
 
     await imagesArrive();
@@ -83,62 +73,23 @@ describe('ImageGalleryComponent with images', () => {
     expect(thumbnails()[0].alt).toBe('Fake image 1');
   });
 
-  it('shows images 1 to 6 of 12 for about-me-1', async () => {
-    render('about-me-1');
+  it('shows all 12 images, in order', async () => {
+    render();
 
     await imagesArrive();
 
-    expect(sources()).toEqual(names(1, 6));
-  });
-
-  it('shows images 7 to 12 of 12 for about-me-2', async () => {
-    render('about-me-2');
-
-    await imagesArrive();
-
-    expect(sources()).toEqual(names(7, 12));
-  });
-
-  it('shows no image and requests none for an unknown gallery name', async () => {
-    render('unknown');
-
-    await fixture.whenStable();
-
-    expect(getImages).not.toHaveBeenCalled();
-    expect(thumbnails().length).toBe(0);
+    expect(sources()).toEqual(fakeImages(12).map((image) => image.src));
   });
 
   it('shows a clicked image enlarged', async () => {
-    render('about-me-1');
+    render();
     await imagesArrive();
-    expect(getComputedStyle(modal()).display).toBe('none');
+    expect(dialog().open).toBeFalse();
 
     thumbnails()[2].click();
 
-    expect(getComputedStyle(modal()).display).toBe('block');
-    expect(page.querySelector<HTMLImageElement>('.modal-content')!.src).toBe(
-      thumbnails()[2].src,
-    );
-  });
-
-  it('hides the enlarged image when Escape is pressed', async () => {
-    render('about-me-1');
-    await imagesArrive();
-    thumbnails()[0].click();
-
-    await press('Escape');
-
-    expect(getComputedStyle(modal()).display).toBe('none');
-  });
-
-  it('keeps the enlarged image when another key is pressed', async () => {
-    render('about-me-1');
-    await imagesArrive();
-    thumbnails()[0].click();
-
-    await press('Enter');
-
-    expect(getComputedStyle(modal()).display).toBe('block');
+    expect(dialog().matches(':modal')).toBeTrue();
+    expect(dialog().querySelector('img')!.src).toBe(thumbnails()[2].src);
   });
 });
 
@@ -150,9 +101,9 @@ describe('ImageGalleryComponent close button', () => {
     const fixture = TestBed.createComponent(ImageGalleryComponent);
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
-    page.querySelector<HTMLElement>('.modal')!.style.display = 'block';
+    page.querySelector('dialog')!.showModal();
 
-    const close = getComputedStyle(page.querySelector('.close')!);
+    const close = getComputedStyle(page.querySelector('dialog button')!);
 
     expect(close.backgroundColor).toBe('rgba(3, 13, 16, 0.8)');
     expect(close.borderTopColor).toBe('rgb(79, 138, 134)');

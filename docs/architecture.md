@@ -60,7 +60,7 @@ Three layers, as the README describes them:
   `core/utils/page-language/`.
 - `src/app/shared/` — visual components without a page of their own.
   Imports from `core/`. The image gallery asks a service for its own
-  data, so it is not a purely visual component.
+  data and follows the page's language, so it is not a purely visual component.
 - `src/app/features/` — the pages, and blocks used by several pages.
   Imports from `core/` and `shared/`. No page imports another page.
 
@@ -132,13 +132,14 @@ detailed. They name the decision to take, not the answer.
    languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the menu,
    footer and tab titles written in it. All of Home is translated and marked
    with the page's language, and so are the summary, skills, experience,
-   degrees and certificates of the Résumé, and About but for its gallery.
+   degrees and certificates of the Résumé, and all of About.
    Left: the other page texts, still in English and marked `en`
    (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`.
    The format gives one text in two languages one type, usable in interface
    texts and content files, with a check for a missing or empty side. The types
-   of `core/models/` still hold one language, and dates are free text
+   of `core/models/` still hold one language, but for the gallery images, whose
+   texts hold two, and dates are free text
    (`year: string`). Jobs, degrees and certificates are settled: the sets of
    texts of the Résumé, with lists and periods as texts. The entries that
    translate content still decide the shape of projects in two languages.

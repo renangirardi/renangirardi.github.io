@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`about-page`).
+> of truth. Updated 2026-12-30 by Artificer (`about-gallery`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`. In the `services` row, `utils` is `page-language` and
@@ -10,7 +10,7 @@
 ## Modules
 | Path | Responsibility | Depends on |
 |---|---|---|
-| `src/app/core/models/` | Types of the site content | — |
+| `src/app/core/models/` | Types of the site content | translated-text |
 | `src/app/core/utils/simple-icons-slugs/` | Technology name to icon id | — |
 | `src/app/core/utils/page-language/` | Language of an address, in a language, of a part | — |
 | `src/app/core/utils/current-page-mark/` | Whether a link is to the page shown | — |
@@ -25,7 +25,7 @@
 | `src/app/shared/components/button/` | Button that navigates to a route | — |
 | `src/app/shared/components/footer/` | Footer of every page: the contact | content, services |
 | `src/app/shared/components/header/` | Top bar | services, content, current-page-mark |
-| `src/app/shared/components/image-gallery/` | Enlargeable image grid | models, services |
+| `src/app/shared/components/image-gallery/` | Enlargeable image grid | models, services, content |
 | `src/app/shared/components/image-slider/` | Slider for a list of images | — |
 | `src/app/shared/components/resume-download/` | PDF link | content, services, translated-text |
 | `src/app/shared/components/simple-icons/` | Technology icon, by name | simple-icons-slugs |

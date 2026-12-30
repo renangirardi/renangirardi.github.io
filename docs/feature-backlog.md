@@ -78,8 +78,8 @@ The first four entries share one branch, in this order, and one pull request whe
   buttons (`app-button`), focus outline, contrast, logo and favicon. Detail:
   `docs/features/visual-identity.md`.
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
-  motion is respected. Split from `visual-identity`. Today: 3 px of sideways scroll on the Résumé
-  at 320 px.
+  motion is respected. Split from `visual-identity`. The About gallery is left out: it has both
+  since `about-gallery`. Today: 3 px of sideways scroll on the Résumé at 320 px.
 - **ci-checks** — `done`. GitHub runs every check on each pull request and each push to
   `main`, and one final check says whether all passed, so that Renan can block the merge of a
   broken change. Detail: `docs/features/ci-checks.md`.
