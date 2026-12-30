@@ -310,6 +310,7 @@
       "slug": "ci-checks",
       "brief": "docs/features/ci-checks.md",
       "status": "in-progress",
+      "note": "On 2026-12-30 the developer approved the Brief at the Herald Checkpoint with its proposed defaults: the formatting commit, claude/ branches, gitleaks as a program, the coverage floor raised by hand, seven criteria kept as one feature, and a throwaway pull request. No characterization step: the only existing code changed is formatted.",
       "forgedAt": "2026-12-30T17:05:47Z",
       "baseline": {
         "recordedAt": "2026-12-30T17:05:47Z",
@@ -317,7 +318,7 @@
         "failing": []
       },
       "steps": {
-        "herald": { "status": "done", "checkpoint": "pending" },
+        "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "pending", "checkpoint": "pending" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }

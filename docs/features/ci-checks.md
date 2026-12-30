@@ -112,8 +112,8 @@ After this is merged and `CI passed` has run once:
 - CI is built now, as its own item, in parallel with `resume-certificates`. Publishing is a separate
   item, and he turns on the merge block himself.
 
-### For Renan at the Checkpoint: proposed defaults
-1. **Formatting: needs his explicit yes, not given yet.** One commit formats the 29 files. If
+### Proposed defaults, confirmed by Renan at the Herald Checkpoint (2026-12-30)
+1. **Formatting.** One commit formats the 29 files. If
    `resume-certificates` merges first, `main` is merged in and only what is left is formatted.
    Alternative: the format check stays out of the workflow, and row 12 stays open.
 2. **`claude/` branches are accepted**, a deviation from Code Style, "Branch naming": the cloud
