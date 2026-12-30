@@ -1,8 +1,8 @@
-import { ResolveFn, Route, Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { ResolveFn, Route, Router, Routes } from '@angular/router';
 
 import { HomepageComponent } from './features/pages/homepage/homepage.component';
 import { AboutMeComponent } from './features/pages/about-me/about-me.component';
-import { ContactComponent } from './features/pages/contact/contact.component';
 import { CvComponent } from './features/pages/cv/cv.component';
 import { PortfolioComponent } from './features/pages/portfolio/portfolio.component';
 import { PortfolioItemComponent } from './features/pages/portfolio/portfolio-item/portfolio-item.component';
@@ -43,11 +43,6 @@ const PAGES: Routes = [
     title: tabTitle('titleProjects'),
   },
   {
-    path: 'contact',
-    component: ContactComponent,
-    title: tabTitle('titleContact'),
-  },
-  {
     path: 'projects/:route',
     component: PortfolioItemComponent,
   },
@@ -74,6 +69,17 @@ export const routes: Routes = [
   {
     path: 'portfolio/portfolio-item/pantry-planner-mobile',
     redirectTo: 'projects/pantry-planner',
+    pathMatch: 'full',
+  },
+  // Contact is the footer of every page, so the old contact page leads to
+  // Home's. A function, because a text would lose the query string.
+  {
+    path: 'contact',
+    redirectTo: ({ queryParams }) =>
+      inject(Router).createUrlTree(['/'], {
+        queryParams,
+        fragment: 'contact',
+      }),
     pathMatch: 'full',
   },
 ];

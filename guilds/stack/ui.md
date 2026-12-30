@@ -61,12 +61,10 @@ Found while documenting; not a full accessibility review.
   the gallery and its close button (`image-gallery.component.html`), and
   the arrows and dots of the slider (`image-slider.component.html`).
 - Images with no `alt`: `image-slider`, and the enlarged image of `image-gallery`.
-- An `<h1>` in both the header and the footer.
+- An `<h1>` in the header.
 - Two tab stops for one button: where the page imports `RouterModule`,
   `routerLink` applies to `app-button` and again to its inner `<button>`
   (from reading, not tried).
-- Links with no name: `footer.component.html` line 8 (icon only) and
-  `contact.component.html` line 18 (empty).
 - `prefers-reduced-motion` is ignored: no style or script reads it.
 
 What is checked and what is not: `docs/accessibility.md`.

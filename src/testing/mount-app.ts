@@ -6,7 +6,6 @@ import { provideRouter, Router } from '@angular/router';
 
 import { AppComponent } from '../app/app.component';
 import { routes } from '../app/app.routes';
-import { ContactComponent } from '../app/features/pages/contact/contact.component';
 
 export function mountApp() {
   let fixture: ComponentFixture<AppComponent>;
@@ -21,8 +20,6 @@ export function mountApp() {
   };
 
   beforeEach(() => {
-    // Keeps the LinkedIn script away.
-    spyOn(ContactComponent.prototype, 'loadLinkedInScript');
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     mounted.router = TestBed.inject(Router);
     mounted.location = TestBed.inject(Location);

@@ -6,7 +6,6 @@ import { provideRouter, Router } from '@angular/router';
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { PORTFOLIO } from './core/content/portfolio';
-import { ContactComponent } from './features/pages/contact/contact.component';
 import { restoreDocument } from '../testing/restore-document';
 
 // Texts and links of the pages as visitors see them.
@@ -18,8 +17,6 @@ describe('The whole site under /pt', () => {
   restoreDocument();
 
   beforeEach(() => {
-    // Keeps the LinkedIn script away.
-    spyOn(ContactComponent.prototype, 'loadLinkedInScript');
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     router = TestBed.inject(Router);
     fixture = TestBed.createComponent(AppComponent);
@@ -90,7 +87,7 @@ describe('The whole site under /pt', () => {
   }
 
   const menu = ['Sobre', 'Currículo', 'Projetos'];
-  const footerLine = `Copyright © ${new Date().getFullYear()} Renan Girardi. Todos os direitos reservados.`;
+  const footerLine = `© ${new Date().getFullYear()} Renan Girardi. Porto Alegre, Brasil.`;
 
   const project = PORTFOLIO[0].route;
   const addresses = [
@@ -98,7 +95,6 @@ describe('The whole site under /pt', () => {
     '/about',
     '/resume',
     '/projects',
-    '/contact',
     ...PORTFOLIO.map(({ route }) => `/projects/${route}`),
   ];
   for (const english of addresses) {
@@ -113,7 +109,9 @@ describe('The whole site under /pt', () => {
 
       expect(textOutsideTranslated()).toBe(expected);
       expect(textsOf('.nav a')).toEqual(menu);
-      expect(textsOf('.header__contact-link button')).toEqual(['Contato']);
+      expect(textsOf('.header__contact-link a:not([lang])')).toEqual([
+        'Contato',
+      ]);
       expect(textsOf('.mobile-menu a:not([lang])')).toEqual([
         ...menu,
         'Contato',
@@ -188,9 +186,9 @@ describe('The whole site under /pt', () => {
       await open(portuguese);
 
       const links = internalLinks();
-      // The logo, three desktop links and four mobile links at least.
-      expect(links.length).toBeGreaterThanOrEqual(8);
-      expect(links.filter((href) => !/^\/pt(\/|$)/.test(href))).toEqual([]);
+      // The logo, four desktop links and four mobile links at least.
+      expect(links.length).toBeGreaterThanOrEqual(9);
+      expect(links.filter((href) => !/^\/pt(\/|#|$)/.test(href))).toEqual([]);
       expect(internalLinks('a[lang]')).toEqual([english, english]);
     });
   }
@@ -201,10 +199,11 @@ describe('The whole site under /pt', () => {
     '/pt/resume',
     '/pt/projects',
     '/about', // the desktop language link
+    '/pt/about#contact',
     '/pt/about',
     '/pt/resume',
     '/pt/projects',
-    '/pt/contact',
+    '/pt/about#contact',
     '/about', // the mobile language link
   ];
 
@@ -218,14 +217,12 @@ describe('The whole site under /pt', () => {
   });
 
   // Page, then every button on it in the order shown, with where each leads.
-  const header = ['Contato', '/pt/contact'];
   const pages: Record<string, string[][]> = {
-    '/pt': [header, ['Ver projetos', '/pt/projects']],
-    '/pt/about': [header, ['Curriculum vitæ', '/pt/resume']],
-    '/pt/resume': [header, ['Portfolio', '/pt/projects']],
-    '/pt/projects': [header, ['Contact', '/pt/contact']],
-    '/pt/contact': [header],
-    [`/pt/projects/${project}`]: [header],
+    '/pt': [['Ver projetos', '/pt/projects']],
+    '/pt/about': [['Curriculum vitæ', '/pt/resume']],
+    '/pt/resume': [['Portfolio', '/pt/projects']],
+    '/pt/projects': [],
+    [`/pt/projects/${project}`]: [],
   };
   for (const [page, expected] of Object.entries(pages)) {
     it(`has a tested row for every button of ${page}`, async () => {

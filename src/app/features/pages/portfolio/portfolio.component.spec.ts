@@ -133,19 +133,12 @@ describe('PortfolioComponent', () => {
     expect(component.isMobile).toBeTrue();
   });
 
-  it('should render NextPageComponent with correct inputs', () => {
+  it('has no next-page block', () => {
     fixture.detectChanges();
-    const nextPageDebug = fixture.debugElement.query(
-      By.directive(NextPageComponent),
-    );
-    const nextPageInstance =
-      nextPageDebug.componentInstance as NextPageComponent;
 
-    expect(nextPageInstance.nextPage).toBe('contact');
-    expect(nextPageInstance.text).toBe(
-      "Would you like to get in touch now that you've explored my portfolio?",
-    );
-    expect(nextPageInstance.btnText).toBe('Contact');
+    expect(
+      fixture.debugElement.query(By.directive(NextPageComponent)),
+    ).toBeNull();
   });
 });
 

@@ -16,7 +16,6 @@ import { routes } from './app.routes';
 import { PORTFOLIO } from './core/content/portfolio';
 import { listPageAddresses } from './core/utils/list-page-addresses/list-page-addresses';
 import { AboutMeComponent } from './features/pages/about-me/about-me.component';
-import { ContactComponent } from './features/pages/contact/contact.component';
 import { CvComponent } from './features/pages/cv/cv.component';
 import { PortfolioComponent } from './features/pages/portfolio/portfolio.component';
 
@@ -30,7 +29,14 @@ const FORWARDS: Record<string, string> = {
   '/portfolio': '/projects',
   '/portfolio/portfolio-item/personal-website': '/projects/this-site',
   '/portfolio/portfolio-item/pantry-planner-mobile': '/projects/pantry-planner',
+  '/contact': '/',
 };
+
+// The old contact page forwards to the footer, whatever fragment it had.
+function forwarded(from: string, to: string, suffix: string): string {
+  if (from !== '/contact') return to + suffix;
+  return `${to}${suffix.split('#')[0]}#contact`;
+}
 
 describe('Pages open directly', () => {
   let router: Router;
@@ -63,7 +69,7 @@ describe('Pages open directly', () => {
         const target = FORWARDS[address] ?? address;
         expect(router.url)
           .withContext(address + suffix)
-          .toBe(target + suffix);
+          .toBe(forwarded(address, target, suffix));
         const [, parent, project] = PROJECT_ADDRESS.exec(target) ?? [];
         expect(page.routeConfig?.path)
           .withContext(address + suffix)
@@ -100,8 +106,8 @@ describe('No forgotten page', () => {
       .toContain(address);
   }
 
-  it('lists the four inner pages of the site', () => {
-    ['/about', '/resume', '/projects', '/contact'].forEach(expectListed);
+  it('lists the three inner pages of the site', () => {
+    ['/about', '/resume', '/projects'].forEach(expectListed);
   });
 
   it('lists every old address', () => {
@@ -132,7 +138,6 @@ describe('Each new address shows the page its old address showed', () => {
     ['/about', AboutMeComponent, 'Renan Girardi - About Me'],
     ['/resume', CvComponent, 'Renan Girardi - Curriculum vitæ'],
     ['/projects', PortfolioComponent, 'Renan Girardi - Portfolio'],
-    ['/contact', ContactComponent, 'Renan Girardi - Contact'],
   ] as const;
   const projects = [
     ['/projects/this-site', 'Personal Website'],
@@ -224,10 +229,12 @@ describe('Old addresses forward to the new ones', () => {
       for (const suffix of ['', '?a=1&a=2#b']) {
         const opened = from + slash + suffix;
 
-        it(`ends at ${to + suffix} when ${opened} is opened`, async () => {
+        const end = forwarded(from, to, suffix);
+
+        it(`ends at ${end} when ${opened} is opened`, async () => {
           await visitFromHome(opened);
 
-          expect(addressBar()).toBe(to + suffix);
+          expect(addressBar()).toBe(end);
         });
       }
     }
@@ -257,8 +264,9 @@ describe('Old addresses forward to the new ones', () => {
       PORTFOLIO.map((project) => project.route),
     );
 
+    // Home needs no file of its own, so it is not listed.
     Object.values(FORWARDS).forEach((target) =>
-      expect(pages).toContain(target),
+      expect([...pages, '/']).toContain(target),
     );
   });
 

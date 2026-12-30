@@ -246,19 +246,6 @@ img {
     font-weight: 400;
   }
 
-  .contact-page {
-    padding: 5.2rem;
-  }
-
-  .contact-page__content {
-    flex-direction: column-reverse;
-    gap: 3.2rem;
-  }
-
-  .contact-page__text {
-    width: 100%;
-  }
-
   .ghost-column {
     display: none;
   }

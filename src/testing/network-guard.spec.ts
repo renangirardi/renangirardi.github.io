@@ -11,3 +11,20 @@ describe('network guard', () => {
     ]);
   });
 });
+
+describe('Network guard on added scripts', () => {
+  it('keeps a script from another host off the page and records it', () => {
+    const script = document.createElement('script');
+    script.src = 'https://example.invalid/badge.js';
+
+    document.body.appendChild(script);
+
+    expect(script.getAttribute('src')).toBeNull();
+    expect(takeViolations()).toEqual([
+      jasmine.stringContaining(
+        'script from another host: https://example.invalid/badge.js',
+      ),
+    ]);
+    script.remove();
+  });
+});

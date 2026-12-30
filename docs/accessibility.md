@@ -20,8 +20,9 @@ Built site, checked by a script and by screenshots, 2026-12-30
   scroll; the focus outline shows whole at every Tab stop.
 - States looked at in screenshots: open mobile menu, enlarged gallery image,
   project card hover.
-- Not checked: LinkedIn's badge (not loaded there). The certificate order it
-  also left out is gone since `resume-certificates`.
+- Not checked: LinkedIn's badge (not loaded there), which is gone since
+  `contact-footer`. The certificate order it also left out is gone since
+  `resume-certificates`.
 
 Opening of Home, built site, checked by a script, 2026-12-30 (`home-opening`),
 on `/` and `/pt` at 1280x800, 375x667, 320x568 and 1920x1080, against the
@@ -88,6 +89,18 @@ with the text at 200%; the link adds no horizontal scroll (the Résumé keeps it
 3 px at 320 px). The PDFs are tagged, with their language and title, headings,
 paragraphs, links and the language of each certificate's name; no PDF validator
 or screen reader has read them.
+
+Contact footer, built site, checked by a script and by screenshots, 2026-12-30
+(`contact-footer`), on `/`, `/about`, `/resume`, `/projects`,
+`/projects/pantry-planner` and the same under `/pt`, at 1280x800, 768x1024,
+375x667 and 320x568: 20.17:1 for the heading, 11.02:1 for the link's label
+(13.25:1 on hover) and 9.72:1 for the line. No text is cut or overlaps, also
+with the footer's text at 200%, where the link wraps on phones; the footer adds
+no horizontal scroll. The link's focus outline shows whole. "Contact" is one
+Tab stop in the header; it moves the focus to the footer, which shows no
+outline, and the next Tab reaches the LinkedIn link. The drawing is decoration
+(`alt=""`). No request goes to `linkedin.com`. With the root font size doubled,
+no page scrolls sideways more than it did before this change.
 
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus

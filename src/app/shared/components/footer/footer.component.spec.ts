@@ -21,7 +21,7 @@ describe('FooterComponent', () => {
   });
 });
 
-describe('FooterComponent logo and colors', () => {
+describe('FooterComponent contents and colors', () => {
   let page: HTMLElement;
 
   beforeEach(async () => {
@@ -33,17 +33,24 @@ describe('FooterComponent logo and colors', () => {
     page = fixture.nativeElement;
   });
 
-  it('shows the new logo by the name, as decoration', async () => {
-    const logo = page.querySelector<HTMLImageElement>('.footer__title img')!;
+  it('shows the heading, the LinkedIn link and the drawing', async () => {
+    const link = page.querySelector('a')!;
+    const drawing = page.querySelector('img')!;
 
-    await logo.decode();
+    await drawing.decode();
 
-    expect(logo.getAttribute('src')).toBe('assets/images/deep-mark.svg');
-    expect(logo.getAttribute('alt')).toBe('');
-    expect(logo.naturalWidth).toBeGreaterThan(0);
-    expect(page.querySelector('.footer__title')!.textContent!.trim()).toBe(
-      'Renan Girardi',
+    expect(page.querySelector('h2')!.textContent!.trim()).toBe(
+      'Want to talk about work or ideas?',
     );
+    expect(link.textContent!.trim()).toBe('Message me on LinkedIn');
+    expect(link.getAttribute('href')).toBe(
+      'https://www.linkedin.com/in/renan-girardi-freitas-6603b01a1/',
+    );
+    expect(drawing.getAttribute('src')).toBe(
+      'assets/images/tentacles-footer.svg',
+    );
+    expect(drawing.getAttribute('alt')).toBe('');
+    expect(drawing.naturalWidth).toBeGreaterThan(0);
   });
 
   it('has the footer color when the app gives it the section class', () => {

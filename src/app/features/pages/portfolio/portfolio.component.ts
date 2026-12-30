@@ -10,19 +10,13 @@ import { LanguageService } from '../../../core/services/language.service';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 
 import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
-import { NextPageComponent } from '../../components/next-page/next-page.component';
 import { PortfolioItem } from '../../../core/models/portfolio-item';
 import { TagComponent } from '../../../shared/components/tag/tag.component';
 
 @Component({
   selector: 'app-portfolio',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    InnerBannerComponent,
-    NextPageComponent,
-    CommonModule,
-    TagComponent,
-  ],
+  imports: [InnerBannerComponent, CommonModule, TagComponent],
   templateUrl: './portfolio.component.html',
   styleUrl: './portfolio.component.css',
 })

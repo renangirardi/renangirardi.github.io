@@ -23,7 +23,6 @@ describe('Each Portuguese address shows the page of its English one', () => {
     ['/about', '/pt/about'],
     ['/resume', '/pt/resume'],
     ['/projects', '/pt/projects'],
-    ['/contact', '/pt/contact'],
     ...PORTFOLIO.map(({ route }) => [
       `/projects/${route}`,
       `/pt/projects/${route}`,
@@ -34,7 +33,6 @@ describe('Each Portuguese address shows the page of its English one', () => {
     '/pt/about': 'Renan Girardi - Sobre',
     '/pt/resume': 'Renan Girardi - Currículo',
     '/pt/projects': 'Renan Girardi - Projetos',
-    '/pt/contact': 'Renan Girardi - Contato',
   };
   let router: Router;
 
@@ -126,7 +124,6 @@ describe('No page is forgotten in one language', () => {
     ['', ['/']],
     ['pt/about', ['/pt/about']],
     ['about', ['/about']],
-    ['pt/contact', ['/pt/contact']],
     ['pt/projects/:route', projects.map((name) => `/pt/projects/${name}`)],
   ] as const;
   for (const [path, missing] of pages) {
