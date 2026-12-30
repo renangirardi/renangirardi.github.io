@@ -1,76 +1,138 @@
-.cv-education-certificates__title {
-  text-align: center;
-  flex: 1;
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. */
+.education {
+  padding: 96px max(5vw, 20px) 0;
+  color: var(--color-text);
 }
 
-.cv-education-certificates__header {
+.education__column {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 6.4rem;
-  position: relative;
+  flex-direction: column;
+  gap: 40px;
 }
 
-.cv-education-certificates__sort {
-  position: absolute;
-  right: 0;
-}
-
-.cv-education-certificates__sort label {
-  margin-right: 0.8rem;
-  font-size: 1.6rem;
-}
-
-select {
-  padding: 1rem;
-  font-size: 1.4rem;
-  border: 1px solid var(--color-border-strong);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border-radius: var(--radius-control);
-}
-
-select option {
-  font-size: 1.4rem;
-  padding: 0.5rem;
-  margin: 0.2rem;
-  border: 0;
-  background-color: var(--color-surface);
-  color: var(--color-text);
-}
-
-.cv-education-container__title {
+.education__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
   font-weight: var(--font-weight-heavy);
-  font-size: 5.6rem;
-  line-height: 6.4rem;
-  margin-bottom: 6.4rem;
-  text-align: center;
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
 }
 
-.cv-education-certificates__container {
-  align-items: center;
-  padding: 0;
-}
-
-@media (max-width: 950px) {
-  .cv-education-certificate__item {
-    grid-column: span 6;
+/* On a phone, with enlarged text, a long word breaks rather than leave the
+   screen. */
+@media (max-width: 600px) {
+  .education {
+    overflow-wrap: anywhere;
   }
 }
 
-@media (max-width: 758px) {
-  .cv-education-certificate__item {
-    grid-column: span 12;
-  }
+.degrees {
+  list-style: none;
+  border-bottom: 1.5px solid var(--color-border);
+}
 
-  .cv-education-certificates__header {
-    flex-direction: column;
-    align-items: center;
-  }
+.degree {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 64px;
+  padding: 32px 0;
+  border-top: 1.5px solid var(--color-border);
+}
 
-  .cv-education-certificates__sort {
-    position: relative;
-    margin-top: 1.6rem;
+.degree__where {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* The logos are dark, so they need a light tile. */
+.degree__tile {
+  width: 144px;
+  height: 72px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-logo-tile-light);
+}
+
+.degree__logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.degree__years,
+.degree__institution {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.degree__years {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.degree__institution {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 4px;
+}
+
+.degree__institution:hover,
+.degree__institution:active {
+  color: var(--color-primary-hover);
+  text-decoration-color: var(--color-primary-hover);
+}
+
+/* The large grow factor gives this side nearly all the spare width. */
+.degree__body {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.degree__course {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.degree__description {
+  max-width: 75ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@supports (text-wrap: pretty) {
+  .degree__description {
+    text-wrap: pretty;
   }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  list-style: none;
+}
+
+.tags__item {
+  padding: 5px 12px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
 }

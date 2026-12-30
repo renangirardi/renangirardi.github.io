@@ -48,8 +48,7 @@ How the Guild's "Semantic elements" and "Form labels" are met in Angular:
   new code uses a link.
 - An enlarged image is a native `<dialog>` opened with `showModal()`, which
   handles focus and the Escape key.
-- A list of choices is a `<select>` with a `<label for>`, as the certificate
-  order is today.
+- A list of choices is a `<select>` with a `<label for>`.
 - Every `<img>` has `alt`; decorative ones have `alt=""`.
 - One `<h1>` per page, for the page's title. Header and footer have none.
 - The page's `lang` follows the language shown.

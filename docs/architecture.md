@@ -8,7 +8,8 @@
 ## Overview
 A single-page application that runs entirely in the visitor's browser.
 There is no server, no login and no user input beyond navigation and one
-sort control. The build produces static files, which GitHub Pages serves.
+button that shows more certificates. The build produces static files, which
+GitHub Pages serves.
 
 ## Stack
 | Part | Today | Reason |
@@ -34,12 +35,12 @@ framework on 19 and nothing installed (`docs/conformance.md`, "Before").
 **No database, and none is needed**: the site stores nothing about its
 visitors. It reads content only.
 
-- Education, certificates, projects and gallery images are four TypeScript
-  files in `src/app/core/content/`, each typed with its model, so the build
-  checks every entry. Git is the only store.
-- The summary, skills and experience of the Résumé are each a set of texts in
-  two languages in the same folder, with its own type. Their components read
-  them directly, with no service.
+- Projects and gallery images are two TypeScript files in
+  `src/app/core/content/`, each typed with its model, so the build checks every
+  entry. Git is the only store.
+- The summary, skills, experience, degrees and certificates of the Résumé are
+  each a set of texts in two languages in the same folder, with its own type.
+  Their components read them directly, with no service.
 - They are built into the application: the site makes no request for its
   content, and a content change needs a new deploy.
 - The content services in `src/app/core/services/` read these files and keep
@@ -78,7 +79,7 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   needs it too, or data that arrives later may not show.
 - Pages are loaded together: no route is lazy-loaded. Reason not recorded.
 - Each component with content from a service asks for it when it is created,
-  with no cache. Changing the certificate order asks for the certificates again.
+  with no cache.
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
 - The desktop menu navigates inside the application; the mobile menu uses
@@ -124,21 +125,20 @@ detailed. They name the decision to take, not the answer.
    ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts in two
    languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the menu,
    footer and tab titles written in it. All of Home is translated and marked
-   with the page's language, and so are the summary, skills and experience of
-   the Résumé. Left: the other page texts, still in English and marked `en`
-   (`app.component.html`).
+   with the page's language, and so are the summary, skills, experience,
+   degrees and certificates of the Résumé. Left: the other page texts, still in
+   English and marked `en` (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The format gives one text in two languages one type, usable in interface
    texts and content files, with a check for a missing or empty side. The types
    of `core/models/` still hold one language, and dates are free text
-   (`year: string`). Jobs are settled: the set of texts of the Résumé's experience, with
-   lists and periods as texts. The entries that translate content still decide
-   lists, dates and the shape of projects in two languages.
+   (`year: string`). Jobs, degrees and certificates are settled: the sets of
+   texts of the Résumé, with lists and periods as texts. The entries that
+   translate content still decide the shape of projects in two languages.
 5. **Content read through asynchronous services** — every entry that adds a
    page. The content is already in the application, but each consumer of a
-   service still waits for a promise. The Résumé's summary, skills and
-   experience do not. Making the services synchronous changes all pages and
-   their tests.
+   service still waits for a promise. The Résumé's sections do not. Making the
+   services synchronous changes all pages and their tests.
 6. **Project fields** — `project-page`, `project-code-links`, `dell-page`.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.
