@@ -1,0 +1,38 @@
+/* The parts common to the sections of About. The global sizes are in `rem`,
+   which changes with the width of the screen; About keeps its values in px. */
+.section {
+  padding: 88px max(5vw, 20px);
+  background: var(--color-background);
+}
+
+.section__column {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+.section__paragraph {
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+
+@supports (text-wrap: pretty) {
+  .section__paragraph {
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    overflow-wrap: anywhere;
+  }
+}

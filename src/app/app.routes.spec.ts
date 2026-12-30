@@ -135,7 +135,7 @@ describe('No forgotten page', () => {
 // next to the component that holds it.
 describe('Each new address shows the page its old address showed', () => {
   const pages = [
-    ['/about', AboutMeComponent, 'Renan Girardi - About Me'],
+    ['/about', AboutMeComponent, 'Renan Girardi - About'],
     ['/resume', CvComponent, 'Renan Girardi - Curriculum vitæ'],
     ['/projects', PortfolioComponent, 'Renan Girardi - Portfolio'],
   ] as const;

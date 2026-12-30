@@ -22,7 +22,7 @@ Keep `src/app/core/` as it is, and give each sub-folder one role:
 - `services/` is data access. A rule or calculation on the data goes to
   `utils/`. It also holds the page-language service, whose rule is in
   `utils/page-language/`. Added by `portuguese-addresses`, 2026-12-30.
-- `directives/` is UI.
+- `directives/` was UI. Removed by `about-page`, 2026-12-30.
 
 ## Consequences
 - Easier: no file moves, and the current layout stays.

@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`site-header`).
+> of truth. Updated 2026-12-30 by Artificer (`about-page`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`. In the `services` row, `utils` is `page-language` and
@@ -11,7 +11,6 @@
 | Path | Responsibility | Depends on |
 |---|---|---|
 | `src/app/core/models/` | Types of the site content | — |
-| `src/app/core/utils/calculate-age/` | Age in years from a date | — |
 | `src/app/core/utils/simple-icons-slugs/` | Technology name to icon id | — |
 | `src/app/core/utils/page-language/` | Language of an address, in a language, of a part | — |
 | `src/app/core/utils/current-page-mark/` | Whether a link is to the page shown | — |
@@ -23,7 +22,6 @@
 | `src/app/core/utils/build-resume-content/` | PDF text | content, page-language, translated-text |
 | `src/app/core/content/` | The site content and interface texts | models, translated-text |
 | `src/app/core/services/` | Content, language, contact | content, models, `utils` |
-| `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
 | `src/app/shared/components/button/` | Button that navigates to a route | — |
 | `src/app/shared/components/footer/` | Footer of every page: the contact | content, services |
 | `src/app/shared/components/header/` | Top bar | services, content, current-page-mark |
@@ -34,7 +32,7 @@
 | `src/app/shared/components/tag/` | Technology label | simple-icons |
 | `src/app/features/components/` | Blocks used by several pages | button, services |
 | `src/app/features/pages/homepage/` | Home page | content, services, button, resume-download |
-| `src/app/features/pages/about-me/` | About me | directives, calculate-age, image-gallery, blocks |
+| `src/app/features/pages/about-me/` | About me | content, services, image-gallery |
 | `src/app/features/pages/cv/` | CV | content, services, translated-text, resume-download, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |

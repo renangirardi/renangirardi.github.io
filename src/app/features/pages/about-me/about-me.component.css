@@ -1,0 +1,68 @@
+:host {
+  display: block;
+}
+
+.introduction {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px 56px;
+}
+
+.portrait {
+  flex: 0 0 200px;
+  height: 236px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-border);
+}
+
+.portrait__image {
+  display: block;
+  margin-top: 8px;
+}
+
+.introduction__texts {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.introduction__heading {
+  font-size: clamp(40px, 5.2vw, 64px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+.introduction__paragraph {
+  font-size: clamp(18px, 1.8vw, 21px);
+}
+
+.interests {
+  background: var(--color-surface);
+}
+
+.interests__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 32px 40px;
+  margin-top: 40px;
+}
+
+.interests__name {
+  margin-bottom: 10px;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-primary);
+}
+
+.interests__text {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-text);
+}

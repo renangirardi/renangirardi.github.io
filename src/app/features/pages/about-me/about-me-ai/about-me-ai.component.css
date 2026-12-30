@@ -1,24 +1,24 @@
-h2 {
-  text-align: center;
+:host {
+  display: block;
 }
 
-.ai-image-gallery {
-  margin: 3.2rem 0;
-}
-
-.ai-image-gallery:last-child {
-  margin: 3.2rem 0 0;
-}
-
-.chatgpt,
-.gemini,
-.claude,
-.github-copilot,
-.windsurf,
-.stable-diffusion,
-.midjourney,
-.dall-e,
 .cthulhu {
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+app-image-gallery {
+  display: block;
+}
+
+app-image-gallery + app-image-gallery {
+  margin-top: var(--gutter-desktop);
+}
+
+@media (max-width: 950px) {
+  app-image-gallery + app-image-gallery {
+    margin-top: var(--gutter-mobile);
+  }
 }

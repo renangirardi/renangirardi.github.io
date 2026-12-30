@@ -3,8 +3,6 @@ import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 
 import { AboutMeComponent } from './about-me.component';
-import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
-import { AboutMeContentComponent } from './about-me-content/about-me-content.component';
 import { AboutMeAiComponent } from './about-me-ai/about-me-ai.component';
 import { NextPageComponent } from '../../components/next-page/next-page.component';
 
@@ -17,8 +15,6 @@ describe('AboutMeComponent', () => {
       imports: [
         AboutMeComponent,
         RouterModule.forRoot([]),
-        InnerBannerComponent,
-        AboutMeContentComponent,
         AboutMeAiComponent,
         NextPageComponent,
       ],
@@ -33,19 +29,20 @@ describe('AboutMeComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render InnerBannerComponent with title "About me"', () => {
-    const innerBanner = fixture.debugElement.query(
-      By.directive(InnerBannerComponent),
-    );
-    expect(innerBanner).toBeTruthy();
-    expect(innerBanner.componentInstance.title).toBe('About me');
+  it('should render the page title "About me" in its h1', () => {
+    const headings = fixture.debugElement.queryAll(By.css('h1'));
+    expect(headings.length).toBe(1);
+    expect(headings[0].nativeElement.textContent.trim()).toBe('About me');
   });
 
-  it('should render AboutMeContentComponent', () => {
-    const aboutMeContent = fixture.debugElement.query(
-      By.directive(AboutMeContentComponent),
+  it('should render the three sections, in order', () => {
+    const headings = fixture.debugElement.queryAll(
+      By.css('section h1, section h2'),
     );
-    expect(aboutMeContent).toBeTruthy();
+    expect(
+      headings.map((heading) => heading.nativeElement.textContent.trim()),
+    ).toEqual(['About me', 'Outside of work', 'Cthulhu, just for fun']);
+    expect(fixture.debugElement.queryAll(By.css('section')).length).toBe(3);
   });
 
   it('should render AboutMeAiComponent', () => {
@@ -55,17 +52,10 @@ describe('AboutMeComponent', () => {
     expect(aboutMeAi).toBeTruthy();
   });
 
-  it('should render NextPageComponent with correct inputs', () => {
+  it('should render no NextPageComponent', () => {
     const nextPage = fixture.debugElement.query(
       By.directive(NextPageComponent),
     );
-    expect(nextPage).toBeTruthy();
-
-    const instance = nextPage.componentInstance as NextPageComponent;
-    expect(instance.nextPage).toBe('resume');
-    expect(instance.text).toBe(
-      'Now that you know me better, would you like to take a look at my resume?',
-    );
-    expect(instance.btnText).toBe('Curriculum vitæ');
+    expect(nextPage).toBeNull();
   });
 });

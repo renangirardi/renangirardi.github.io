@@ -114,6 +114,15 @@ scroll (the Résumé keeps its 3 px at 320 px). By keyboard, on `/about` and
 and then to the page, each focus outline shows whole, and Enter follows the
 logo and the page links.
 
+About, built site, checked by a script and by screenshots, 2026-12-30
+(`about-page`), on `/about` and `/pt/about` at 1280x800, 768x800, 375x667 and
+320x667: the lowest text ratios are 10.66:1 for large text and 12.67:1 for the
+rest. No text is cut or overlaps and there is no sideways scroll, also with the
+text of the new sections at 200%. Tab goes through the header to the Instagram
+link and then to the footer's link, each focus outline shows whole, and Escape
+closes an enlarged image. The gallery's images cannot be reached by keyboard
+(`about-gallery`).
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only.

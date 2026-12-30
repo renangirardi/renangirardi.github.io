@@ -83,7 +83,7 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
    - `image-gallery.component.ts`, which images to show: `about-gallery`
    - `image-slider.component.ts`, next and previous image: `project-page`
    - `homepage-banner.component.ts`, rotation: removed by `home-opening`
-7. `src/app/core/` holds pure logic, Angular services and a UI directive
+7. `src/app/core/` holds pure logic and Angular services
    together. The profile gives each sub-folder its role, so no file needs to
    move (`guilds/stack/build.md`, "Folders"). ADR 0002.
 8. Done by `content-in-repository`: the content is in
@@ -95,7 +95,7 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
     Direction: publish from CI, started by hand (`publish-from-github`). ADR 0001.
 12. Done by `ci-checks`: the 29 files were formatted in one commit, and CI checks it.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 258.
+    file is over 300 lines today; the largest is `src/styles.css`, at 229.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in

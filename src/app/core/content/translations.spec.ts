@@ -1,6 +1,7 @@
 // The check for missing translations. A missing side does not compile; this
 // catches an empty one. Add to the object every new set of translated texts.
 import { listBlankTexts } from '../utils/translated-text/translated-text';
+import { ABOUT_TEXTS } from './about-texts';
 import { APPROACH_TEXTS } from './approach-texts';
 import { EXPERIENCE_TEXTS } from './experience-texts';
 import { INTERFACE_TEXTS } from './interface-texts';
@@ -20,6 +21,7 @@ describe('Texts in two languages', () => {
       OPENING_TEXTS,
       PROJECTS_TEXTS,
       APPROACH_TEXTS,
+      ABOUT_TEXTS,
       EXPERIENCE_TEXTS,
       RESUME_EXPERIENCE_TEXTS,
       RESUME_CERTIFICATES_TEXTS,

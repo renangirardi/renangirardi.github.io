@@ -8,9 +8,8 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 
 - **Dynamic Portfolio & CV:** Structured presentation of professional experience, education, and projects, from typed content files.
 - **Custom UI Components:** Fully custom-built, lightweight UI elements (Image Galleries, Sliders, and Tags) crafted without relying on heavy external component libraries (like Material or Bootstrap).
-- **"About Me" Page:** Personal story and interests, followed by a section on generative AI with a gallery of AI-made images.
+- **About Page:** A short introduction and interests in English and Portuguese, followed by a gallery of AI-made images of Cthulhu.
 - **Content in the Repository:** The site's content (experience, education, certificates, projects and gallery images) is kept in typed TypeScript files in `src/app/core/content/`, so the build checks every entry.
-- **Scroll Animations:** Smooth, native user experience using a custom attribute directive (`fade-in.directive`) to trigger animations as elements enter the viewport.
 - **Deployment:** Published to GitHub Pages with `angular-cli-ghpages`, by a command run by hand. A CI on GitHub Actions checks every pull request and publishes nothing.
 
 ## 🛠 Tech Stack
@@ -28,10 +27,9 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 
 I'm a Senior Fullstack Engineer, and I architected this project focusing on maintainability, scalability, and performance:
 
-- **Strict Folder Architecture:** The app is strictly divided into `core` (singletons, models, content, services, directives), `features` (smart components and routed pages), and `shared` (dumb/reusable UI components). This ensures clear boundaries and makes the codebase highly scalable.
+- **Strict Folder Architecture:** The app is strictly divided into `core` (singletons, models, content, services), `features` (smart components and routed pages), and `shared` (dumb/reusable UI components). This ensures clear boundaries and makes the codebase highly scalable.
 - **Building over Importing:** Instead of installing third-party packages for UI elements, I engineered custom solutions for complex elements like the `image-slider` and `image-gallery`. This gave me 100% control over the DOM and styles.
 - **Dynamic Icon Rendering:** A small icon system that imports only the brand icons it uses from `simple-icons`, by name, and picks one at runtime by the technology's name (`simple-icons-slugs.ts`).
-- **Custom Directives for Performance:** Created a reusable `fade-in` directive using the Intersection Observer API to handle scroll animations natively, avoiding the overhead of heavy animation libraries.
 - **Strong Typing:** Leveraged TypeScript to its fullest by defining strict interfaces and models (e.g., `portfolio-item.ts`) for all data flowing through the `core` services.
 
 ## 🚀 How to Run Locally
