@@ -29,7 +29,7 @@ export const INTERFACE_TEXTS = {
     'pt-BR': 'Renan Girardi - Início',
   },
   titleAbout: {
-    en: 'Renan Girardi - About Me',
+    en: 'Renan Girardi - About',
     'pt-BR': 'Renan Girardi - Sobre',
   },
   titleResume: {

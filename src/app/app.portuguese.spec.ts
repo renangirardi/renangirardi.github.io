@@ -71,6 +71,11 @@ describe('The whole site under /pt', () => {
   const RESUME_EDUCATION = 'app-cv-education';
   const RESUME_CERTIFICATES = 'app-cv-certificates';
 
+  // The three translated parts of About; its galleries are still in English.
+  const ABOUT_INTRODUCTION = 'app-about-me > section:has(h1)';
+  const ABOUT_INTERESTS = 'app-about-me > section:has(dl)';
+  const ABOUT_CTHULHU = 'app-about-me-ai [lang]';
+
   // The text of the contents, without that of the translated parts.
   function textOutsideTranslated(): string {
     const copy = contents().cloneNode(true) as HTMLElement;
@@ -83,6 +88,9 @@ describe('The whole site under /pt', () => {
     copy.querySelector(RESUME_EXPERIENCE)?.remove();
     copy.querySelector(RESUME_EDUCATION)?.remove();
     copy.querySelector(RESUME_CERTIFICATES)?.remove();
+    copy.querySelector(ABOUT_INTRODUCTION)?.remove();
+    copy.querySelector(ABOUT_INTERESTS)?.remove();
+    copy.querySelector(ABOUT_CTHULHU)?.remove();
     return copy.textContent!;
   }
 
@@ -110,8 +118,8 @@ describe('The whole site under /pt', () => {
       expect(textOutsideTranslated()).toBe(expected);
       expect(textsOf('.nav a:not([lang])')).toEqual(menu);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
-      // The page contents are still in English, but for four parts of Home
-      // and five sections of the Résumé.
+      // The page contents are still in English, but for four parts of Home,
+      // five sections of the Résumé and three parts of About.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -161,6 +169,14 @@ describe('The whole site under /pt', () => {
         expect(section.getAttribute('lang')).toBe('pt-BR');
         expect(degrees.getAttribute('lang')).toBe('pt-BR');
         expect(certificates.getAttribute('lang')).toBe('pt-BR');
+      } else if (english === '/about') {
+        const parts = [ABOUT_INTRODUCTION, ABOUT_INTERESTS, ABOUT_CTHULHU].map(
+          (part) => contents().querySelector(part)!,
+        );
+        expect(marked).toEqual(parts);
+        for (const part of parts) {
+          expect(part.getAttribute('lang')).toBe('pt-BR');
+        }
       } else {
         expect(marked).toEqual([]);
       }
@@ -204,7 +220,7 @@ describe('The whole site under /pt', () => {
   // Page, then every button on it in the order shown, with where each leads.
   const pages: Record<string, string[][]> = {
     '/pt': [['Ver projetos', '/pt/projects']],
-    '/pt/about': [['Curriculum vitæ', '/pt/resume']],
+    '/pt/about': [],
     '/pt/resume': [['Portfolio', '/pt/projects']],
     '/pt/projects': [],
     [`/pt/projects/${project}`]: [],

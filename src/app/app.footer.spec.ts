@@ -118,11 +118,19 @@ describe('The footer of every page', () => {
     });
   }
 
-  for (const address of ['/about', '/pt/about', '/resume', '/pt/resume']) {
+  for (const address of ['/resume', '/pt/resume']) {
     it(`leaves ${address} its next-page block`, async () => {
       await site.open(address);
 
       expect(all('app-next-page').length).toBe(1);
+    });
+  }
+
+  for (const address of ['/about', '/pt/about']) {
+    it(`leaves ${address} with no next-page block`, async () => {
+      await site.open(address);
+
+      expect(all('app-next-page').length).toBe(0);
     });
   }
 });

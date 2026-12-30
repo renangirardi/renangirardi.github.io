@@ -78,8 +78,8 @@ The first four entries share one branch, in this order, and one pull request whe
   buttons (`app-button`), focus outline, contrast, logo and favicon. Detail:
   `docs/features/visual-identity.md`.
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
-  motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
-  screen. Split from `visual-identity`. Today: 3 px of sideways scroll on the Résumé at 320 px.
+  motion is respected. Split from `visual-identity`. Today: 3 px of sideways scroll on the Résumé
+  at 320 px.
 - **ci-checks** — `done`. GitHub runs every check on each pull request and each push to
   `main`, and one final check says whether all passed, so that Renan can block the merge of a
   broken change. Detail: `docs/features/ci-checks.md`.
@@ -144,6 +144,7 @@ The first four entries share one branch, in this order, and one pull request whe
 ### Planned: About
 
 - **about-page** — `in-progress`. Short text about Renan and his interests, in both languages.
-  Replaces the longer story. Detail: `docs/features/about-page.md`.
+  Replaces the longer story, and with it the fade-in animation. Detail:
+  `docs/features/about-page.md`.
 - **about-gallery** — `planned`. The 12 Cthulhu images in the new look, with alternative texts in
   both languages and enlarging by keyboard. Their text and link come with `about-page`.

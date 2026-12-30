@@ -3,7 +3,6 @@ import { By } from '@angular/platform-browser';
 
 import { AboutMeAiComponent } from './about-me-ai.component';
 import { ImageGalleryComponent } from '../../../../shared/components/image-gallery/image-gallery.component';
-import { FadeInDirective } from '../../../../core/directives/fade-in.directive';
 
 describe('AboutMeAiComponent', () => {
   let component: AboutMeAiComponent;
@@ -11,7 +10,7 @@ describe('AboutMeAiComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AboutMeAiComponent, ImageGalleryComponent, FadeInDirective],
+      imports: [AboutMeAiComponent, ImageGalleryComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(AboutMeAiComponent);
@@ -21,22 +20,6 @@ describe('AboutMeAiComponent', () => {
 
   it('should create the component', () => {
     expect(component).toBeTruthy();
-  });
-
-  it('should render the section title', () => {
-    const titleElement = fixture.debugElement.query(By.css('h2')).nativeElement;
-    expect(titleElement.textContent).toContain('GenAI enthusiast');
-  });
-
-  it('should render at least two paragraphs with content', () => {
-    const paragraphs = fixture.debugElement.queryAll(By.css('p'));
-    expect(paragraphs.length).toBeGreaterThanOrEqual(2);
-    expect(paragraphs[0].nativeElement.textContent).toContain(
-      'My curiosity for new technologies',
-    );
-    expect(paragraphs[1].nativeElement.textContent).toContain(
-      'But my relationship with GenAI goes beyond',
-    );
   });
 
   it('should render two image galleries with correct galleryImages input', () => {
@@ -73,20 +56,6 @@ describe('AboutMeAiComponent on the dark theme', () => {
     const fixture = TestBed.createComponent(AboutMeAiComponent);
     fixture.detectChanges();
     page = fixture.nativeElement;
-  });
-
-  it('writes the AI tool names and Cthulhu bold and light, without animation', () => {
-    const names = page.querySelectorAll('p span[class]');
-
-    expect(names.length).toBeGreaterThan(8);
-    names.forEach((name) => {
-      const style = getComputedStyle(name);
-      expect(style.color)
-        .withContext(name.className)
-        .toBe('rgb(255, 255, 255)');
-      expect(style.fontWeight).withContext(name.className).toBe('700');
-      expect(style.animationName).withContext(name.className).toBe('none');
-    });
   });
 
   it('writes the Instagram link yellow', () => {

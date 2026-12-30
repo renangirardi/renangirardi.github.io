@@ -1,20 +1,17 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
-import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
-import { AboutMeContentComponent } from './about-me-content/about-me-content.component';
+import { ABOUT_TEXTS } from '../../../core/content/about-texts';
+import { LanguageService } from '../../../core/services/language.service';
 import { AboutMeAiComponent } from './about-me-ai/about-me-ai.component';
-import { NextPageComponent } from '../../components/next-page/next-page.component';
 
 @Component({
   selector: 'app-about-me',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    InnerBannerComponent,
-    AboutMeContentComponent,
-    AboutMeAiComponent,
-    NextPageComponent,
-  ],
+  imports: [AboutMeAiComponent],
   templateUrl: './about-me.component.html',
-  styleUrl: './about-me.component.css',
+  styleUrls: ['./about-section.css', './about-me.component.css'],
 })
-export class AboutMeComponent {}
+export class AboutMeComponent {
+  protected readonly language = inject(LanguageService);
+  protected readonly texts = ABOUT_TEXTS;
+}

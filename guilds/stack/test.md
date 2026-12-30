@@ -56,8 +56,8 @@
 - A pattern that matches no file passes silently. After changing the pattern or
   updating Angular, set the floor to 100 once and see the run fail.
 - Reports go to `coverage/angular-site/`, which git ignores.
-- `calculate-age.ts` has no test of its own. `simple-icons-slugs.ts` is tested
-  through the icon component, `simple-icons.component.icons.spec.ts`.
+- `simple-icons-slugs.ts` is tested through the icon component,
+  `simple-icons.component.icons.spec.ts`.
 
 ## Layers
 - **Pure logic** (`src/app/core/utils/`): plain Jasmine, without `TestBed`.
@@ -65,7 +65,7 @@
   use the real content and no fake. The page-language service
   (`language.service.ts`, rule in `src/app/core/utils/page-language/`) reads
   no content.
-- **UI** (`src/app/shared/`, `src/app/features/`, `src/app/core/directives/`):
+- **UI** (`src/app/shared/`, `src/app/features/`):
   `TestBed`; act on the rendered page and check what it shows.
   - A component needs a test when its template has an event binding
     (`(click)`, `(change)`) or a condition, or its class has a

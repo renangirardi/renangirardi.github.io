@@ -224,9 +224,9 @@ and `look.spec.ts`. If another assertion fails, stop and report; do not edit it.
 
 ## Open questions / assumptions
 
-**For the developer at the Checkpoint.** Each is written above as proposed:
-1. **The texts**, in both languages. The Quest Brief asks for his approval before they are used. The
-   facts to check: AI "since 2022", 2020 as the year he moved for good, and the four interests.
+**Approved by the developer on 2026-12-30, after the simulation**, as written above:
+1. **The texts**, in both languages, with their facts: AI "since 2022", 2020 as the year he moved
+   for good, and the four interests.
 2. **"About me" as the `h1`**, while the menu and the tab title say "About". Set aside: the same
    word in all three.
 3. **No next-page block**: nothing on the page leads to the Résumé but the menu. Set aside: keep it.

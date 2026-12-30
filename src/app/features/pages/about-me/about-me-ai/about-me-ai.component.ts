@@ -1,14 +1,17 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
-import { FadeInDirective } from '../../../../core/directives/fade-in.directive';
-
+import { ABOUT_TEXTS } from '../../../../core/content/about-texts';
+import { LanguageService } from '../../../../core/services/language.service';
 import { ImageGalleryComponent } from '../../../../shared/components/image-gallery/image-gallery.component';
 
 @Component({
   selector: 'app-about-me-ai',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [ImageGalleryComponent, FadeInDirective],
+  imports: [ImageGalleryComponent],
   templateUrl: './about-me-ai.component.html',
-  styleUrl: './about-me-ai.component.css',
+  styleUrls: ['../about-section.css', './about-me-ai.component.css'],
 })
-export class AboutMeAiComponent {}
+export class AboutMeAiComponent {
+  protected readonly language = inject(LanguageService);
+  protected readonly texts = ABOUT_TEXTS.cthulhu;
+}

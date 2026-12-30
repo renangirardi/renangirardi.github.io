@@ -43,7 +43,6 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 | Site content | `src/app/core/content/` |
 | `/components` | `src/app/shared/components/`, `src/app/features/components/` |
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
-| UI behavior | `src/app/core/directives/` |
 | `/testing` | `src/testing/`: test entry point, shared test helpers |
 | Design tokens, global styles | `src/styles/tokens.ts`, `src/styles.css` |
 | Scripts | `scripts/`: Node scripts that the npm scripts call |
@@ -93,12 +92,12 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 ## Naming
 Angular's own convention replaces the Guild's file-name rule:
 - Files: kebab-case with the kind as suffix — `tag.component.ts`,
-  `portfolio.service.ts`, `fade-in.directive.ts`. Tests: `.spec.ts`.
+  `portfolio.service.ts`. Tests: `.spec.ts`.
 - One folder per component, with its `.ts`, `.html`, `.css` and `.spec.ts`.
 - Pure functions: kebab-case file named after the export
-  (`calculate-age.ts` exports `calculateAge`).
+  (`current-page-mark.ts` exports `currentPageMark`).
 - Classes: PascalCase with the kind (`TagComponent`).
-- Selectors: the `app` prefix of `angular.json` — `app-tag`, `appFadeIn`.
+- Selectors: the `app` prefix of `angular.json` — `app-tag`.
 
 Everything else follows the Code Style Guild.
 

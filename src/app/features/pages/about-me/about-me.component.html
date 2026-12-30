@@ -1,9 +1,42 @@
-<app-inner-banner [title]="'About me'"></app-inner-banner>
-<app-about-me-content class="default-background"></app-about-me-content>
-<app-about-me-ai class="secondary-background"></app-about-me-ai>
-<app-next-page
-  class="tertiary-background"
-  [nextPage]="'resume'"
-  [text]="'Now that you know me better, would you like to take a look at my resume?'"
-  [btnText]="'Curriculum vitæ'"
-></app-next-page>
+<section class="section" [attr.lang]="language.current">
+  <div class="section__column introduction">
+    <div class="portrait">
+      <img
+        class="portrait__image"
+        src="assets/images/homepage/portrait.webp"
+        [alt]="language.text(texts.introduction.portrait)"
+        width="400"
+        height="496"
+      />
+    </div>
+
+    <div class="introduction__texts">
+      <h1 class="introduction__heading">
+        {{ language.text(texts.introduction.heading) }}
+      </h1>
+      @for (paragraph of texts.introduction.paragraphs; track paragraph.en) {
+        <p class="section__paragraph introduction__paragraph">
+          {{ language.text(paragraph) }}
+        </p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section interests" [attr.lang]="language.current">
+  <div class="section__column">
+    <h2 class="section__heading">
+      {{ language.text(texts.interests.heading) }}
+    </h2>
+    <dl class="interests__list">
+      @for (interest of texts.interests.items; track interest.name.en) {
+        <div>
+          <dt class="interests__name">{{ language.text(interest.name) }}</dt>
+          <dd class="interests__text">{{ language.text(interest.text) }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>
+
+<app-about-me-ai></app-about-me-ai>

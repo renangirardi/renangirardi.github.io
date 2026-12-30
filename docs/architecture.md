@@ -53,11 +53,11 @@ visitors. It reads content only.
 ## Modules
 Three layers, as the README describes them:
 
-- `src/app/core/` — content types, the site content, content services,
-  small functions, and the fade-in directive. The interface texts are in
-  `core/content/`, with the site content. Imports nothing from the other
-  two. `core/services/` also holds the page-language service, whose rule is
-  in `core/utils/page-language/`.
+- `src/app/core/` — content types, the site content, content services
+  and small functions. The interface texts are in `core/content/`, with
+  the site content. Imports nothing from the other two.
+  `core/services/` also holds the page-language service, whose rule is in
+  `core/utils/page-language/`.
 - `src/app/shared/` — visual components without a page of their own.
   Imports from `core/`. The image gallery asks a service for its own
   data, so it is not a purely visual component.
@@ -122,9 +122,9 @@ detailed. They name the decision to take, not the answer.
    `404.html` identical to `index.html`, so an unknown address shows the
    shell with status 404.
 2. **Generating pages at build time** — `language-alternates`.
-   Angular's package for this (`@angular/ssr`) is not installed. Two places
-   use browser-only features while a component starts, and would fail
-   outside a browser: the project list and the fade-in directive.
+   Angular's package for this (`@angular/ssr`) is not installed. One place
+   uses browser-only features while a component starts, and would fail
+   outside a browser: the project list.
 3. **Two languages under `/pt`** — `bilingual-texts`, and every entry with
    text. Settled: one build, the addresses under `/pt`, the language decided by
    the address alone, and links and `<html lang>` that follow it
@@ -132,8 +132,9 @@ detailed. They name the decision to take, not the answer.
    languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the menu,
    footer and tab titles written in it. All of Home is translated and marked
    with the page's language, and so are the summary, skills, experience,
-   degrees and certificates of the Résumé. Left: the other page texts, still in
-   English and marked `en` (`app.component.html`).
+   degrees and certificates of the Résumé, and About but for its gallery.
+   Left: the other page texts, still in English and marked `en`
+   (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`.
    The format gives one text in two languages one type, usable in interface
    texts and content files, with a check for a missing or empty side. The types
