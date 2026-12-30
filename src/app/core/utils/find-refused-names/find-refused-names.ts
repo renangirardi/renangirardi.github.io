@@ -8,7 +8,7 @@ const SUBJECT = new RegExp(`^(?:${TYPES})(?:\\([^()]+\\))?!?: \\S`);
 // What the Revert button of a pull request on GitHub creates. The rest of the
 // branch name is the name of the branch that was merged.
 const REVERT_BRANCH = /^revert-\d+-[\w./-]+$/;
-const REVERT_SUBJECT = /^(?:Revert|Reapply) "\S/;
+const REVERT_SUBJECT = /^(?:Revert|Reapply) "[^\s"]/;
 
 const isBranch = (name: string) =>
   BRANCH.test(name) || REVERT_BRANCH.test(name);
