@@ -310,7 +310,7 @@
       "slug": "ci-checks",
       "brief": "docs/features/ci-checks.md",
       "status": "in-progress",
-      "note": "On 2026-12-30 the developer approved the Brief at the Herald Checkpoint with its proposed defaults: the formatting commit, claude/ branches, gitleaks as a program, the coverage floor raised by hand, seven criteria kept as one feature, and a throwaway pull request. No characterization step: the only existing code changed is formatted.",
+      "note": "On 2026-12-30 the developer approved the Brief at the Herald Checkpoint with its proposed defaults: the formatting commit, claude/ branches, gitleaks as a program, the coverage floor raised by hand, seven criteria kept as one feature, and a throwaway pull request. No characterization step: the only existing code changed is formatted. At the Sentinel Checkpoint the developer approved the tests and asked to accept the names of GitHub's Revert button; the orchestrator changed the rule, its tests and the Brief (criterion 4) before Warden.",
       "forgedAt": "2026-12-30T17:05:47Z",
       "baseline": {
         "recordedAt": "2026-12-30T17:05:47Z",
@@ -320,7 +320,7 @@
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "done", "checkpoint": "pending" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }

@@ -61,6 +61,8 @@ One workflow, `.github/workflows/ci.yml`, for pull requests and pushes to `main`
    - Commit, first line only: one of the same six types, an optional `(scope)`, an optional `!`,
      then `: ` and a text. `feat: add x` and `fix(cv)!: y` pass; `Update README.md`, `feat:` and
      `feature: x` fail.
+   - What GitHub's Revert button creates also passes, added by Renan at the Sentinel Checkpoint:
+     `revert-<number>-<branch>`, and `Revert "..."` or `Reapply "..."` as the commit message.
    - Every commit the pull request adds to `main` is checked, except merge commits.
 5. **Coverage floor.** `npm run test:coverage` fails when line coverage of `src/app/core/utils/`,
    taken as a whole, is below a number committed in `karma.conf.js`. That number is today's coverage

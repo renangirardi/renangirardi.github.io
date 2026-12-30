@@ -33,8 +33,9 @@ It checks and never publishes. By the step numbers of the Ops/Infra Guild:
 - Node: the version of `.nvmrc`. The build (step 10) also checks the types in
   Angular templates.
 - Names (rules in `src/app/core/utils/find-refused-names/`): a `claude/` branch
-  is accepted (`docs/conformance.md`, row 39). Merge commits are not checked, and
-  Dependabot's pull requests and pushes to `main` skip the job.
+  is accepted (`docs/conformance.md`, row 39), and so are the names GitHub's
+  Revert button creates. Merge commits are not checked, and Dependabot's
+  pull requests and pushes to `main` skip the job.
 - The final job, `CI passed`, is the only check to require in GitHub.
 - Secret scan: the history of the checked commit. `gitleaks` 8.30.1 and its
   sha256 are in the workflow, and Dependabot does not update them. A false

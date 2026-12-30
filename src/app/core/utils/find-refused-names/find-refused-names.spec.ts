@@ -10,6 +10,9 @@ describe('criterion 4: branch names', () => {
   const accepted = [
     'feat/ci-checks',
     'claude/project-thread-01ab',
+    'revert-16-claude/project-thread-01ab',
+    'revert-17-revert-16-feat/ci-checks',
+    'revert-3-dependabot/npm_and_yarn/globals-17.15.1',
     ...TYPES.map((type) => `${type}/a1-b`),
   ];
   for (const branch of accepted) {
@@ -25,6 +28,10 @@ describe('criterion 4: branch names', () => {
     ['a type with nothing after it', 'feat/'],
     ['an unknown type', 'feature/x'],
     ['an empty name', ''],
+    ['a revert with no pull request number', 'revert-feat/x'],
+    ['a revert with no branch', 'revert-16-'],
+    ['a revert with a command substitution', 'revert-16-$(id)'],
+    ['a revert with a trailing newline', 'revert-16-feat/x\n'],
     ['a second level', 'feat/a/b'],
     ['a name Dependabot gives', 'dependabot/npm_and_yarn/rxjs-7.8.2'],
     ['a type inside a longer path', 'user/feat/x'],
@@ -48,6 +55,9 @@ describe('criterion 4: commit messages', () => {
     'feat: add x',
     'fix(cv)!: y',
     'feat!: drop x',
+    'Revert "feat: add x"',
+    'Revert "Revert "feat: add x""',
+    'Reapply "feat: add x"',
     'chore(deps): bump rxjs from 7.8.1 to 7.8.2',
     'chore(deps-dev): bump the angular group with 3 updates',
     ...TYPES.map((type) => `${type}: x`),
@@ -70,7 +80,9 @@ describe('criterion 4: commit messages', () => {
     'feat (cv): x',
     ' feat: x',
     'build(deps): bump x',
-    'Revert "feat: add x"',
+    'Revert add x',
+    'Revert ""',
+    'revert: add x',
     '',
   ];
   for (const message of refused) {
