@@ -56,6 +56,11 @@ companies. No text is cut or overlaps, also with the text at 200%; no Tab
 stop. The section causes no horizontal scroll. The page has 3 px of it at
 320 px, as before this change and also with the section hidden.
 
+Summary of the Résumé, built site, checked by a script and by screenshots,
+2026-12-30 (`resume-summary`), on the same addresses and sizes: 19.65:1 for the
+heading and 15.2:1 for the paragraph. No text is cut or overlaps, also with the
+section's text at 200%; no Tab stop. The section adds no horizontal scroll.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only. The closed mobile menu is still in the tab order; it now opens

@@ -131,8 +131,8 @@ The first four entries share one branch, in this order, and one pull request whe
 
 ### Planned: Résumé
 
-- **resume-summary** — `planned`. New professional summary as Senior Fullstack Engineer. Replaces
-  the current objectives and summary texts.
+- **resume-summary** — `done`. New summary as Senior Fullstack Engineer, in both languages.
+  Replaces the objectives, summary and picture. Detail: `docs/features/resume-summary.md`.
 - **resume-experience** — `done`. Six jobs with what he did, in both languages, adding the
   senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
 - **resume-skills** — `planned`. Technologies in groups, without percentages; replaces the skill

@@ -181,14 +181,16 @@ describe('The site in two languages: texts, titles and marking', () => {
         expect(contents.length).toBeGreaterThan(0);
         for (const node of contents) {
           // At /pt, four parts of Home are translated so far, and at
-          // /pt/resume, the experience.
+          // /pt/resume, the summary and the experience.
           const translated =
             (address === '/pt' &&
               node.parentElement!.closest(
                 'app-homepage-opening, app-homepage-projects, app-homepage-approach, app-homepage-experience',
               ) !== null) ||
             (address === '/pt/resume' &&
-              node.parentElement!.closest('app-cv-experience') !== null);
+              node.parentElement!.closest(
+                'app-cv-summary > section:first-child, app-cv-experience',
+              ) !== null);
           expect(languageAround(node))
             .withContext(node.data.trim())
             .toBe(translated ? 'pt-BR' : 'en');
