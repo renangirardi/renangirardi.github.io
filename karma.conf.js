@@ -10,6 +10,13 @@ function SeedReporter(baseReporterDecorator) {
 }
 SeedReporter.$inject = ["baseReporterDecorator"];
 
+// Everything but the pure logic, for the coverage floor. karma-coverage matches
+// paths relative to Karma's base path, which Angular puts in a folder under
+// `dist/`, and `**` never crosses `..`: so each number of `../` is spelled out.
+// A pattern that matches no file passes silently: after changing it, or Angular,
+// raise the floor to 100 and see that the run fails.
+const NOT_PURE_LOGIC = `!${"{,../}".repeat(8)}src/app/core/utils/**`;
+
 module.exports = function (config) {
   config.set({
     basePath: "",
@@ -38,6 +45,12 @@ module.exports = function (config) {
       dir: require("path").join(__dirname, "./coverage/angular-site"),
       subdir: ".",
       reporters: [{ type: "html" }, { type: "text-summary" }],
+      // The coverage floor of the pure logic, taken as a whole; nothing else
+      // counts. Raised by hand, in the feature that raises coverage, and never
+      // lowered without a reason given to the developer.
+      check: {
+        global: { lines: 99, excludes: [NOT_PURE_LOGIC] },
+      },
     },
     reporters: ["progress", "kjhtml", "seed"],
     browsers: ["Chrome"],

@@ -9,7 +9,7 @@ import { calculateAge } from '../../../../core/utils/calculate-age/calculate-age
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FadeInDirective],
   templateUrl: './about-me-content.component.html',
-  styleUrl: './about-me-content.component.css'
+  styleUrl: './about-me-content.component.css',
 })
 export class AboutMeContentComponent {
   myAge!: string;
@@ -21,5 +21,4 @@ export class AboutMeContentComponent {
     this.marriageAge = calculateAge(new Date('2019-01-01'));
     this.sonAge = calculateAge(new Date('2022-01-01'));
   }
-
 }

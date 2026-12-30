@@ -18,11 +18,9 @@ import { NextPageComponent } from '../../components/next-page/next-page.componen
     CvExperienceComponent,
     CvSkillsComponent,
     CvSummaryComponent,
-    NextPageComponent
+    NextPageComponent,
   ],
   templateUrl: './cv.component.html',
-  styleUrl: './cv.component.css'
+  styleUrl: './cv.component.css',
 })
-export class CvComponent {
-
-}
+export class CvComponent {}

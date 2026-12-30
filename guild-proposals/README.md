@@ -27,3 +27,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Translated UI text](2026-12-30-ui-text-in-other-languages.md) — Code Style — site, 2026-12-30
 - [Mock check](2026-12-30-check-simulation-against-brief.md) — Product/Ideation — site, 2026-12-30
 - [Real key press](2026-12-30-real-key-press-check.md) — Testing/QA — site, 2026-12-30
+- [One final CI check](2026-12-30-one-final-ci-check.md) — Ops/Infra — site, 2026-12-30
+- [Gitleaks silent gaps](2026-12-30-gitleaks-silent-gaps.md) — Ops/Infra — site, 2026-12-30
