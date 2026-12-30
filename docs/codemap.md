@@ -4,7 +4,8 @@
 > of truth. Updated 2026-12-30 by Artificer (`contact-footer`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
-> `src/app/features/components/`.
+> `src/app/features/components/`. In the `services` row, `utils` is `page-language` and
+> `translated-text`.
 
 ## Modules
 | Path | Responsibility | Depends on |

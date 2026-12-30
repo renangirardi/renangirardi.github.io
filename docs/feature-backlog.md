@@ -92,7 +92,7 @@ The first four entries share one branch, in this order, and one pull request whe
 - **site-header** — `planned`. New top bar with links to Projects, Résumé, About and the contact
   footer, plus the language button. Replaces the current header and mobile menu, and takes over
   today's "Contact" behavior (`docs/features/contact-footer.md`, "Contact" in the header).
-- **contact-footer** — `in-progress`. Footer on every page inviting visitors to message Renan on
+- **contact-footer** — `done`. Footer on every page inviting visitors to message Renan on
   LinkedIn, with the approved tentacles drawing. Replaces the current footer, and removes the
   contact page and its LinkedIn badge. Detail: `docs/features/contact-footer.md`.
 
