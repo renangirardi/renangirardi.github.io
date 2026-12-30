@@ -41,7 +41,7 @@ The order below is a suggestion; Renan chooses what to forge next.
 
 ### Planned: groundwork
 
-The first three entries share one branch, in this order, and one pull request when all are done.
+The first four entries share one branch, in this order, and one pull request when all are done.
 
 - **test-suite-repair** — `done`. Match the build tools to Angular 19 and repair the tests,
   so that the whole suite passes without the network before the framework is updated.
@@ -49,13 +49,18 @@ The first three entries share one branch, in this order, and one pull request wh
   version at a time with the suite green at each, so that install, build and tests need no flags.
   The site looks and behaves as today. Decisions of 2026-12-29 and detail:
   `docs/features/clean-clone-build.md`.
-- **content-in-repository** — `planned`. Move experience, education, certificates, projects and
-  gallery data from the Gists into the repository; a clean clone cannot build until this is done.
-  Then remove `inner-wip-content` and unused images, once their references are visible.
-  Tests on the real content, taken out of `test-suite-repair`: a Dell entry that lists Angular,
-  unique job titles, a skill and a description in every job, and 12 gallery images with alt text.
-  Known defect (read in the code, not tested): in the experience, education and portfolio services,
-  a response with an invalid body rejects instead of giving an empty list.
+- **content-in-repository** — `in-progress`. Move experience, education, certificates, projects and
+  gallery data from the Gists into the repository, unchanged, and test the real content; a clean
+  clone cannot build until this is done. Detail: `docs/features/content-in-repository.md`.
+- **unused-files-cleanup** — `planned`. Delete what nothing uses; the site looks the same. Split
+  from `content-in-repository`, and done right after it.
+  - `src/app/features/components/inner-wip-content/`: `inner-wip-content.component.ts`, `.html`,
+    `.css` and `.spec.ts`.
+  - In `public/assets/images/`: `wip/wip-cthulhu.jpg` (only that component uses it),
+    `logo-cthulhu.svg`, `homepage/linkedin_icon.svg`, `homepage/github-copilot-seeklogo.svg`,
+    `homepage/midjourney-seeklogo.svg` and `homepage/openai-svgrepo-com.svg`.
+  - Not `homepage/coming-soon.png`, `homepage/porfolio-personal-website.png` or
+    `homepage/portfolio-sticker-story.png`: the section `home-projects` replaces still names them.
 - **direct-links** — `planned`. Half-built: the pages have addresses, but opening an inner one
   directly returns 404 on GitHub Pages. Every inner page should open from its own link, and the old
   addresses, including `/portfolio/portfolio-item/...`, should lead to the new pages.
