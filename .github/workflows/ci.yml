@@ -103,12 +103,13 @@ jobs:
       # HEAD only, so another branch cannot turn this run red. Merge commits are
       # compared with their first parent, or what a merge adds is never read.
       # gitleaks exits with 0 when git itself fails, so an error line in its
-      # output fails the step too.
+      # output fails the step too. `--verbose` names the file, commit and
+      # fingerprint of a finding; `--redact` hides the secret itself.
       - name: Scan the history
         shell: bash
         run: |
           log="${RUNNER_TEMP}/gitleaks.log"
-          "${RUNNER_TEMP}/gitleaks" git --redact --no-banner --no-color \
+          "${RUNNER_TEMP}/gitleaks" git --verbose --redact --no-banner --no-color \
             --log-opts="--diff-merges=first-parent HEAD" . 2>&1 | tee "${log}"
           if grep --quiet ' ERR ' "${log}"; then exit 1; fi
 
