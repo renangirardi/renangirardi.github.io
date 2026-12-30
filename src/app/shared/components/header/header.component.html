@@ -1,6 +1,6 @@
 <header class="container header">
   <div class="col-3">
-    <a class="header__link" routerLink="/">
+    <a class="header__link" [routerLink]="language.address('/')">
       <div class="header__title">
         <svg
           width="48"
@@ -64,13 +64,13 @@
   <nav class="nav col-7">
     <ul class="nav__list">
       <li class="nav__item">
-        <a routerLink="about">About me</a>
+        <a [routerLink]="language.address('/about')">About me</a>
       </li>
       <li class="nav__item">
-        <a routerLink="resume">Curriculum vitæ</a>
+        <a [routerLink]="language.address('/resume')">Curriculum vitæ</a>
       </li>
       <li class="nav__item">
-        <a routerLink="projects">Portfolio</a>
+        <a [routerLink]="language.address('/projects')">Portfolio</a>
       </li>
     </ul>
   </nav>
@@ -79,7 +79,7 @@
       [style]="'secondary'"
       [size]="'medium'"
       [text]="'Contact'"
-      [routerLink]="['contact']"
+      [routerLink]="language.address('/contact')"
     ></app-button>
   </div>
   <div class="nav-mobile">
@@ -97,10 +97,10 @@
         >close</span
       >
       <ul>
-        <li><a href="/about">About me</a></li>
-        <li><a href="/resume">Curriculum vitæ</a></li>
-        <li><a href="/projects">Portfolio</a></li>
-        <li><a href="/contact">Contact</a></li>
+        <li><a [href]="language.address('/about')">About me</a></li>
+        <li><a [href]="language.address('/resume')">Curriculum vitæ</a></li>
+        <li><a [href]="language.address('/projects')">Portfolio</a></li>
+        <li><a [href]="language.address('/contact')">Contact</a></li>
       </ul>
     </div>
     <div #overlay class="overlay" (click)="closeMobileMenu()"></div>

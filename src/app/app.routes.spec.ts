@@ -20,7 +20,8 @@ import { ContactComponent } from './features/pages/contact/contact.component';
 import { CvComponent } from './features/pages/cv/cv.component';
 import { PortfolioComponent } from './features/pages/portfolio/portfolio.component';
 
-const PROJECT_PREFIX = '/projects/';
+// Either language; the first group is what comes before the project.
+const PROJECT_ADDRESS = /^\/((?:pt\/)?projects\/)(.+)$/;
 
 // Old address to the new one it forwards to.
 const FORWARDS: Record<string, string> = {
@@ -63,13 +64,13 @@ describe('Pages open directly', () => {
         expect(router.url)
           .withContext(address + suffix)
           .toBe(target + suffix);
-        const isProject = target.startsWith(PROJECT_PREFIX);
+        const [, parent, project] = PROJECT_ADDRESS.exec(target) ?? [];
         expect(page.routeConfig?.path)
           .withContext(address + suffix)
-          .toBe(isProject ? 'projects/:route' : target.slice(1));
+          .toBe(project ? `${parent}:route` : target.slice(1));
         expect(page.paramMap.get('route'))
           .withContext(address + suffix)
-          .toBe(isProject ? target.slice(PROJECT_PREFIX.length) : null);
+          .toBe(project ?? null);
       }
     });
   }

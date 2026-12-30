@@ -106,7 +106,7 @@ describe('PortfolioComponent', () => {
       By.css('.portfolio-item__container'),
     );
     firstItem.triggerEventHandler('click');
-    expect(router.navigate).toHaveBeenCalledWith(['projects', 'project-one']);
+    expect(router.navigate).toHaveBeenCalledWith(['/projects', 'project-one']);
   }));
 
   it('should set hoveredItem on mouseenter and clear on mouseleave', fakeAsync(() => {
