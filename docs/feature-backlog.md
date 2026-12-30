@@ -72,7 +72,7 @@ The first four entries share one branch, in this order, and one pull request whe
 - **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
   page with a way back instead of an empty or broken one. A `**` route makes the build fail until
   `list-page-addresses` skips it.
-- **portuguese-addresses** — `in-progress`. Every page also opens under `/pt`, in the same words,
+- **portuguese-addresses** — `done`. Every page also opens under `/pt`, in the same words,
   with links that stay in the language; the texts there are still English. First of three slices of
   the former `bilingual-site`. Detail: `docs/features/portuguese-addresses.md`.
 - **bilingual-texts** — `planned`. The format later entries use to supply texts in both languages,

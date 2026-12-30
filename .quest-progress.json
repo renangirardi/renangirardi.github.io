@@ -128,14 +128,8 @@
     {
       "slug": "portuguese-addresses",
       "brief": "docs/features/portuguese-addresses.md",
-      "status": "in-progress",
-      "note": "Split from bilingual-site; the developer approved the split and the same address words under /pt on 2026-12-30. The other slices are bilingual-texts and language-alternates. Every link and address test this change touches already existed, so no characterization step was needed. Sentinel found languageOfAddress reading \"?pt\" as Portuguese; on 2026-12-30 the developer had it fixed by Artificer and reviewed right after, with no Checkpoint between them. Warden: 4 non-blocking findings; on 2026-12-30 the developer had them fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only.",
-      "fixFindings": [
-        "1. Documents describe core/services/ as data access only: guilds/stack/build.md 42 and 53-55, guilds/stack/test.md 59-60, ADR 0002, docs/architecture.md Modules. Say it also holds the page-language service.",
-        "2. docs/accessibility.md, Automated audits: add the same pages under /pt. guilds/stack/ui.md 19-20: in both languages, without the condition.",
-        "3. docs/architecture.md 105-107: a page in one language only fails the build or the test suite.",
-        "4. restoreDocument() repeated in the specs: move it to src/testing/restore-document.ts, no assertion changed."
-      ],
+      "status": "done",
+      "note": "Split from bilingual-site; the developer approved the split and the same address words under /pt on 2026-12-30. The other slices are bilingual-texts and language-alternates. Every link and address test this change touches already existed, so no characterization step was needed. Sentinel found languageOfAddress reading \"?pt\" as Portuguese; on 2026-12-30 the developer had it fixed by Artificer and reviewed right after, with no Checkpoint between them. Warden: 4 non-blocking findings; on 2026-12-30 the developer had them fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only. The re-review was clean, which is what the developer had set as the condition to close the feature.",
       "forgedAt": "2026-12-30T10:26:54Z",
       "baseline": {
         "recordedAt": "2026-12-30T10:05:02Z",
@@ -146,7 +140,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "pending", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
