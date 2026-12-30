@@ -1,7 +1,10 @@
 # ADR 0006: The résumé PDF is written by a script before each build
 
 ## Status
-Proposed
+Accepted
+
+Confirmed by the developer on 2026-12-30, at the Artificer Checkpoint of
+`/quest-forge resume-pdf`.
 
 ## Context
 The Quest Brief wants the résumé downloadable as a PDF in both languages, with
