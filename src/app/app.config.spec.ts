@@ -76,6 +76,8 @@ describe('appConfig', () => {
     jobs.resolve(answer([JOB]));
     await waitFor(() => !!host.textContent?.includes(JOB.job));
 
-    expect(host.textContent).toContain(JOB.job);
+    expect(host.textContent)
+      .withContext('a job that arrived after the page had settled')
+      .toContain(JOB.job);
   });
 });

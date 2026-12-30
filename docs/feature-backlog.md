@@ -82,9 +82,9 @@ The first three entries share one branch, in this order, and one pull request wh
   to the projects. Replaces the current welcome banner and its image slider.
 - **home-projects** — `planned`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
   Sticker Story. Replaces a half-built section that is switched off and holds sample content.
+  Known defect: `homepage.component.html` has a value, `quaternary-background`, with no attribute.
 - **home-approach** — `planned`. Portrait and two short texts: business background, and working
   with AI agents. Replaces the current introduction and AI sections.
-  Known defect: `homepage.component.html` has a value, `quaternary-background`, with no attribute.
 - **home-experience** — `planned`. Short list of jobs, periods and companies. Replaces the current
   experience and education summary.
   Possible defect (not checked with the font): the icon name `School`, with a capital, may not show.
