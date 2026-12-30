@@ -141,6 +141,6 @@ detailed. They name the decision to take, not the answer.
    TypeScript token file, which plain CSS files cannot read by themselves.
 
 ## Not decided here
-The new site's structure, its language mechanism, its page addresses and
-the way pages are generated belong to the Feature Briefs. A choice that
-changes this document comes back to it.
+The new site's structure, its language mechanism, the page addresses under
+`/pt` and the way pages are generated belong to the Feature Briefs. A choice
+that changes this document comes back to it.

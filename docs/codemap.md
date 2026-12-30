@@ -32,7 +32,7 @@
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Application shell | header, footer, every page module |
-| `src/testing/` | Test entry point, network guard and fakes; only tests use it | models |
+| `src/testing/` | Test entry point and shared test helpers; only tests use it | models |
 | `scripts/` | Writes each address file after the build | list-page-addresses, content, `src/app/` |
 | `public/` | Images served as they are | — |
 

@@ -83,8 +83,9 @@ Baseline: 188 passing, 0 failing, with the 14 characterization tests. These may 
   `about-me.component.spec.ts` and `cv.component.spec.ts` (next page), and in the 14
   characterization tests of the header and Home buttons: only the destination.
 - **Old addresses used only as an example input**, in `app.config.spec.ts`,
-  `next-page.component.spec.ts` and `list-page-addresses.spec.ts`: may be retargeted, with the
-  assertions kept.
+  `next-page.component.spec.ts`, `list-page-addresses.spec.ts` and the header's link tests (the
+  inner page they start on): may be retargeted, with the assertions kept. The header's link tests
+  may also move to `app.component.spec.ts` (fix pass, 2026-12-30).
 
 These stay asserted: labels, headings and texts; the rejection of bad routes and bad project
 `route` values; and no page and no file at `/portfolio/portfolio-item`.
