@@ -119,7 +119,7 @@
       "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "artificer": { "status": "done", "checkpoint": "pending" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
