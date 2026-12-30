@@ -45,7 +45,7 @@
     "@angular/compiler-cli": "^22.3.4",
     "@eslint/css": "^0.10.0",
     "@eslint/js": "^10.0.1",
-    "@types/jasmine": "~5.1.0",
+    "@types/jasmine": "~7.0.0",
     "eslint": "^10.0.0",
     "globals": "^17.15.1",
     "istanbul-lib-instrument": "^6.0.0",
