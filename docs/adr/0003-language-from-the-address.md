@@ -1,7 +1,9 @@
 # ADR 0003: One build, with the language taken from the address
 
 ## Status
-Proposed
+Accepted
+
+Confirmed by the developer at /quest-forge, Artificer Checkpoint, 2026-12-30.
 
 ## Context
 The Quest Brief asks for every page in English at the main address and in
