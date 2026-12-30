@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`resume-experience`).
+> of truth. Updated 2026-12-30 by Artificer (`resume-summary`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.

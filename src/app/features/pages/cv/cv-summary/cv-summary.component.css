@@ -1,36 +1,44 @@
-.cv-summary-container__title {
-  margin-bottom: 6.4rem;
-  text-align: center;
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. */
+.summary {
+  padding: 96px max(5vw, 20px) 0;
 }
 
-.cv-summary-container__content {
-  position: relative;
-  margin-bottom: 6.4rem;
-}
-
-.cv-summary-container__content h3 {
-  margin-bottom: 0.8rem;
-}
-
-.cv-summary-container__img {
+.summary__column {
+  max-width: 1200px;
+  margin: 0 auto;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background-image: url("/assets/images/cv/cv_cthulhu.png");
-  background-size: cover;
-  border-radius: 1.6rem;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.cv-summary-container__intro__text {
-  margin-top: 3.2rem;
+.summary__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
 }
 
-.cv-summary-container__intro__text p {
-  margin-bottom: 1.6rem;
+.summary__paragraph {
+  max-width: 62ch;
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.6;
+  color: var(--color-text-soft);
 }
 
-.cv-summary-container__intro__text p:last-child {
-  margin-bottom: 0;
+@supports (text-wrap: pretty) {
+  .summary__paragraph {
+    text-wrap: pretty;
+  }
+}
+
+/* On a phone, with enlarged text, a long word breaks rather than leave the
+   screen. */
+@media (max-width: 600px) {
+  .summary {
+    overflow-wrap: anywhere;
+  }
 }
 
 .cv-summary-container__skills-list__column {
@@ -52,14 +60,6 @@
 }
 
 @media (max-width: 950px) {
-  .cv-summary-container__img {
-    display: none;
-  }
-
-  .cv-summary-container__intro {
-    grid-column: span 12;
-  }
-
   .cv-summary-container__skills-list.container {
     display: flex;
     flex-direction: column;
