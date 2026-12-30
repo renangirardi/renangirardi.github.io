@@ -1,13 +1,29 @@
-<section class="cv-experience-container container">
-  <h2 class="cv-experience-container__title col-12 fade-in" appFadeIn>
-    Experience
-  </h2>
-  <div class="container-sec col-12">
-    <div class="col-12">
-      <app-cv-experience-item
-        *ngFor="let item of experienceItems"
-        [experienceItem]="item"
-      ></app-cv-experience-item>
-    </div>
+<section class="experience" [attr.lang]="language.current">
+  <div class="experience__column">
+    <h2 class="experience__heading">{{ language.text(texts.heading) }}</h2>
+
+    <ol class="jobs">
+      @for (entry of texts.jobs; track entry.period.en) {
+        <li class="job">
+          <div class="job__when">
+            <span class="job__period">{{ language.text(entry.period) }}</span>
+            <span class="job__company">{{ entry.company }}</span>
+          </div>
+          <div class="job__body">
+            <h3 class="job__title">{{ language.text(entry.job) }}</h3>
+            <ul class="job__did">
+              @for (item of entry.did; track item.en) {
+                <li class="job__item">{{ language.text(item) }}</li>
+              }
+            </ul>
+            <ul class="tags">
+              @for (tag of entry.technologies; track tag) {
+                <li class="tags__item">{{ tag }}</li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
   </div>
 </section>
