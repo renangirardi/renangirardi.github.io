@@ -45,6 +45,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
 | UI behavior | `src/app/core/directives/` |
 | `/testing` | `src/testing/`: test entry point, network guard, fakes |
+| Build scripts | `scripts/`: Node scripts that `npm run build` calls |
 
 Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T02:15:48Z",
+  "updatedAt": "2026-12-30T02:58:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -79,6 +79,24 @@
       "baseline": {
         "recordedAt": "2026-12-30T02:01:11Z",
         "passing": 147,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "direct-links",
+      "brief": "docs/features/direct-links.md",
+      "status": "done",
+      "note": "Herald proposed a split; the developer approved it on 2026-12-30. The other slice is new-addresses. Warden: 5 non-blocking findings. On 2026-12-30 the developer accepted 1 (no permanent test of scripts/write-page-files.mjs; add one with CI) and 5 (branch name) as-is, and had 2, 3 and 4 fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only. Project pages still have no tab title of their own; left for project-page.",
+      "forgedAt": "2026-12-30T02:25:41Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T02:25:41Z",
+        "passing": 142,
         "failing": []
       },
       "steps": {
