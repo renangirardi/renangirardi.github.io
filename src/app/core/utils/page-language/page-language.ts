@@ -39,3 +39,8 @@ export function addressInOtherLanguage(address: string): string {
   const other = otherLanguage(languageOfAddress(address));
   return addressInLanguage(english, other) + address.slice(path.length);
 }
+
+/** A part of a page on this site, from an address with no fragment. */
+export function addressOfPart(address: string, fragment: string): string {
+  return `${onThisSite(address)}#${fragment}`;
+}

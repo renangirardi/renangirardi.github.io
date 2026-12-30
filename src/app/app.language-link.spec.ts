@@ -14,7 +14,7 @@ describe('The language link', () => {
 
   // Desktop first, then mobile.
   function languageLinks(): HTMLAnchorElement[] {
-    return ['.header__contact-link > a', '.mobile-menu a[lang]'].map(
+    return ['.header__contact-link > a[lang]', '.mobile-menu a[lang]'].map(
       (selector) => {
         const found = site.app.querySelectorAll<HTMLAnchorElement>(selector);
         expect(found.length).withContext(selector).toBe(1);
@@ -44,8 +44,6 @@ describe('The language link', () => {
     ['/pt/resume', 'English', '/resume'],
     ['/projects', 'Português', '/pt/projects'],
     ['/pt/projects', 'English', '/projects'],
-    ['/contact', 'Português', '/pt/contact'],
-    ['/pt/contact', 'English', '/contact'],
     ...projects.flatMap((name) => [
       [`/projects/${name}`, 'Português', `/pt/projects/${name}`],
       [`/pt/projects/${name}`, 'English', `/projects/${name}`],
@@ -87,8 +85,8 @@ describe('The language link', () => {
     await site.open('/pt/resume#end');
     expectLanguageLinks('English', '/resume#end');
 
-    await site.open('/contact');
-    expectLanguageLinks('Português', '/pt/contact');
+    await site.open('/projects');
+    expectLanguageLinks('Português', '/pt/projects');
   });
 
   it('leads to the Portuguese page of an old address, after the forward', async () => {

@@ -46,10 +46,15 @@ const HEADER: Record<Language, string[]> = {
   ],
 };
 const FOOTER: Record<Language, string[]> = {
-  en: ['Renan Girardi', 'Copyright © 2031 Renan Girardi. All Rights Reserved.'],
+  en: [
+    'Want to talk about work or ideas?',
+    'Message me on LinkedIn',
+    '© 2031 Renan Girardi. Porto Alegre, Brazil.',
+  ],
   'pt-BR': [
-    'Renan Girardi',
-    'Copyright © 2031 Renan Girardi. Todos os direitos reservados.',
+    'Quer falar de trabalho ou trocar ideias?',
+    'Me escreva no LinkedIn',
+    '© 2031 Renan Girardi. Porto Alegre, Brasil.',
   ],
 };
 
@@ -59,12 +64,10 @@ const TITLED: [string, Language, string][] = [
   ['/about', 'en', 'Renan Girardi - About Me'],
   ['/resume', 'en', 'Renan Girardi - Curriculum vitæ'],
   ['/projects', 'en', 'Renan Girardi - Portfolio'],
-  ['/contact', 'en', 'Renan Girardi - Contact'],
   ['/pt', 'pt-BR', 'Renan Girardi - Início'],
   ['/pt/about', 'pt-BR', 'Renan Girardi - Sobre'],
   ['/pt/resume', 'pt-BR', 'Renan Girardi - Currículo'],
   ['/pt/projects', 'pt-BR', 'Renan Girardi - Projetos'],
-  ['/pt/contact', 'pt-BR', 'Renan Girardi - Contato'],
 ];
 
 describe('The site in two languages: texts, titles and marking', () => {

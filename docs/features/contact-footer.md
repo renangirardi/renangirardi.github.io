@@ -204,7 +204,7 @@ Already approved: LinkedIn only, no e-mail and no statement about availability; 
 64-73); contact as a footer; the old `/contact` leading somewhere new; the drawing in the public
 repository.
 
-**Proposed, for the developer's approval:**
+**Approved by the developer on 2026-12-30, after the simulation:**
 1. **`/contact` leads to Home's footer.** Set aside: Home from its top, or a page not found.
 2. **`/pt/contact` goes with no forward**, because it was never published. Set aside: forward it.
 3. **"Contact" stays on the page being shown.** Set aside: always go to Home's footer.

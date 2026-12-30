@@ -20,7 +20,7 @@ The order below is a suggestion; Renan chooses what to forge next.
 - **home-page** — `done` (pre-existing). Welcome, short introduction, AI section, and a summary of
   experience and education.
 - **site-navigation** — `done` (pre-existing). Header with a mobile menu, and a footer with a
-  LinkedIn link.
+  LinkedIn link. `contact-footer` replaced the footer; `site-header` replaces the header.
 - **about-story** — `done` (pre-existing). Personal story and interests, with photos.
 - **cthulhu-gallery** — `done` (pre-existing). AI-made Cthulhu images that open enlarged, with a
   link to the Instagram account.
@@ -32,7 +32,7 @@ The order below is a suggestion; Renan chooses what to forge next.
 - **project-list** — `done` (pre-existing). Grid of projects with summary and technologies.
 - **project-details** — `done` (pre-existing). One page per project with description, image slider,
   features and technologies.
-- **contact-page** — `done` (pre-existing). Page with the LinkedIn profile badge.
+- **contact-page** — `done` (pre-existing). LinkedIn badge page; replaced by `contact-footer`.
 
 ### Planned: groundwork
 
@@ -90,7 +90,8 @@ The first four entries share one branch, in this order, and one pull request whe
 ### Planned: every page
 
 - **site-header** — `planned`. New top bar with links to Projects, Résumé, About and the contact
-  footer, plus the language button. Replaces the current header and mobile menu.
+  footer, plus the language button. Replaces the current header and mobile menu, and takes over
+  today's "Contact" behavior (`docs/features/contact-footer.md`, "Contact" in the header).
 - **contact-footer** — `in-progress`. Footer on every page inviting visitors to message Renan on
   LinkedIn, with the approved tentacles drawing. Replaces the current footer, and removes the
   contact page and its LinkedIn badge. Detail: `docs/features/contact-footer.md`.

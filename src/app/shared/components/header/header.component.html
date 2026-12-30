@@ -33,12 +33,12 @@
       [lang]="language.other"
       >{{ language.text(texts.languageLink) }}</a
     >
-    <app-button
-      [style]="'secondary'"
-      [size]="'medium'"
-      [text]="language.text(texts.menuContact)"
-      [routerLink]="language.address('/contact')"
-    ></app-button>
+    <a
+      class="header__contact"
+      [href]="contact.address"
+      (click)="openContact($event)"
+      >{{ language.text(texts.menuContact) }}</a
+    >
   </div>
   <div class="nav-mobile">
     <span
@@ -71,7 +71,7 @@
           }}</a>
         </li>
         <li>
-          <a [href]="language.address('/contact')">{{
+          <a [href]="contact.address" (click)="openContact($event)">{{
             language.text(texts.menuContact)
           }}</a>
         </li>

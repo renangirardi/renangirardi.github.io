@@ -8,9 +8,17 @@ export const INTERFACE_TEXTS = {
   menuContact: { en: 'Contact', 'pt-BR': 'Contato' },
   // Names the other language, in that language.
   languageLink: { en: 'Português', 'pt-BR': 'English' },
+  contactHeading: {
+    en: 'Want to talk about work or ideas?',
+    'pt-BR': 'Quer falar de trabalho ou trocar ideias?',
+  },
+  contactLink: {
+    en: 'Message me on LinkedIn',
+    'pt-BR': 'Me escreva no LinkedIn',
+  },
   footerLine: {
-    en: 'Copyright © {year} Renan Girardi. All Rights Reserved.',
-    'pt-BR': 'Copyright © {year} Renan Girardi. Todos os direitos reservados.',
+    en: '© {year} Renan Girardi. Porto Alegre, Brazil.',
+    'pt-BR': '© {year} Renan Girardi. Porto Alegre, Brasil.',
   },
   titleHome: {
     en: 'Renan Girardi - Homepage',
@@ -27,9 +35,5 @@ export const INTERFACE_TEXTS = {
   titleProjects: {
     en: 'Renan Girardi - Portfolio',
     'pt-BR': 'Renan Girardi - Projetos',
-  },
-  titleContact: {
-    en: 'Renan Girardi - Contact',
-    'pt-BR': 'Renan Girardi - Contato',
   },
 } satisfies Record<string, TranslatedText>;

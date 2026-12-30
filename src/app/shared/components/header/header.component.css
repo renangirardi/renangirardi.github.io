@@ -76,6 +76,33 @@
   text-decoration: underline;
 }
 
+/* A link with the look of the secondary button. */
+.header__contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-lg);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-md);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* The second and third undo the colors of every link on hover. */
+.header__contact,
+.header__contact:hover,
+.header__contact:active {
+  color: var(--color-text-strong);
+}
+
+.header__contact:hover,
+.header__contact:active {
+  background-color: var(--color-surface-raised);
+}
+
 @media (min-width: 951px) {
   .header {
     padding: 3.2rem 0 5.2rem;

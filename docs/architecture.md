@@ -84,7 +84,10 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
 - The desktop menu navigates inside the application; the mobile menu uses
-  ordinary links, so each tap loads the page again from the server.
+  ordinary links, so each tap loads the page again from the server. "Contact"
+  is the exception in both: it brings the footer of the page shown into view,
+  without a reload (`core/services/contact.service.ts`). The same happens on
+  any page opened with `#contact`.
 - The production build warns at 1 MB of initial files and fails at 2 MB. The
   icon component picks icons by name at runtime from those it imports by name
   from `simple-icons`: the whole package would not fit.
@@ -119,10 +122,9 @@ detailed. They name the decision to take, not the answer.
    `404.html` identical to `index.html`, so an unknown address shows the
    shell with status 404.
 2. **Generating pages at build time** — `language-alternates`.
-   Angular's package for this (`@angular/ssr`) is not installed. Three places
+   Angular's package for this (`@angular/ssr`) is not installed. Two places
    use browser-only features while a component starts, and would fail
-   outside a browser: the project list, the contact page and the fade-in
-   directive.
+   outside a browser: the project list and the fade-in directive.
 3. **Two languages under `/pt`** — `bilingual-texts`, and every entry with
    text. Settled: one build, the addresses under `/pt`, the language decided by
    the address alone, and links and `<html lang>` that follow it
@@ -147,11 +149,12 @@ detailed. They name the decision to take, not the answer.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.
    Items without code, images or both must be valid.
-7. **Old addresses** — `contact-footer`. The old addresses of the pages that
-   moved are forwarded by the application: a redirect for each in
+7. **Old addresses** — settled by `new-addresses` and `contact-footer`. The old addresses of
+   the pages that moved are forwarded by the application: a redirect for each in
    `src/app/app.routes.ts`, which keeps the query string and fragment and
    leaves no history entry. The host has no redirects, so each old address
-   also gets its own files (`scripts/write-page-files.mjs`). Left: `/contact`.
+   also gets its own files (`scripts/write-page-files.mjs`). `/contact`, now
+   the footer of every page, forwards to Home's (`/#contact`).
 8. **Résumé PDF** — settled by `resume-pdf`
    ([ADR 0006](adr/0006-resume-pdf-written-before-each-build.md)): the PDF and
    the page read the same sets of texts. Left: the files have two pages, and a

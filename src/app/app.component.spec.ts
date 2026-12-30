@@ -94,10 +94,12 @@ describe('HeaderComponent links, shown on an inner page', () => {
     });
   }
 
-  it('leads to /contact with the desktop "Contact" button', async () => {
-    const button = linkByText('.header__contact-link button', 'Contact');
+  it('leads to the footer of the page with the desktop "Contact" link', async () => {
+    const link = linkByText('.header__contact-link a', 'Contact');
+    const address = `${innerPage}#contact`;
 
-    expect(await addressAfterClicking(button)).toBe('/contact');
+    expect(link.getAttribute('href')).toBe(address);
+    expect(await addressAfterClicking(link)).toBe(address);
   });
 
   it('leads to Home with the logo', async () => {
@@ -112,7 +114,7 @@ describe('HeaderComponent links, shown on an inner page', () => {
     ['About me', '/about'],
     ['Curriculum vitæ', '/resume'],
     ['Portfolio', '/projects'],
-    ['Contact', '/contact'],
+    ['Contact', `${innerPage}#contact`],
   ];
   for (const [label, address] of mobileLinks) {
     it(`points the mobile "${label}" link to ${address}`, () => {

@@ -95,7 +95,7 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
     Direction: publish from CI, started by hand (`publish-from-github`). ADR 0001.
 12. Done by `ci-checks`: the 29 files were formatted in one commit, and CI checks it.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 271.
+    file is over 300 lines today; the largest is `src/styles.css`, at 258.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in
@@ -123,14 +123,15 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
     checks each entry against its model.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
-28. `contact-footer`, `site-header`, `about-gallery`, `project-page`. `resume-skills`: done.
+28. `site-header`, `about-gallery`, `project-page`. `resume-skills` and
+    `contact-footer`: done.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: done by `resume-certificates`. Reduced motion: `steady-pages`.
-31. `contact-footer` (script). The text font is in the site since
+31. The script: done by `contact-footer`. The text font is in the site since
     `visual-identity`; Material Symbols still comes from Google. The content part
     is done by `content-in-repository`.
-32. `about-gallery`, `contact-footer`; `home-opening` did its part. `content-in-repository`
+32. `about-gallery`; `home-opening` and `contact-footer` did their parts. `content-in-repository`
     removed the services' requests and their error handling.
 33. `content-in-repository` tests the content through the services.
     `test-suite-repair` took the tests off the network.
