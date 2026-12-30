@@ -86,7 +86,8 @@ The first four entries share one branch, in this order, and one pull request whe
   `docs/features/visual-identity.md`.
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
   motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
-  screen. Split from `visual-identity`.
+  screen. Split from `visual-identity`. Too tall today: Résumé certificates at
+  375x667, 2618 px (limit 2223).
 
 ### Planned: every page
 

@@ -5,6 +5,8 @@
 /tmp
 /out-tsc
 /bazel-out
+# Written from src/styles/tokens.ts before start, build and test
+/src/styles/tokens.css
 
 # Environment files: never committed. .env.example holds names only.
 .env*

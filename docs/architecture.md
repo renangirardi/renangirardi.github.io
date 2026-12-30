@@ -16,7 +16,7 @@ sort control. The build produces static files, which GitHub Pages serves.
 | Framework | Angular 22, standalone components, `zone.js` | Angular kept by the Brief |
 | Build tools | `@angular/cli` and `@angular/build` 22 | matches the framework |
 | Language | TypeScript 6.0, `strict` | the line Angular 22 accepts |
-| Styling | plain CSS, one file per component | own components instead of a UI library (README) |
+| Styling | plain CSS per component; tokens | own components instead of a UI library (README) |
 | Icons | `simple-icons`, Material Symbols from Google | reason not recorded |
 | Tests | Karma and Jasmine | reason not recorded |
 | Host | GitHub Pages | kept by the Brief, at the same address |
@@ -144,9 +144,12 @@ detailed. They name the decision to take, not the answer.
    also gets its own files (`scripts/write-page-files.mjs`). Left: `/contact`.
 8. **Résumé PDF** — `resume-pdf`. Nothing in the project generates a PDF.
    The PDF and the page need the same content source, or they will differ.
-9. **Design tokens** — `visual-identity`. Colors are CSS variables plus
-   loose values in the components. The UX/Frontend Guild asks for one
-   TypeScript token file, which plain CSS files cannot read by themselves.
+9. **Design tokens** — settled by `visual-identity`
+   ([ADR 0005](adr/0005-design-tokens-and-font.md)). `src/styles/tokens.ts` is
+   the only source; `scripts/write-token-css.mjs` writes it as CSS variables and
+   `@font-face` rules before start, build and test, and `npm run check-code`
+   rejects a color or font written elsewhere. Left: spacing, sizes and radii in
+   the current pages, for the entries that replace them.
 
 ## Not decided here
 The new site's structure and the way pages are generated belong to the

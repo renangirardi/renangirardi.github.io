@@ -131,7 +131,7 @@ If another assertion fails, the change is wrong or the Brief is: stop and report
 - **White images.** The three AI logos on Home and the Dell, Da Vinci and CUP logos are white, so
   what is behind them stays dark.
 - **Names of AI tools on About** have eight dark colors, and "Cthulhu" changes color all the time.
-  None can be read on a dark page. See the proposed default below.
+  None can be read on a dark page. See the decision below.
 - **Photos with light corners** or a light background are kept as they are. One that looks wrong on
   dark is reported at the Checkpoint, not edited.
 - **Certificate order list.** The closed list and its open options are both readable on dark.
@@ -153,7 +153,7 @@ If another assertion fails, the change is wrong or the Brief is: stop and report
 - **The approved images may enter this public repository**, each with the entry that uses it. This
   replaces the rule that kept them out (`docs/quest-brief.md`, `docs/approved/README.md`).
 
-### To confirm when approving this Brief
+### Confirmed by the developer when approving this Brief (2026-12-30)
 - **The font is kept in the site itself**, with no new dependency. The UX/Frontend Guild's default
   is the system font; the approved design is the reason to deviate. Alternatives set aside: the
   system font, which is not the approved look, and Google Fonts, which sends each visitor's request

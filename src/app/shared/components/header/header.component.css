@@ -1,7 +1,16 @@
 .header {
-  color: #fff;
+  color: var(--color-text-strong);
   width: 100%;
   align-items: center;
+}
+
+.header__link {
+  display: inline-flex;
+}
+
+.header__title > img {
+  width: 4.8rem;
+  height: 4.8rem;
 }
 
 .header__title {
@@ -13,7 +22,7 @@
 
 .header__title > h1 {
   padding: 1.4rem 0 1.2rem 1.4rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-heavy);
   font-size: 3.2rem;
   line-height: 2.4rem;
 }
@@ -36,8 +45,16 @@
   padding: 0 1.6rem;
 }
 
+.header__link,
+.nav__item a,
+.header__language,
+.mobile-menu ul li a {
+  color: var(--color-text-strong);
+  text-decoration: none;
+}
+
 .nav__item:hover {
-  border-bottom: #738fa7 2px solid;
+  border-bottom: var(--color-primary) 2px solid;
 }
 
 .nav-mobile {
@@ -99,10 +116,24 @@
     top: 0;
     right: 0;
     width: 100%;
-    background: #0c4160;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
     transform: translateY(-100%);
     transition: transform 0.3s ease-in-out;
     z-index: 1500;
+  }
+
+  /* The closed menu is off screen but still in the tab order: it opens when
+     the keyboard enters it, so that the focus is never out of sight. */
+  /* An animation, because it also wins over the style that closing sets. */
+  .mobile-menu:focus-within {
+    animation: show-menu 0.3s ease-in-out forwards;
+  }
+
+  @keyframes show-menu {
+    to {
+      transform: translateY(0);
+    }
   }
 
   .overlay {
@@ -111,7 +142,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(30, 30, 30, 0.7);
+    background: var(--color-menu-overlay);
     display: none;
     z-index: 1400;
   }
@@ -125,8 +156,6 @@
     font-size: 2.4rem;
     display: block;
     padding: 10px;
-    text-decoration: none;
-    color: #fff;
   }
 
   #close-menu {

@@ -5,12 +5,27 @@ Baseline: WCAG AA, as set in the UX/Frontend Guild, "Accessibility baseline
 code: `guilds/stack/ui.md`.
 
 ## Automated audits
-None run yet. No route is audited: `/`, `/about`, `/resume`, `/projects`,
-the project pages under `/projects/` and `/contact`, nor the same pages under
-`/pt`. The old addresses only forward to the English ones.
+No accessibility score yet: no audit tool is installed.
+
+## Contrast
+The color pairs are in `src/styles/tokens.ts`. A permanent test of their WCAG
+ratios is criterion 4 of `docs/features/visual-identity.md`.
+
+Built site, checked by a script and by screenshots, 2026-12-30
+(`visual-identity`), at 1280x800 and 375x667:
+- Routes: `/`, `/about`, `/resume`, `/projects`, `/projects/pantry-planner`,
+  `/projects/this-site`, `/contact`, and the same under `/pt`.
+- Result: no visible text below 4.5:1, or 3:1 if large; no new horizontal
+  scroll; the focus outline shows whole at every Tab stop.
+- States looked at in screenshots: open mobile menu, enlarged gallery image,
+  project card hover.
+- Not checked: LinkedIn's badge (not loaded there), the open list of the
+  certificate order, and the Home section that is switched off.
 
 ## Screen-reader and keyboard checks
-None done yet.
+No screen-reader check yet. Keyboard: the Tab pass above covers the focus
+outline only. The closed mobile menu is still in the tab order; it now opens
+while the focus is inside it.
 
 ## Known problems
 Found by reading the code, not by a full review. Decisions are in
@@ -21,4 +36,4 @@ current code differs".
 |---|---|
 | Controls that a keyboard cannot reach or reaches twice | 27 |
 | Images and links with no name | 28 |
-| Low contrast, loose colors, reduced motion ignored | 29 |
+| Reduced motion ignored (`steady-pages`) | 29 |

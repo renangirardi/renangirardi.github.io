@@ -1,7 +1,7 @@
 .contact-page {
-  background-color: #c3ceda;
+  background-color: var(--color-background);
   width: 100%;
-  color: #1e1e1e;
+  color: var(--color-text);
 }
 
 .contact-page__title {

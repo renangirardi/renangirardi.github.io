@@ -6,13 +6,14 @@
 
   padding: 1.6rem;
 
-  background-color: #738fa7;
-  color: white;
-  border-radius: 1.6rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: var(--radius-surface);
 }
 
 .cv-education-certificate:hover {
-  background-color: #5a7b92;
+  background-color: var(--color-surface-raised);
 }
 
 .cv-education-certificate__logo-container {
@@ -20,12 +21,13 @@
 }
 
 .cv-education-certificate__title {
-  font-weight: 600;
+  font-weight: var(--font-weight-heavy);
   font-size: 1.6rem;
   line-height: 3rem;
 }
 
 .cv-education-certificate__year {
+  color: var(--color-text-muted);
   font-weight: 400;
   font-size: 1.4rem;
   line-height: 2.4rem;
@@ -38,4 +40,8 @@
 
 h4 {
   margin: 0;
+}
+
+a {
+  display: block;
 }

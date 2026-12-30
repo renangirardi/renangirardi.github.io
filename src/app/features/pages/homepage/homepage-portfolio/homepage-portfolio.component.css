@@ -1,7 +1,7 @@
 /******** PORTFOLIO AREA ********/
 
 .portfolio {
-  color: #fff;
+  color: var(--color-text-strong);
   width: 100%;
   padding-top: 9rem;
   padding-bottom: 9rem;
@@ -47,9 +47,9 @@
 .portfolio__latest-works--item-1 {
   position: relative;
   background-image:
-    linear-gradient(rgb(30, 30, 30, 0.7), rgb(30, 30, 30, 0.7)),
+    linear-gradient(var(--color-image-overlay), var(--color-image-overlay)),
     url("/assets/images/homepage/portfolio-sticker-story.png");
-  background-color: #1e1e1e;
+  background-color: var(--color-surface);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -58,9 +58,9 @@
 .portfolio__latest-works--item-2 {
   position: relative;
   background-image:
-    linear-gradient(rgb(30, 30, 30, 0.7), rgb(30, 30, 30, 0.7)),
+    linear-gradient(var(--color-image-overlay), var(--color-image-overlay)),
     url("/assets/images/homepage/porfolio-personal-website.png");
-  background-color: #1e1e1e;
+  background-color: var(--color-surface);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -69,9 +69,9 @@
 .portfolio__latest-works--item-3 {
   position: relative;
   background-image:
-    linear-gradient(rgb(30, 30, 30, 0.7), rgb(30, 30, 30, 0.7)),
+    linear-gradient(var(--color-image-overlay), var(--color-image-overlay)),
     url("/assets/images/homepage/coming-soon.png");
-  background-color: #1e1e1e;
+  background-color: var(--color-surface);
   background-position: center;
   background-size: 60%;
   background-repeat: no-repeat;
@@ -80,8 +80,8 @@
 .portfolio__badge {
   width: fit-content;
   font-size: 1.6rem;
-  color: #1e1e1e;
-  background-color: #fff;
+  color: var(--color-text);
+  background-color: var(--color-surface);
   padding: 1rem 1.5rem 0.8rem;
   border-radius: 20px;
   margin-bottom: 2.4rem;
@@ -89,7 +89,7 @@
 
 .portfolio__item {
   font-size: 4rem;
-  font-weight: 800;
+  font-weight: var(--font-weight-heavy);
 }
 
 @media (min-width: 951px) {

@@ -19,11 +19,16 @@
   width: 100%;
 }
 
+.cv-education-container__logo-column a {
+  display: block;
+  border-radius: var(--radius-surface);
+}
+
 .cv-education-container__logo {
     width: 100%;
-    background-color: white;
+    background-color: var(--color-logo-tile-light);
     padding: 3.2rem;
-    border-radius: 1.6rem;
+    border-radius: var(--radius-surface);
 }
 
 .cv-education-container__text {
@@ -36,13 +41,13 @@
 }
 
 .cv__course {
-    font-weight: 600;
+    font-weight: var(--font-weight-heavy);
     font-size: 1.8rem;
     line-height: 2.4rem;
 }
 
 .cv__skill-title {
-    font-weight: 600;
+    font-weight: var(--font-weight-heavy);
     font-size: 1.8rem;
     line-height: 2.4rem;
     margin-bottom: 1.6rem;
@@ -55,6 +60,7 @@
 }
 
 .cv__year {
+  color: var(--color-text-muted);
   font-style: italic;
   font-size: 1.2rem;
   line-height: 1.6rem;
