@@ -1,0 +1,18 @@
+<section class="experience" [attr.lang]="language.current">
+  <div class="experience__column">
+    <div class="intro">
+      <h2 class="intro__heading">{{ language.text(texts.heading) }}</h2>
+      <p class="intro__paragraph">{{ language.text(texts.paragraph) }}</p>
+    </div>
+
+    <ol class="jobs">
+      @for (entry of texts.jobs; track entry.period.en) {
+        <li class="job">
+          <span class="job__period">{{ language.text(entry.period) }}</span>
+          <strong class="job__title">{{ language.text(entry.job) }}</strong>
+          <span class="job__company">{{ entry.company }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

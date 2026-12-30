@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { HomepageOpeningComponent } from './homepage-opening/homepage-opening.component';
 import { HomepageApproachComponent } from './homepage-approach/homepage-approach.component';
-import { HomepageCvComponent } from './homepage-cv/homepage-cv.component';
+import { HomepageExperienceComponent } from './homepage-experience/homepage-experience.component';
 import { HomepageProjectsComponent } from './homepage-projects/homepage-projects.component';
 
 @Component({
@@ -12,7 +12,7 @@ import { HomepageProjectsComponent } from './homepage-projects/homepage-projects
     HomepageOpeningComponent,
     HomepageProjectsComponent,
     HomepageApproachComponent,
-    HomepageCvComponent,
+    HomepageExperienceComponent,
   ],
   templateUrl: './homepage.component.html',
   styleUrl: './homepage.component.css',

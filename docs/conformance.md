@@ -32,7 +32,7 @@ Measured at commit fa5991d, in a temporary copy, with Node 26.15.1:
 | 9 | Ops/Infra, "Environment strategy" | GitHub Pages | Loremaster | accept |
 | 10 | Monitoring, 3 rules (note 10) | GitHub Pages | Loremaster | accept |
 | 11 | Ops/Infra, "Deploy platform" | `npm run deploy` | Loremaster | tooling |
-| 12 | Code Style, "Tooling" (format) | 39 files | Artificer | tooling |
+| 12 | Code Style, "Tooling" (format) | 30 files | Artificer | tooling |
 | 13 | Code Style, "File size" | CSS and HTML files | Artificer | accept |
 | 14 | UX/Frontend, accessibility | no template lint | Artificer | tooling |
 | 15 | Stack profile, Node version | `package.json` | Artificer | tooling |
@@ -92,12 +92,12 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 11. A deploy is published from a local folder, so it may match no commit.
     Direction: publish from CI, started by hand. It comes after row 4's CI.
     ADR 0001.
-12. `npm run format:check` fails: 29 TypeScript, 5 HTML, 3 CSS files and 2
-    `tsconfig` files. Proposed: one formatting-only commit, now that
+12. `npm run format:check` fails: 22 TypeScript, 4 HTML, 2 CSS files and 2
+    `tsconfig` files (2026-12-30). Proposed: one formatting-only commit, now that
     `clean-clone-build` is done and build and tests can show nothing broke. It
     still needs the developer's explicit yes then.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 291.
+    file is over 300 lines today; the largest is `src/styles.css`, at 287.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in

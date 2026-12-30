@@ -232,6 +232,24 @@
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
       }
+    },
+    {
+      "slug": "home-experience",
+      "brief": "docs/features/home-experience.md",
+      "status": "done",
+      "note": "At the Herald Checkpoint the developer approved the Brief and its Portuguese texts after seeing a simulation, and chose to have Artificer, Sentinel and Warden run in sequence up to the pull request, stopping only on a problem. That departs from the Guild and was approved on 2026-12-30, for this feature only. Warden: 5 non-blocking findings. The orchestrator fixed 1 (file count in conformance row 12) and 4 (a permanent test of the enlarged heading, added after the last review). Left open and told to the developer in the pull request: 2 (Prettier version in guilds/stack/build.md), 3 (branch name) and 5 (after the browser check the orchestrator let the text side fit the heading, so the list starts up to 21 px further right than in the approved simulation).",
+      "forgedAt": "2026-12-30T14:06:11Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T14:06:11Z",
+        "passing": 703,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
     }
   ],
   "deploys": []

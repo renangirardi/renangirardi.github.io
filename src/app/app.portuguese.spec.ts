@@ -65,6 +65,7 @@ describe('The whole site under /pt', () => {
   const OPENING = 'app-homepage-opening';
   const PROJECTS = 'app-homepage-projects';
   const APPROACH = 'app-homepage-approach';
+  const EXPERIENCE = 'app-homepage-experience';
 
   // The text of the contents, without that of the translated parts.
   function textOutsideTranslated(): string {
@@ -72,6 +73,7 @@ describe('The whole site under /pt', () => {
     copy.querySelector(OPENING)?.remove();
     copy.querySelector(PROJECTS)?.remove();
     copy.querySelector(APPROACH)?.remove();
+    copy.querySelector(EXPERIENCE)?.remove();
     return copy.textContent!;
   }
 
@@ -105,7 +107,7 @@ describe('The whole site under /pt', () => {
         'Contato',
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
-      // The page contents are still in English, but for three parts of Home.
+      // The page contents are still in English, but for four parts of Home.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -114,10 +116,12 @@ describe('The whole site under /pt', () => {
         const opening = contents().querySelector(`${OPENING} > [lang]`)!;
         const projects = contents().querySelector(`${PROJECTS} > [lang]`)!;
         const approach = contents().querySelector(`${APPROACH} > [lang]`)!;
-        expect(marked).toEqual([opening, projects, approach]);
+        const experience = contents().querySelector(`${EXPERIENCE} > [lang]`)!;
+        expect(marked).toEqual([opening, projects, approach, experience]);
         expect(opening.getAttribute('lang')).toBe('pt-BR');
         expect(projects.getAttribute('lang')).toBe('pt-BR');
         expect(approach.getAttribute('lang')).toBe('pt-BR');
+        expect(experience.getAttribute('lang')).toBe('pt-BR');
         expect(
           textsOf(`${OPENING} h1, ${OPENING} p, ${OPENING} button`),
         ).toEqual([
@@ -176,12 +180,7 @@ describe('The whole site under /pt', () => {
   // Page, then every button on it in the order shown, with where each leads.
   const header = ['Contato', '/pt/contact'];
   const pages: Record<string, string[][]> = {
-    '/pt': [
-      header,
-      ['Ver projetos', '/pt/projects'],
-      ['View the whole experience', '/pt/resume'],
-      ['View all education', '/pt/resume'],
-    ],
+    '/pt': [header, ['Ver projetos', '/pt/projects']],
     '/pt/about': [header, ['Curriculum vitæ', '/pt/resume']],
     '/pt/resume': [header, ['Portfolio', '/pt/projects']],
     '/pt/projects': [header, ['Contact', '/pt/contact']],
