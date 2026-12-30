@@ -95,7 +95,7 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
     Direction: publish from CI, started by hand (`publish-from-github`). ADR 0001.
 12. Done by `ci-checks`: the 29 files were formatted in one commit, and CI checks it.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 258.
+    file is over 300 lines today; the largest is `src/styles.css`, at 229.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in

@@ -21,7 +21,7 @@ The order below is a suggestion; Renan chooses what to forge next.
   experience and education.
 - **site-navigation** — `done` (pre-existing). Header with a mobile menu, and a footer with a
   LinkedIn link. `contact-footer` replaced the footer; `site-header` replaced the header.
-- **about-story** — `done` (pre-existing). Personal story and interests, with photos.
+- **about-story** — `done` (pre-existing). Story with photos; replaced by `about-page`.
 - **cthulhu-gallery** — `done` (pre-existing). AI-made Cthulhu images that open enlarged, with a
   link to the Instagram account.
 - **cv-summary** — `done` (pre-existing). Objectives, professional summary, and skill bars with
@@ -143,7 +143,7 @@ The first four entries share one branch, in this order, and one pull request whe
 
 ### Planned: About
 
-- **about-page** — `in-progress`. Short text about Renan and his interests, in both languages.
+- **about-page** — `done`. Short text about Renan and his interests, in both languages.
   Replaces the longer story, and with it the fade-in animation. Detail:
   `docs/features/about-page.md`.
 - **about-gallery** — `planned`. The 12 Cthulhu images in the new look, with alternative texts in
