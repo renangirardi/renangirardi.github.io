@@ -182,7 +182,8 @@
     {
       "slug": "home-opening",
       "brief": "docs/features/home-opening.md",
-      "status": "in-progress",
+      "status": "done",
+      "note": "The developer chose a smaller, higher Cthulhu than the design's after seeing a simulation. No characterization step: existing tests covered the banner's button and the page languages. The orchestrator edited guilds/stack/ui.md, as the Brief asks, and added 'never wider than the page' to the Look table to match the approved screenshot; the developer was told. Warden: 5 non-blocking findings. On 2026-12-30 the developer had 1 (a test that opens /pt directly) and 4 (a removed defect in the backlog) fixed by the orchestrator, without the fix cycle or a new review, which departs from the Guild, and accepted 2 (no permanent test that the old files stay deleted), 3 (the Look table edit) and 5 (branch name) as-is.",
       "forgedAt": "2026-12-30T12:50:00Z",
       "baseline": {
         "recordedAt": "2026-12-30T12:49:29Z",
@@ -193,7 +194,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

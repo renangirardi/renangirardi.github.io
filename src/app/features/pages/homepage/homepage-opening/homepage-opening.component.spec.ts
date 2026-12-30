@@ -39,8 +39,7 @@ describe('HomepageOpeningComponent links', () => {
 });
 
 // The `home-opening` Brief, criteria 1 and 2. The texts are written here as the
-// Brief's table has them, never read from the application. The Portuguese page
-// opened directly is in `app.portuguese.spec.ts`.
+// Brief's table has them, never read from the application.
 describe('HomepageOpeningComponent texts on the site', () => {
   restoreDocument();
   const site = mountApp();
@@ -63,6 +62,12 @@ describe('HomepageOpeningComponent texts on the site', () => {
     await site.open('/');
 
     expect(texts()).toEqual(english);
+  });
+
+  it('shows the approved Portuguese texts when /pt is the first page opened', async () => {
+    await site.open('/pt');
+
+    expect(texts()).toEqual(portuguese);
   });
 
   it('changes the texts with the language of the page, without a reload', async () => {
