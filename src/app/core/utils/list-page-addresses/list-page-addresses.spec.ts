@@ -1,4 +1,8 @@
-import { listPageAddresses, RouteEntry } from './list-page-addresses';
+import {
+  listMissingAddresses,
+  listPageAddresses,
+  RouteEntry,
+} from './list-page-addresses';
 
 const PROJECT_PAGE: RouteEntry = { path: 'projects/:route' };
 
@@ -93,4 +97,85 @@ describe('listPageAddresses', () => {
       ).toThrowError('Cannot list the addresses nested under route "blog".');
     });
   }
+});
+
+describe('listPageAddresses, Portuguese addresses', () => {
+  it('gives one address to each project of the Portuguese project page', () => {
+    const addresses = listPageAddresses(
+      [{ path: 'pt' }, { path: 'pt/projects/:route' }],
+      ['zebra', 'apple-2'],
+    );
+
+    expect(addresses).toEqual([
+      '/pt',
+      '/pt/projects/zebra',
+      '/pt/projects/apple-2',
+    ]);
+  });
+
+  it('rejects a bad project route under /pt', () => {
+    expect(() =>
+      listPageAddresses([{ path: 'pt/projects/:route' }], ['Zebra']),
+    ).toThrowError('Invalid or repeated project route "Zebra".');
+  });
+
+  for (const path of ['pt/blog/:id', 'en/projects/:route']) {
+    it(`rejects a route with another parameter, ${path}`, () => {
+      expect(() => listPageAddresses([{ path }], [])).toThrowError(
+        `Cannot guess the addresses of route "${path}".`,
+      );
+    });
+  }
+});
+
+describe('listMissingAddresses', () => {
+  const both = (path: string): RouteEntry[] => [
+    { path },
+    { path: path === '' ? 'pt' : `pt/${path}` },
+  ];
+  const site = [...both(''), ...both('about'), ...both('projects/:route')];
+
+  it('finds nothing missing when every page has both languages', () => {
+    expect(listMissingAddresses(site, ['zebra'])).toEqual([]);
+  });
+
+  const oneLanguageOnly = [
+    ['an English page', 'blog', '/pt/blog'],
+    ['a Portuguese page', 'pt/blog', '/blog'],
+  ];
+  for (const [kind, path, missing] of oneLanguageOnly) {
+    it(`names the address missing for ${kind} without its pair`, () => {
+      expect(listMissingAddresses([...site, { path }], ['zebra'])).toEqual([
+        missing,
+      ]);
+    });
+  }
+
+  const homeAlone = [
+    ['', '/pt'],
+    ['pt', '/'],
+  ];
+  for (const [path, missing] of homeAlone) {
+    it(`names ${missing} when the home page has only "${path}"`, () => {
+      expect(listMissingAddresses([{ path }], [])).toEqual([missing]);
+    });
+  }
+
+  it('names every project of a project page that has one language', () => {
+    expect(
+      listMissingAddresses([{ path: 'projects/:route' }], ['zebra', 'apple-2']),
+    ).toEqual(['/pt/projects/zebra', '/pt/projects/apple-2']);
+  });
+
+  it('asks for no Portuguese version of a forward', () => {
+    const forward = { path: 'old', redirectTo: 'about' };
+
+    expect(listMissingAddresses([...site, forward], ['zebra'])).toEqual([]);
+  });
+
+  it('rejects a route it cannot list instead of passing it over', () => {
+    expect(() => listMissingAddresses([{ path: '**' }], [])).toThrowError(
+      'Cannot guess the addresses of route "**".',
+    );
+  });
 });
