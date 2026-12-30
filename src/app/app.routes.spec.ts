@@ -1,6 +1,6 @@
 // Criterion 3 of the `direct-links` Brief, as far as the application goes:
-// every address that gets a file opens its own page. That a static host
-// serves those files is not testable here.
+// every address that gets a file opens its own page, and old addresses forward
+// to it. That a static host serves those files is not testable here.
 import { PlatformLocation } from '@angular/common';
 import { MockPlatformLocation } from '@angular/common/testing';
 import { TestBed } from '@angular/core/testing';
@@ -101,6 +101,9 @@ describe('No forgotten page', () => {
 
   it('lists the four inner pages of the site', () => {
     ['/about', '/resume', '/projects', '/contact'].forEach(expectListed);
+  });
+
+  it('lists every old address', () => {
     Object.keys(FORWARDS).forEach(expectListed);
   });
 
