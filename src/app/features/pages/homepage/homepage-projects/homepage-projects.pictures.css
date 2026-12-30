@@ -1,0 +1,207 @@
+/* The drawings and pictures of the cards: A/B versions, agent list, phones. */
+.versions {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  gap: 18px;
+}
+
+.version {
+  flex: 1 1 150px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.version__letter {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: var(--font-weight-black);
+}
+
+.version__page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--color-background);
+}
+
+.version__page > div {
+  border-radius: 4px;
+  background: var(--color-decoration);
+}
+
+.version__page > .version__image {
+  height: 92px;
+  background: var(--color-border);
+}
+
+.version__page > .version__title {
+  width: 78%;
+  height: 12px;
+  background: var(--color-text-soft);
+}
+
+.version__line {
+  width: 94%;
+  height: 8px;
+}
+
+.version__line--short {
+  width: 62%;
+}
+
+.version__button {
+  width: 46%;
+  height: 26px;
+}
+
+.version:last-child .version__image {
+  background: var(--color-decoration);
+}
+
+.version:last-child .version__button {
+  width: 100%;
+  background: var(--color-primary);
+}
+
+.agents {
+  flex: 1 1 380px;
+  min-width: 0;
+  list-style: none;
+}
+
+.agent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1.5px solid var(--color-decoration);
+}
+
+.agent__who {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.agent__name {
+  font-size: 18px;
+}
+
+.agent__role {
+  color: var(--color-text-soft);
+}
+
+.agent__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.agent__check {
+  fill: var(--color-primary);
+}
+
+.agent__check path {
+  fill: none;
+  stroke: var(--color-on-primary);
+  stroke-width: 2.2;
+}
+
+/* The phone is cut at the card's bottom edge. */
+.window {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-self: flex-start;
+  height: 500px;
+  margin-bottom: calc(-1 * var(--card-inside));
+  overflow: hidden;
+}
+
+.phone {
+  padding: 9px;
+  border: 1.5px solid var(--color-device-edge);
+  border-radius: 34px;
+  background: var(--color-footer);
+}
+
+.window .phone {
+  width: min(100%, 300px);
+}
+
+.phone__screen {
+  display: block;
+  border-radius: 25px;
+}
+
+/* The shapes of the screenshots, so a phone keeps its own while one loads. */
+.window .phone__screen {
+  aspect-ratio: 780 / 1600;
+}
+
+.picture--pantry .phone__screen {
+  aspect-ratio: 408 / 836;
+}
+
+.small-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 32px;
+  padding-top: 24px;
+}
+
+.small-card {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.picture {
+  width: 100%;
+  height: 340px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.picture--pantry {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 40px 20px 0;
+  background: var(--color-surface-raised);
+}
+
+.picture--pantry .phone {
+  width: min(46%, 210px);
+}
+
+.picture--pantry .phone + .phone {
+  margin-top: 44px;
+}
+
+.picture__cover {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.74);
+}
+
+.small-card__name {
+  margin-top: 6px;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: var(--font-weight-heavy);
+}

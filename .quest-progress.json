@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T11:50:00Z",
+  "updatedAt": "2026-12-30T13:25:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -188,6 +188,24 @@
       "baseline": {
         "recordedAt": "2026-12-30T12:49:29Z",
         "passing": 637,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "home-projects",
+      "brief": "docs/features/home-projects.md",
+      "status": "done",
+      "note": "The developer approved the Brief and the Portuguese texts after seeing a simulation. No characterization step: existing tests covered the page languages and the switched-off section was never shown. After Artificer, the orchestrator changed the hyphen of e-commerce to the design's non-breaking one, in the code and the Brief, and fixed a sentence in docs/accessibility.md. Warden: 1 non-blocking finding, the texts quoted in the Brief still had the plain hyphen. On 2026-12-30 the developer had it fixed by the orchestrator, without the fix cycle or a new review, which departs from the Guild. The developer also kept the Pantry Planner screenshot that names a supermarket, already public on the project page.",
+      "forgedAt": "2026-12-30T13:16:34Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T13:16:34Z",
+        "passing": 652,
         "failing": []
       },
       "steps": {

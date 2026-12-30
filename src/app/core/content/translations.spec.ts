@@ -3,10 +3,15 @@
 import { listBlankTexts } from '../utils/translated-text/translated-text';
 import { INTERFACE_TEXTS } from './interface-texts';
 import { OPENING_TEXTS } from './opening-texts';
+import { PROJECTS_TEXTS } from './projects-texts';
 
 describe('Texts in two languages', () => {
   it('have both languages filled in', () => {
-    const blank = listBlankTexts({ INTERFACE_TEXTS, OPENING_TEXTS });
+    const blank = listBlankTexts({
+      INTERFACE_TEXTS,
+      OPENING_TEXTS,
+      PROJECTS_TEXTS,
+    });
 
     expect(blank)
       .withContext(`no translation for ${blank.join(', ')}`)

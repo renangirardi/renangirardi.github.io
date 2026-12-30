@@ -61,13 +61,15 @@ describe('The whole site under /pt', () => {
     );
   }
 
-  // The part of Home that is in Portuguese; on English pages it is in English.
+  // The parts of Home that are in Portuguese; on English pages, in English.
   const OPENING = 'app-homepage-opening';
+  const PROJECTS = 'app-homepage-projects';
 
-  // The text of the contents, without that of the opening.
-  function textOutsideOpening(): string {
+  // The text of the contents, without that of the translated parts.
+  function textOutsideTranslated(): string {
     const copy = contents().cloneNode(true) as HTMLElement;
     copy.querySelector(OPENING)?.remove();
+    copy.querySelector(PROJECTS)?.remove();
     return copy.textContent!;
   }
 
@@ -88,12 +90,12 @@ describe('The whole site under /pt', () => {
 
     it(`shows at ${portuguese} the contents of ${english}, with the menu and footer in Portuguese`, async () => {
       await open(english);
-      const expected = textOutsideOpening();
+      const expected = textOutsideTranslated();
 
       await open('/pt/about');
       await open(portuguese);
 
-      expect(textOutsideOpening()).toBe(expected);
+      expect(textOutsideTranslated()).toBe(expected);
       expect(textsOf('.nav a')).toEqual(menu);
       expect(textsOf('.header__contact-link button')).toEqual(['Contato']);
       expect(textsOf('.mobile-menu a:not([lang])')).toEqual([
@@ -101,15 +103,17 @@ describe('The whole site under /pt', () => {
         'Contato',
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
-      // The page contents are still in English, but for the opening of Home.
+      // The page contents are still in English, but for two parts of Home.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
       );
       if (english === '/') {
         const opening = contents().querySelector(`${OPENING} > [lang]`)!;
-        expect(marked).toEqual([opening]);
+        const projects = contents().querySelector(`${PROJECTS} > [lang]`)!;
+        expect(marked).toEqual([opening, projects]);
         expect(opening.getAttribute('lang')).toBe('pt-BR');
+        expect(projects.getAttribute('lang')).toBe('pt-BR');
         expect(
           textsOf(`${OPENING} h1, ${OPENING} p, ${OPENING} button`),
         ).toEqual([

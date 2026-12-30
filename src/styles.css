@@ -175,11 +175,6 @@ img {
   background-color: var(--color-surface-warm);
 }
 
-.quaternary-background {
-  display: block;
-  background-color: var(--color-surface-raised);
-}
-
 .default-background {
   display: block;
   background-color: var(--color-background);
@@ -282,14 +277,6 @@ img {
 
   .contact-page__text {
     width: 100%;
-  }
-
-  .portfolio__latest-works {
-    flex-direction: column;
-  }
-
-  .portfolio__latest-works--item-3 {
-    display: none;
   }
 
   .ghost-column {

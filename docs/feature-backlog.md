@@ -101,9 +101,9 @@ The first four entries share one branch, in this order, and one pull request whe
 
 - **home-opening** — `done`. Name, title, short introduction, Cthulhu illustration and a button to
   the projects, in both languages. Detail: `docs/features/home-opening.md`.
-- **home-projects** — `planned`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
-  Sticker Story. Replaces a half-built section that is switched off and holds sample content.
-  Known defect: `homepage.component.html` has a value, `quaternary-background`, with no attribute.
+- **home-projects** — `done`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
+  Sticker Story, right after the opening, in both languages. Detail:
+  `docs/features/home-projects.md`.
 - **home-approach** — `planned`. Portrait and two short texts: business background, and working
   with AI agents. Replaces the current introduction and AI sections.
 - **home-experience** — `planned`. Short list of jobs, periods and companies. Replaces the current
@@ -116,6 +116,7 @@ The first four entries share one branch, in this order, and one pull request whe
   each page. Replaces the current project grid.
 - **project-page** — `planned`. Short case format (problem, role, what was done, hardest part,
   result), first used for Pantry Planner, which has a design. Replaces the current details page.
+  Also changes Home's Pantry Planner link from "See project" to the design's "Read the case".
   Known defects: with two images, the slider shows both and marks no dot until the first click;
   the browser tab does not show the project's name.
 - **project-code-links** — `planned`. Half-built: the data has a links field, but the page shows

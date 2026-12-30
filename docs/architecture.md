@@ -78,7 +78,6 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   cache. Changing the certificate order asks for the certificates again.
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
-- The home page's projects section is switched off in the code.
 - The desktop menu navigates inside the application; the mobile menu uses
   ordinary links, so each tap loads the page again from the server.
 - The production build accepts up to 6 MB of initial files. The icon
@@ -121,9 +120,10 @@ detailed. They name the decision to take, not the answer.
    by the address alone, and links and `<html lang>` that follow it
    ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts
    in two languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the
-   menu, footer and tab titles written in it. The opening of Home is translated
-   and marked with the page's language. Left: the other page texts, still in
-   English and marked `en` (`app.component.html`).
+   menu, footer and tab titles written in it. The opening and the projects
+   section of Home are translated and marked with the page's
+   language. Left: the other page texts, still in English and marked `en`
+   (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The format gives one text in two languages one type, usable in interface
    texts and content files, with a check for a missing or empty side. The
