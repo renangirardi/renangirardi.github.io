@@ -6,8 +6,7 @@ their final addresses and forwards the old ones, so that later entries replace e
 moving it again. It builds on `direct-links`, which made every address open directly.
 
 ## Scope
-**The address table.** The names are a proposed default, awaiting Renan's choice. The rest of this
-Brief says "old address" and "new address" for these two columns.
+**The address table.** Renan chose these names on 2026-12-30. The rest of this Brief says "old address" and "new address" for these two columns.
 
 | Old address | New address |
 |---|---|
@@ -74,7 +73,7 @@ and then forward. Forwarding happens inside the application (see "Open questions
    forward as in criterion 2. This does not block finishing the feature in `/quest-forge`.
 
 ### Existing tests
-Baseline: 174 passing, 0 failing. These may change, by subject:
+Baseline: 188 passing, 0 failing, with the 14 characterization tests. These may change, by subject:
 - **Which address opens which page**, in `app.routes.spec.ts`: page and project addresses move to
   the new ones. Old addresses, asserted there to open a page of their own, are now asserted to
   forward. This replaces criterion 3 of `direct-links` for old addresses only.
@@ -107,12 +106,11 @@ These stay asserted: labels, headings and texts; the rejection of bad routes and
 
 ## Open questions / assumptions
 
-### Awaiting Renan's answer
-- **The names.** Proposed default: the address table in Scope. Alternatives on the decision card:
-  keep `/cv`; or keep `/portfolio`, with projects at `/portfolio/<name>`. Another answer changes
-  the table; every other section follows it.
+### Decided by the developer (2026-12-30)
+- **The names** in the address table. Alternatives set aside: keep `/cv`; or keep `/portfolio`,
+  with projects at `/portfolio/<name>`.
 
-### Proposed defaults, to confirm at the Herald Checkpoint
+### Proposed defaults, confirmed at the Herald Checkpoint (2026-12-30)
 - **Forwarding happens inside the application.** The old files stay copies of the application
   shell. Alternative set aside: small HTML pages that redirect. They would work before the
   application loads, but add a second kind of file, and need a script to keep the query string and

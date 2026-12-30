@@ -112,11 +112,11 @@
       "status": "in-progress",
       "forgedAt": "2026-12-30T03:00:00Z",
       "baseline": {
-        "recordedAt": "2026-12-30T03:00:36Z",
-        "passing": 174,
+        "recordedAt": "2026-12-30T09:01:12Z",
+        "passing": 188,
         "failing": []
       },
-      "characterization": { "status": "done", "checkpoint": "pending" },
+      "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "pending", "checkpoint": "pending" },
