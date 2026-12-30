@@ -12,3 +12,10 @@ updates:
         update-types:
           - minor
           - patch
+  # The actions of .github/workflows/, pinned by commit SHA.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
