@@ -1,7 +1,7 @@
 // Writes the résumé PDF of each language to `public/assets/resume/`. Runs before
 // `ng serve`, `ng build` and `ng test` (the `pre` npm scripts). Everything is
-// drawn and checked first, so that a failure writes neither file.
-import { mkdirSync, writeFileSync } from "node:fs";
+// drawn and checked first, so that a failed check writes neither file.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 import { drawResume } from "./draw-resume.mjs";
@@ -24,7 +24,8 @@ for (const content of contents) {
   const file = fileNameOf(content.language);
   const addresses = listEmailAddresses(content);
   if (addresses.length > 0) {
-    fail(`${file} has an e-mail address in: ${addresses.join(" | ")}.`);
+    const quoted = addresses.map((text) => `"${text}"`);
+    fail(`${file} has an e-mail address in: ${quoted.join(", ")}.`);
   }
   const missing = listMissingGlyphs(content, listStrings(content));
   if (missing.length > 0) {
@@ -42,5 +43,17 @@ for (const content of contents) {
 }
 
 mkdirSync(OUTPUT, { recursive: true });
-for (const [path, bytes] of files) writeFileSync(path, bytes);
-console.log(`Résumé PDF written: ${files.map(([path]) => path).join(", ")}`);
+for (const [path, bytes] of files) {
+  // On Windows, a file open in a PDF reader may refuse to be written, so one
+  // that would not change is left alone.
+  try {
+    if (existsSync(path) && readFileSync(path).equals(bytes)) continue;
+    writeFileSync(path, bytes);
+  } catch (error) {
+    console.error(
+      `Résumé PDF: could not write ${path} (${error.code}). Close it if it is open, and run again.`,
+    );
+    process.exit(1);
+  }
+}
+console.log(`Résumé PDF ready: ${files.map(([path]) => path).join(", ")}`);

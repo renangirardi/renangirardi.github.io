@@ -86,8 +86,8 @@ least 14.68:1 and its border 3.71:1. Each is one Tab stop, its focus outline
 shows whole, and Enter downloads the file. Nothing is cut or overlaps, also
 with the text at 200%; the link adds no horizontal scroll (the Résumé keeps its
 3 px at 320 px). The PDFs are tagged, with their language and title, headings,
-paragraphs and the language of each certificate's name; no PDF validator or
-screen reader has read them.
+paragraphs, links and the language of each certificate's name; no PDF validator
+or screen reader has read them.
 
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus

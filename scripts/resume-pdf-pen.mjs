@@ -112,7 +112,10 @@ export function write(pen, tag, text, style, { x, y = pen.y, width, link }) {
   doc.fillColor(style.color);
   const all = options(style, width);
   if (link) Object.assign(all, { link, underline: false });
-  root.add(doc.struct(tag, () => doc.text(text, x, y, all)));
+  const draw = () => doc.text(text, x, y, all);
+  // The `Link` tag is what tells a screen reader that the text is a link.
+  const inside = link ? doc.struct("Link", draw) : draw;
+  root.add(doc.struct(tag, [inside]));
   return doc.heightOfString(text, all);
 }
 
@@ -129,7 +132,7 @@ export function writeCertificate(pen, certificate, style, rest, { x, width }) {
       link: certificate.url,
     });
   };
-  paragraph.add(doc.struct("Span", { lang: certificate.lang }, name));
+  paragraph.add(doc.struct("Link", { lang: certificate.lang }, name));
   paragraph.add(() => {
     setFont(doc, rest);
     doc
