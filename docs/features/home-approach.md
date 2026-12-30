@@ -132,8 +132,8 @@ not edit it.
 
 ## Open questions / assumptions
 
-### To confirm at this Checkpoint
-- **The Portuguese headings and alternative text**, which are new: "Primeiro o negócio, depois o
+### Decided by the developer (2026-12-30)
+- **The Portuguese headings and alternative text**, new and approved: "Primeiro o negócio, depois o
   código", "Agentes de IA, comigo no comando" and "Retrato de Renan Girardi".
 - **No link to About in this section**, as in the design. Set aside: keeping the button.
 
