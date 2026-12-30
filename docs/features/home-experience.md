@@ -6,7 +6,7 @@ Engineer, but Home still lists older jobs and lacks that role. This entry replac
 and education summary with the design's six jobs, in both languages. It is Home's last section.
 
 ## Scope
-**Texts.** English is the design's. The Portuguese is proposed here and needs the developer's yes.
+**Texts.** English is the design's. The Portuguese was approved by the developer on 2026-12-30.
 
 | Part | English | Portuguese |
 |---|---|---|
@@ -33,7 +33,7 @@ B" apart means rows, then columns; "line" is the line height. Colors are tokens.
 |---|---|
 | Section | `background`; space 96 above, 104 below, `max(5vw, 20px)` at the sides |
 | Layout | column of at most 1200, centered; text and list side by side, wrapping, 32 by 64 apart |
-| Text side | from 280 wide, 16 between parts; the list takes nearly all the spare width |
+| Text side | from 280 wide, never narrower than the heading, 16 between parts; the list takes nearly all the spare width |
 | Heading (`h2`) | `clamp(32px, 4.4vw, 52px)`, line 1.05, weight 800, spacing -0.02em, `textStrong` |
 | Paragraph | 17, line 1.55, at most 34ch, `textMuted` |
 | List | from 560 wide, narrower if the screen is; no markers; a 1.5 thick `border` line above each job and below the last |
@@ -130,18 +130,22 @@ the projects; `app.config.spec.ts`, which uses `/resume`; the Résumé's and the
   1005 to 1110 px, and from 455 to 728, the company goes below the period, as in the design.
 - **Narrow screens**: at 375 and 320 px, period, job and company are stacked. Nothing overflows.
 - **Text at 200% zoom**: rows grow; a period or a long job, such as "Estagiário de design de produto
-  digital", may take more lines. No text is cut.
+  digital", may take more lines. No text is cut. Up to 600 px wide, the heading may break inside
+  the word instead of leaving the screen.
 - **Global styles**: `p` and `h2` have their own sizes in `src/styles.css`, and `rem` changes at two
   widths. The section keeps the design's values.
 - **Query string or fragment** (`/?x=1`, `/pt#top`): ignored, as today.
 
 ## Open questions / assumptions
 
-### For the developer, at this Checkpoint
-1. **The Portuguese texts** above: approve or correct.
-2. **Job titles on `/pt`**: in Portuguese, as above (recommended: the opening on `/pt` already says
-   "engenheiro de software sênior"), or in English on both, as `docs/approved/site-texts.md` lists
-   them. English titles would each need `lang="en"`, which changes the "one `lang`" constraint.
+### Decided by the developer (2026-12-30)
+- **The Portuguese texts** above are approved, after a simulation on the built site.
+- **Job titles on `/pt` are in Portuguese.** Set aside: English on both.
+
+### Found in the browser check (2026-12-30)
+- At 1280 px the heading is wider than the design's 280 (301 in Portuguese), so in the design it
+  enters the space before the list, and with the text at 200% it would cover the list. The text side
+  now grows to fit it: the list starts up to 21 px further right than in the simulation.
 
 ### Assumptions
 - Education leaves Home and stays on the Résumé page, as in the design.

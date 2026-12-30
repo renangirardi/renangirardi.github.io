@@ -107,7 +107,7 @@ The first four entries share one branch, in this order, and one pull request whe
 - **home-approach** — `done`. Portrait and two short texts: business background, and working
   with AI agents. Replaces the current introduction and AI sections. Detail:
   `docs/features/home-approach.md`.
-- **home-experience** — `in-progress`. Short list of jobs, periods and companies, in both languages.
+- **home-experience** — `done`. Short list of jobs, periods and companies, in both languages.
   Replaces the current experience and education summary, and with it the icon name `School`, which
   may not show. Detail: `docs/features/home-experience.md`.
 
