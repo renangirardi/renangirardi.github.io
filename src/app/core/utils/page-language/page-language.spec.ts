@@ -1,6 +1,7 @@
 import {
   addressInLanguage,
   addressInOtherLanguage,
+  addressOfPart,
   englishAddressOf,
   languageOfAddress,
   otherLanguage,
@@ -132,6 +133,23 @@ describe('addressInOtherLanguage', () => {
 
       expect(result).toBe(other);
       expect(new URL(result, 'https://site.test/').host).toBe('site.test');
+    });
+  }
+});
+
+describe('addressOfPart', () => {
+  const cases = [
+    ['/pt/about?x=1&x=2', '/pt/about?x=1&x=2#contact'],
+    // The home page, also as the location names it with a query string.
+    ['', '/#contact'],
+    ['?x=1', '/?x=1#contact'],
+    // Two slashes would make a link to another host.
+    ['//example.com', '/example.com#contact'],
+    ['\\\\example.com', '/example.com#contact'],
+  ];
+  for (const [address, part] of cases) {
+    it(`names the part of "${address}" as ${part}`, () => {
+      expect(addressOfPart(address, 'contact')).toBe(part);
     });
   }
 });
