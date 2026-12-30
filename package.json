@@ -44,7 +44,7 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.4",
-    "@eslint/css": "^0.10.0",
+    "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@expo-google-fonts/schibsted-grotesk": "^0.4.2",
     "@types/jasmine": "~7.0.0",
