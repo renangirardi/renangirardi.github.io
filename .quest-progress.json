@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T09:44:00Z",
+  "updatedAt": "2026-12-30T09:50:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -109,8 +109,8 @@
     {
       "slug": "new-addresses",
       "brief": "docs/features/new-addresses.md",
-      "status": "in-progress",
-      "note": "Warden: 7 non-blocking findings. On 2026-12-30 the developer accepted 7 (branch name) as-is and had 1 to 6 fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only.",
+      "status": "done",
+      "note": "Warden: 7 non-blocking findings. On 2026-12-30 the developer accepted 7 (branch name) as-is and had 1 to 6 fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only. The re-review was clean but for two outdated lines in guilds/stack/build.md, fixed as text by the orchestrator with the developer's approval and no new review.",
       "forgedAt": "2026-12-30T03:00:00Z",
       "baseline": {
         "recordedAt": "2026-12-30T09:01:12Z",
@@ -118,49 +118,11 @@
         "failing": []
       },
       "characterization": { "status": "done", "checkpoint": "approved" },
-      "fixFindings": [
-        {
-          "file": "docs/accessibility.md",
-          "rule": "accuracy",
-          "guild": "Documentation",
-          "summary": "lists the old addresses as the site's routes"
-        },
-        {
-          "file": "docs/architecture.md",
-          "rule": "current design only",
-          "guild": "Architecture",
-          "summary": "'Not decided here' still lists the page addresses; only those under /pt remain"
-        },
-        {
-          "file": "src/app/app.routes.spec.ts",
-          "rule": "naming and comments",
-          "guild": "Code Style",
-          "summary": "header comment and one test name do not mention the old addresses, which forward"
-        },
-        {
-          "file": "src/app/shared/components/header/header.component.spec.ts",
-          "rule": "retargeting",
-          "guild": "Code Style",
-          "summary": "the inner page is still an old address"
-        },
-        {
-          "file": "src/app/shared/components/header/header.component.spec.ts",
-          "rule": "module boundaries",
-          "guild": "Code Style",
-          "summary": "a shared/ test imports the app root; move the describe to app.component.spec.ts"
-        },
-        {
-          "file": "docs/codemap.md",
-          "rule": "codebase map",
-          "guild": "Architecture",
-          "summary": "the src/testing/ row does not cover mount-on-home.ts"
-        }
-      ],
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
