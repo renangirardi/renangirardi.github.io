@@ -97,6 +97,23 @@ Angular's own convention replaces the Guild's file-name rule:
 
 Everything else follows the Code Style Guild.
 
+## Texts in two languages
+- A text shown to visitors has one type, `TranslatedText`
+  (`src/app/core/utils/translated-text/`): its `en` and `pt-BR` sides, side
+  by side. A value goes in it as `{name}`.
+- Interface texts (menu, footer, tab titles) are in
+  `src/app/core/content/interface-texts.ts`. A component shows one with
+  `LanguageService.text`. Content files use the same type.
+- A missing side does not compile (`npm run typecheck`, `npm run build`).
+  An empty or blank side fails
+  `src/app/core/content/translations.spec.ts`, which names the text: add
+  each new set of texts to the object it checks.
+- An entry that translates part of a page changes the `lang` marking of that
+  part only; the rest of the page contents stays `en`
+  (`src/app/app.component.html`).
+- Portuguese is allowed only as the `pt-BR` side of a text, and in tests of
+  it.
+
 ## Persistence
 No database, no migrations, no backup. Site content is TypeScript files in
 `src/app/core/content/`. See `docs/architecture.md`, "Persistence".

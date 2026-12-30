@@ -13,13 +13,14 @@
 | `src/app/core/utils/calculate-age/` | Age in years from a date | — |
 | `src/app/core/utils/simple-icons-slugs/` | Technology name to icon id | — |
 | `src/app/core/utils/page-language/` | Language of an address, address in a language | — |
+| `src/app/core/utils/translated-text/` | Texts in two languages; blank ones | page-language |
 | `src/app/core/utils/list-page-addresses/` | Page files needed; languages missing | page-language |
-| `src/app/core/content/` | The site content | models |
-| `src/app/core/services/` | Content copies; page language | content, models, page-language |
+| `src/app/core/content/` | The site content and interface texts | models, translated-text |
+| `src/app/core/services/` | Content, language | content, models, page-language, translated-text |
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
 | `src/app/shared/components/button/` | Button that navigates to a route | — |
-| `src/app/shared/components/footer/` | Footer of every page | — |
-| `src/app/shared/components/header/` | Header of every page | button, services |
+| `src/app/shared/components/footer/` | Footer of every page | content, services |
+| `src/app/shared/components/header/` | Header of every page | button, services, content |
 | `src/app/shared/components/image-gallery/` | Enlargeable image grid | models, services |
 | `src/app/shared/components/image-slider/` | Slider for a list of images | — |
 | `src/app/shared/components/loading-indicator/` | Loading animation | — |
@@ -32,8 +33,8 @@
 | `src/app/features/pages/cv/` | CV page | models, services, directives, tag, skill-bar, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
-| `src/app/` (root files) | Application shell | header, footer, every page module, page-language |
-| `src/testing/` | Test entry point and shared test helpers; only tests use it | models |
+| `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
+| `src/testing/` | Test entry point and shared helpers; tests only | models, contact, `src/app/` |
 | `scripts/` | Writes address files | list-page-addresses, page-language, content, `src/app/` |
 | `public/` | Images served as they are | — |
 

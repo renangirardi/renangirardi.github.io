@@ -22,3 +22,20 @@ export function englishAddressOf(address: string): string {
   if (languageOfAddress(address) === 'en') return address;
   return address.slice(PORTUGUESE_PREFIX.length) || '/';
 }
+
+export function otherLanguage(language: Language): Language {
+  return language === 'en' ? 'pt-BR' : 'en';
+}
+
+// Two slashes (or backslashes) at the start would make a link to another host.
+function onThisSite(path: string): string {
+  return path.replace(/^[/\\]*/, '/');
+}
+
+/** The same page in the other language, with its query string and fragment. */
+export function addressInOtherLanguage(address: string): string {
+  const [path] = address.split(/[?#]/);
+  const english = onThisSite(englishAddressOf(onThisSite(path)));
+  const other = otherLanguage(languageOfAddress(address));
+  return addressInLanguage(english, other) + address.slice(path.length);
+}

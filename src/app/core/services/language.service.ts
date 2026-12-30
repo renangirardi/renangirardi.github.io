@@ -3,9 +3,15 @@ import { inject, Injectable } from '@angular/core';
 
 import {
   addressInLanguage,
+  addressInOtherLanguage,
   Language,
   languageOfAddress,
+  otherLanguage,
 } from '../utils/page-language/page-language';
+import {
+  textIn,
+  TranslatedText,
+} from '../utils/translated-text/translated-text';
 
 /** The language of the page shown. Keeps `<html lang>` in step with it. */
 @Injectable({ providedIn: 'root' })
@@ -25,6 +31,19 @@ export class LanguageService {
   /** The address of a page in the current language, from its English one. */
   address(englishAddress: string): string {
     return addressInLanguage(englishAddress, this.current);
+  }
+
+  text(text: TranslatedText, values?: Record<string, string | number>): string {
+    return textIn(text, this.current, values);
+  }
+
+  get other(): Language {
+    return otherLanguage(this.current);
+  }
+
+  /** The address of the page shown, in the other language. */
+  get otherAddress(): string {
+    return addressInOtherLanguage(this.location.path(true));
   }
 
   private writeDocumentLanguage(): void {

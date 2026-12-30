@@ -75,9 +75,10 @@ The first four entries share one branch, in this order, and one pull request whe
 - **portuguese-addresses** — `done`. Every page also opens under `/pt`, in the same words,
   with links that stay in the language; the texts there are still English. First of three slices of
   the former `bilingual-site`. Detail: `docs/features/portuguese-addresses.md`.
-- **bilingual-texts** — `planned`. The format later entries use to supply texts in both languages,
-  with a check for missing ones. First used for menu, footer and tab titles, plus a minimal language
-  link that keeps the page. Comes before any entry that brings new texts.
+- **bilingual-texts** — `done`. The format later entries use to supply texts in both
+  languages, with a check for missing ones. First used for menu, footer and tab titles, plus a
+  minimal language link that keeps the page. Comes before any entry that brings new texts. Detail:
+  `docs/features/bilingual-texts.md`.
 - **language-alternates** — `planned`. Each page tells search engines about its version in the other
   language (`hreflang`). Comes after the page entries, when the Portuguese texts exist.
 - **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu

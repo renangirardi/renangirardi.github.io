@@ -45,7 +45,18 @@
 }
 
 .header__contact-link {
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.header__language {
+  font-size: 1.6rem;
+}
+
+.header__language:hover {
+  text-decoration: underline;
 }
 
 @media (min-width: 951px) {

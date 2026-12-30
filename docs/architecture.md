@@ -49,7 +49,8 @@ visitors. It reads content only.
 Three layers, as the README describes them:
 
 - `src/app/core/` — content types, the site content, content services,
-  small functions, and the fade-in directive. Imports nothing from the other
+  small functions, and the fade-in directive. The interface texts are in
+  `core/content/`, with the site content. Imports nothing from the other
   two. `core/services/` also holds the page-language service, whose rule is
   in `core/utils/page-language/`.
 - `src/app/shared/` — visual components without a page of their own.
@@ -116,15 +117,18 @@ detailed. They name the decision to take, not the answer.
    outside a browser: the home banner, the project list, the contact page
    and the fade-in directive.
 3. **Two languages under `/pt`** — `bilingual-texts`, and every entry with
-   text. Settled ([ADR 0003](adr/0003-language-from-the-address.md)): one
-   build, the addresses under `/pt`, the language decided by the address
-   alone, and links and `<html lang>` that follow it. Left: the texts. All
-   texts, page titles and button labels are still written in English in the
-   templates and routes, and the application is marked `lang="en"`
-   (`app.component.ts`).
+   text. Settled: one build, the addresses under `/pt`, the language decided
+   by the address alone, and links and `<html lang>` that follow it
+   ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts
+   in two languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the
+   menu, footer and tab titles written in it. Left: the page texts. Page
+   contents are still in English, and marked `en` (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
-   The types hold one language, and dates are free text (`year: string`).
-   These entries may change the format, and the content files with it.
+   The format gives one text in two languages one type, usable in interface
+   texts and content files, with a check for a missing or empty side. The
+   types of `core/models/` still hold one language, and dates are free text
+   (`year: string`). The entries that translate content still decide lists,
+   dates and the shape of projects and jobs in two languages.
 5. **Content read through asynchronous services** — every entry that adds a
    page. The content is already in the application, but each consumer still
    waits for a promise. Making the services synchronous changes all pages
@@ -145,6 +149,5 @@ detailed. They name the decision to take, not the answer.
    TypeScript token file, which plain CSS files cannot read by themselves.
 
 ## Not decided here
-The new site's structure, the format of texts in two languages and the way
-pages are generated belong to the Feature Briefs. A choice that changes this
-document comes back to it.
+The new site's structure and the way pages are generated belong to the
+Feature Briefs. A choice that changes this document comes back to it.
