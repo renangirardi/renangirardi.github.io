@@ -52,8 +52,9 @@ The first four entries share one branch, in this order, and one pull request whe
 - **content-in-repository** — `done`. Move experience, education, certificates, projects and
   gallery data from the Gists into the repository, unchanged, and test the real content, so that
   a clean clone builds. Detail: `docs/features/content-in-repository.md`.
-- **unused-files-cleanup** — `planned`. Delete what nothing uses; the site looks the same. Split
-  from `content-in-repository`, and done right after it.
+- **unused-files-cleanup** — `in-progress`. Delete what nothing uses; the site looks the same. Split
+  from `content-in-repository`, and done right after it. Detail:
+  `docs/features/unused-files-cleanup.md`.
   - `src/app/features/components/inner-wip-content/`: `inner-wip-content.component.ts`, `.html`,
     `.css` and `.spec.ts`.
   - In `public/assets/images/`: `wip/wip-cthulhu.jpg` (only that component uses it),
