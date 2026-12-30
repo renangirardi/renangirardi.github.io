@@ -7,20 +7,7 @@ import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import { PORTFOLIO } from './core/content/portfolio';
 import { ContactComponent } from './features/pages/contact/contact.component';
-
-// What the whole app changes outside itself, put back after each test.
-function restoreDocument(): void {
-  let language: string;
-  let title: string;
-  beforeEach(() => {
-    language = document.documentElement.lang;
-    title = document.title;
-  });
-  afterEach(() => {
-    document.documentElement.lang = language;
-    document.title = title;
-  });
-}
+import { restoreDocument } from '../testing/restore-document';
 
 // Texts and links of the pages as visitors see them.
 describe('The whole site under /pt', () => {

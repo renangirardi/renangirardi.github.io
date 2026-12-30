@@ -2,18 +2,15 @@ import { Location } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 
 import { LanguageService } from './language.service';
+import { restoreDocument } from '../../../testing/restore-document';
 
 describe('LanguageService', () => {
   let location: Location;
-  let languageBefore: string;
+
+  restoreDocument();
 
   beforeEach(() => {
-    languageBefore = document.documentElement.lang;
     location = TestBed.inject(Location);
-  });
-
-  afterEach(() => {
-    document.documentElement.lang = languageBefore;
   });
 
   function serviceAt(address: string): LanguageService {

@@ -13,6 +13,7 @@ import {
   listPageAddresses,
 } from './core/utils/list-page-addresses/list-page-addresses';
 import { AboutMeComponent } from './features/pages/about-me/about-me.component';
+import { restoreDocument } from '../testing/restore-document';
 
 // Criterion 1 of the `portuguese-addresses` Brief: same page and tab title.
 describe('Each Portuguese address shows the page of its English one', () => {
@@ -28,10 +29,10 @@ describe('Each Portuguese address shows the page of its English one', () => {
     ]),
   ];
   let router: Router;
-  let titleBefore: string;
+
+  restoreDocument();
 
   beforeEach(() => {
-    titleBefore = document.title;
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes),
@@ -39,10 +40,6 @@ describe('Each Portuguese address shows the page of its English one', () => {
       ],
     });
     router = TestBed.inject(Router);
-  });
-
-  afterEach(() => {
-    document.title = titleBefore;
   });
 
   function shown() {
@@ -138,16 +135,12 @@ describe('No page is forgotten in one language', () => {
 // Edge cases of the `portuguese-addresses` Brief.
 describe('Addresses that look Portuguese', () => {
   let router: Router;
-  let titleBefore: string;
+
+  restoreDocument();
 
   beforeEach(() => {
-    titleBefore = document.title;
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     router = TestBed.inject(Router);
-  });
-
-  afterEach(() => {
-    document.title = titleBefore;
   });
 
   const unknown = [

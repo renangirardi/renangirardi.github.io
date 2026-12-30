@@ -3,6 +3,7 @@ import { RouterModule } from '@angular/router';
 
 import { HomepagePortfolioComponent } from './homepage-portfolio.component';
 import { mountOnHome } from '../../../../../testing/mount-on-home';
+import { restoreDocument } from '../../../../../testing/restore-document';
 
 describe('HomepagePortfolioComponent', () => {
   let component: HomepagePortfolioComponent;
@@ -38,15 +39,7 @@ describe('HomepagePortfolioComponent links', () => {
 // Criterion 1 of the `portuguese-addresses` Brief. Home holds this section back,
 // so the test of the whole site does not reach it.
 describe('HomepagePortfolioComponent links on the Portuguese Home', () => {
-  let languageBefore: string;
-
-  beforeEach(() => {
-    languageBefore = document.documentElement.lang;
-  });
-
-  afterEach(() => {
-    document.documentElement.lang = languageBefore;
-  });
+  restoreDocument();
 
   it('leads from /pt to /pt/projects with "Explore Portfolio"', async () => {
     const home = await mountOnHome(HomepagePortfolioComponent, '/pt');

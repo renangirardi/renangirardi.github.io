@@ -9,23 +9,10 @@ import { filter, firstValueFrom } from 'rxjs';
 
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
+import { restoreDocument } from '../testing/restore-document';
 
 @Component({ template: '' })
 class BlankPage {}
-
-// What the whole app changes outside itself, put back after each test.
-function restoreDocument(): void {
-  let language: string;
-  let title: string;
-  beforeEach(() => {
-    language = document.documentElement.lang;
-    title = document.title;
-  });
-  afterEach(() => {
-    document.documentElement.lang = language;
-    document.title = title;
-  });
-}
 
 describe('Document language of the whole app', () => {
   let browser: MockPlatformLocation;
