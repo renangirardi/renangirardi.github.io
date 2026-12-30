@@ -86,8 +86,8 @@ The first four entries share one branch, in this order, and one pull request whe
   `docs/features/visual-identity.md`.
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
   motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
-  screen. Split from `visual-identity`. Too tall today: Résumé certificates at
-  375x667, 2618 px (limit 2223).
+  screen. Split from `visual-identity`. Today: Résumé certificates too tall at 375x667,
+  2618 px (limit 2223); 3 px of sideways scroll on the Résumé at 320 px.
 
 ### Planned: every page
 
@@ -133,7 +133,7 @@ The first four entries share one branch, in this order, and one pull request whe
 
 - **resume-summary** — `planned`. New professional summary as Senior Fullstack Engineer. Replaces
   the current objectives and summary texts.
-- **resume-experience** — `in-progress`. Six jobs with what he did, in both languages, adding the
+- **resume-experience** — `done`. Six jobs with what he did, in both languages, adding the
   senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
 - **resume-skills** — `planned`. Technologies in groups, without percentages; replaces the skill
   bars. Loads only the icons it uses.

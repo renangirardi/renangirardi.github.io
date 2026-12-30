@@ -21,12 +21,6 @@
   color: var(--color-text-strong);
 }
 
-@supports (text-wrap: balance) {
-  .experience__heading {
-    text-wrap: balance;
-  }
-}
-
 /* On a phone, with enlarged text, a long word breaks rather than leave the
    screen. */
 @media (max-width: 600px) {

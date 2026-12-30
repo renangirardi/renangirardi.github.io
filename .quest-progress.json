@@ -254,8 +254,8 @@
     {
       "slug": "resume-experience",
       "brief": "docs/features/resume-experience.md",
-      "status": "in-progress",
-      "note": "At the Herald Checkpoint the developer approved the Brief and its texts after seeing a simulation, and chose to have Artificer, Sentinel and Warden run in sequence up to the pull request, stopping only on a problem. That departs from the Guild and was approved on 2026-12-30, for this feature only. No characterization step: existing tests cover the section and the page languages.",
+      "status": "done",
+      "note": "At the Herald Checkpoint the developer approved the Brief and its texts after seeing a simulation, and chose to have Artificer, Sentinel and Warden run in sequence up to the pull request, stopping only on a problem. That departs from the Guild and was approved on 2026-12-30, for this feature only. No characterization step: existing tests cover the section and the page languages. Warden: 3 non-blocking findings. The orchestrator fixed 1 (a line-break rule with no effect, removed after the last review) and 2 (3 px of sideways scroll on the Résumé at 320 px, there before, now in the backlog under steady-pages). Left open and told to the developer in the pull request: 3 (a squeezed codemap row) and the branch name, which the environment sets.",
       "forgedAt": "2026-12-30T14:26:30Z",
       "baseline": {
         "recordedAt": "2026-12-30T14:26:30Z",
@@ -266,7 +266,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "pending", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
