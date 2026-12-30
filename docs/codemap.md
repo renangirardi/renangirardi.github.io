@@ -12,6 +12,7 @@
 | `src/app/core/models/` | Types of the site content | — |
 | `src/app/core/utils/calculate-age/` | Age in years from a date | — |
 | `src/app/core/utils/simple-icons-slugs/` | Technology name to icon id | — |
+| `src/app/core/utils/list-page-addresses/` | Page addresses that need their own file | — |
 | `src/app/core/content/` | The site content | models |
 | `src/app/core/services/` | Hands out copies of the site content | content, models |
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
@@ -32,11 +33,13 @@
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Application shell | header, footer, every page module |
 | `src/testing/` | Test entry point, network guard and fakes; only tests use it | models |
+| `scripts/` | Writes each address file after the build | list-page-addresses, content, `src/app/` |
 | `public/` | Images served as they are | — |
 
 ## Entry points
 - `src/main.ts` — starts the application
 - `src/index.html` — the only HTML document; loads the web fonts
+- `scripts/write-page-files.mjs` — second step of `npm run build`
 - `src/styles.css` — global styles, color variables, grid
 - `src/app/app.routes.ts` — route table:
   - `/` — `src/app/features/pages/homepage/`

@@ -99,14 +99,16 @@ from the developer's machine. There is no CI. Detail:
 Places where the current structure may not hold once a backlog entry is
 detailed. They name the decision to take, not the answer.
 
-1. **Direct links on a static host** — `direct-links`, `not-found-page`.
-   Only `/` exists as a file. A fallback `404.html` can show the right page,
-   but still answers with status 404, which would fail the
-   Brief's criterion 2. The `gh-pages` branch already holds a
-   `404.html` identical to `index.html`, so an inner address answers with
-   status 404 today (tried on the site, 2026-12-29).
-   Each address then needs a real file at build time.
-2. **Generating pages at build time** — `direct-links`, `bilingual-site`.
+1. **Direct links on a static host** — `not-found-page`.
+   GitHub Pages answers 200 only for files that exist, so `npm run build`
+   copies the application shell to the files of each page address
+   (`scripts/write-page-files.mjs`; a route whose addresses it cannot list
+   fails the build). Left for `not-found-page`: unknown addresses and
+   unknown projects, including the `.html` forms of the page files, which
+   answer 200 with no route behind them. The `gh-pages` branch holds a
+   `404.html` identical to `index.html`, so an unknown address shows the
+   shell with status 404.
+2. **Generating pages at build time** — `bilingual-site`.
    Angular's package for this (`@angular/ssr`) is not installed. Four places
    use browser-only features while a component starts, and would fail
    outside a browser: the home banner, the project list, the contact page
@@ -127,7 +129,7 @@ detailed. They name the decision to take, not the answer.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.
    Items without code, images or both must be valid.
-7. **Old addresses** — `direct-links`, and the entries that replace each
+7. **Old addresses** — `new-addresses`, and the entries that replace each
    page. The four old page addresses and the old project addresses
    (`/portfolio/portfolio-item/...`) must lead to the new pages. The host
    has no redirects, so they need static files or a rule in the

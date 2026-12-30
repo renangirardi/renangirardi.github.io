@@ -73,7 +73,7 @@ Update the documents named in criterion 5.
 ### Decided by the developer, before this Brief
 - The original entry is split in two (2026-12-30): `direct-links` now, `new-addresses` next.
 
-### Proposed default, to confirm at the Herald Checkpoint
+### Proposed default, confirmed at the Herald Checkpoint (2026-12-30)
 - **Every file holds the same application shell as `/`**, so the page appears once the application
   loads. Alternative set aside: the full text of each page in its file. That is better for search
   engines and link previews but is much more work, and could go with `bilingual-site`.
