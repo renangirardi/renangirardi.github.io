@@ -81,7 +81,8 @@ Baseline: 174 passing, 0 failing. These may change, by subject:
 - **Which addresses get a file**, in `app.routes.spec.ts` and `list-page-addresses.spec.ts`: the
   project page's path and the expected addresses. Old addresses stay asserted as listed.
 - **Where a link leads**, in `portfolio.component.spec.ts` (click on a project),
-  `about-me.component.spec.ts` and `cv.component.spec.ts` (next page): only the destination.
+  `about-me.component.spec.ts` and `cv.component.spec.ts` (next page), and in the 14
+  characterization tests of the header and Home buttons: only the destination.
 - **Old addresses used only as an example input**, in `app.config.spec.ts`,
   `next-page.component.spec.ts` and `list-page-addresses.spec.ts`: may be retargeted, with the
   assertions kept.
