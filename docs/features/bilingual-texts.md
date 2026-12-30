@@ -7,9 +7,9 @@ three, brings the first Portuguese texts, the link between languages and the for
 
 ## Scope
 **The texts.** On Portuguese addresses the menu, footer and tab titles are in Portuguese. This table
-is complete, and is what the developer approves:
+is complete, and the developer approved it on 2026-12-30:
 
-| English today | Portuguese proposed | Where |
+| English | Portuguese | Where |
 |---|---|---|
 | About me | Sobre | desktop and mobile menu |
 | Curriculum vitæ | Currículo | desktop and mobile menu |
@@ -150,7 +150,7 @@ In every test file:
 ### Decided by the developer (2026-12-30)
 - **This slice** of the former `bilingual-site`, and that he approves the Portuguese texts.
 
-### Proposed defaults, to confirm at the Herald Checkpoint
+### Proposed defaults, confirmed at the Herald Checkpoint (2026-12-30)
 - **The Portuguese texts in Scope.** Page names follow `site-texts.md`. Alternatives set aside:
   "Sobre mim", "Portfólio", "Curriculum vitæ" kept in both languages, and "Página inicial".
 - **Link text "Português" / "English"**, each in its own language. Alternatives set aside:
