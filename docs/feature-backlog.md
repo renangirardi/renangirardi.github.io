@@ -45,7 +45,7 @@ The first three entries share one branch, in this order, and one pull request wh
 
 - **test-suite-repair** — `done`. Match the build tools to Angular 19 and repair the tests,
   so that the whole suite passes without the network before the framework is updated.
-- **clean-clone-build** — `in-progress`. Move the framework and build tools to Angular 22, one major
+- **clean-clone-build** — `done`. Move the framework and build tools to Angular 22, one major
   version at a time with the suite green at each, so that install, build and tests need no flags.
   The site looks and behaves as today. Decisions of 2026-12-29 and detail:
   `docs/features/clean-clone-build.md`.
