@@ -305,6 +305,23 @@
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
       }
+    },
+    {
+      "slug": "resume-certificates",
+      "brief": "docs/features/resume-certificates.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-30T17:12:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T17:05:13Z",
+        "passing": 866,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
+      }
     }
   ],
   "deploys": []
