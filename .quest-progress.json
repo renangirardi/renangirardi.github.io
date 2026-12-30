@@ -413,6 +413,23 @@
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
       }
+    },
+    {
+      "slug": "about-gallery",
+      "brief": "docs/features/about-gallery.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-30T23:20:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T23:11:30Z",
+        "passing": 1281,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
+      }
     }
   ],
   "deploys": []
