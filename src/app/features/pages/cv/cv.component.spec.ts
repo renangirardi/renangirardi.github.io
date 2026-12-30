@@ -52,7 +52,7 @@ describe('CvComponent', () => {
     const nextPageInstance =
       nextPageDebug.componentInstance as NextPageComponent;
 
-    expect(nextPageInstance.nextPage).toBe('portfolio');
+    expect(nextPageInstance.nextPage).toBe('projects');
     expect(nextPageInstance.text).toBe(
       'Now that you know my background, would you like to see my portfolio?',
     );

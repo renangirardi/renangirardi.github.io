@@ -8,7 +8,16 @@ import { routes } from './app.routes';
 import { PORTFOLIO } from './core/content/portfolio';
 import { listPageAddresses } from './core/utils/list-page-addresses/list-page-addresses';
 
-const PROJECT_PREFIX = '/portfolio/portfolio-item/';
+const PROJECT_PREFIX = '/projects/';
+
+// Old address to the new one it forwards to.
+const FORWARDS: Record<string, string> = {
+  '/about-me': '/about',
+  '/cv': '/resume',
+  '/portfolio': '/projects',
+  '/portfolio/portfolio-item/personal-website': '/projects/this-site',
+  '/portfolio/portfolio-item/pantry-planner-mobile': '/projects/pantry-planner',
+};
 
 describe('Pages open directly', () => {
   let router: Router;
@@ -38,15 +47,17 @@ describe('Pages open directly', () => {
       for (const address of addresses) {
         const page = await open(address + suffix);
 
-        const isProject = address.startsWith(PROJECT_PREFIX);
+        const target = FORWARDS[address] ?? address;
+        expect(router.url)
+          .withContext(address + suffix)
+          .toBe(target + suffix);
+        const isProject = target.startsWith(PROJECT_PREFIX);
         expect(page.routeConfig?.path)
           .withContext(address + suffix)
-          .toBe(
-            isProject ? 'portfolio/portfolio-item/:route' : address.slice(1),
-          );
+          .toBe(isProject ? 'projects/:route' : target.slice(1));
         expect(page.paramMap.get('route'))
           .withContext(address + suffix)
-          .toBe(isProject ? address.slice(PROJECT_PREFIX.length) : null);
+          .toBe(isProject ? target.slice(PROJECT_PREFIX.length) : null);
       }
     });
   }
@@ -77,7 +88,8 @@ describe('No forgotten page', () => {
   }
 
   it('lists the four inner pages of the site', () => {
-    ['/about-me', '/cv', '/portfolio', '/contact'].forEach(expectListed);
+    ['/about', '/resume', '/projects', '/contact'].forEach(expectListed);
+    Object.keys(FORWARDS).forEach(expectListed);
   });
 
   it('lists every page of the route table that has a fixed address', () => {
@@ -89,9 +101,7 @@ describe('No forgotten page', () => {
 
   it('lists every project of the portfolio', () => {
     expect(PORTFOLIO.length).toBeGreaterThan(0);
-    PORTFOLIO.forEach((project) =>
-      expectListed(`/portfolio/portfolio-item/${project.route}`),
-    );
+    PORTFOLIO.forEach((project) => expectListed(`/projects/${project.route}`));
   });
 
   it('lists nothing for the project page without a project', () => {

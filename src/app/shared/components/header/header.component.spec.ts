@@ -70,9 +70,9 @@ describe('HeaderComponent links, shown on an inner page', () => {
   }
 
   const desktopLinks = [
-    ['About me', '/about-me'],
-    ['Curriculum vitæ', '/cv'],
-    ['Portfolio', '/portfolio'],
+    ['About me', '/about'],
+    ['Curriculum vitæ', '/resume'],
+    ['Portfolio', '/projects'],
   ];
   for (const [label, address] of desktopLinks) {
     it(`leads to ${address} with the desktop "${label}" link`, async () => {
@@ -98,9 +98,9 @@ describe('HeaderComponent links, shown on an inner page', () => {
 
   // Ordinary links, which reload the page, so they are read and not clicked.
   const mobileLinks = [
-    ['About me', '/about-me'],
-    ['Curriculum vitæ', '/cv'],
-    ['Portfolio', '/portfolio'],
+    ['About me', '/about'],
+    ['Curriculum vitæ', '/resume'],
+    ['Portfolio', '/projects'],
     ['Contact', '/contact'],
   ];
   for (const [label, address] of mobileLinks) {

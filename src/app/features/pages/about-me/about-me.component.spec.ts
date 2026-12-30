@@ -62,7 +62,7 @@ describe('AboutMeComponent', () => {
     expect(nextPage).toBeTruthy();
 
     const instance = nextPage.componentInstance as NextPageComponent;
-    expect(instance.nextPage).toBe('cv');
+    expect(instance.nextPage).toBe('resume');
     expect(instance.text).toBe(
       'Now that you know me better, would you like to take a look at my resume?',
     );

@@ -27,7 +27,7 @@ describe('HomepageBannerComponent', () => {
 });
 
 describe('HomepageBannerComponent links', () => {
-  const destinations = [['View my portfolio', '/portfolio']];
+  const destinations = [['View my portfolio', '/projects']];
 
   for (const [label, address] of destinations) {
     it(`leads from Home to ${address} with "${label}"`, async () => {

@@ -86,8 +86,8 @@ describe('HomepageCvComponent when the data arrives', () => {
 
 describe('HomepageCvComponent links', () => {
   const destinations = [
-    ['View the whole experience', '/cv'],
-    ['View all education', '/cv'],
+    ['View the whole experience', '/resume'],
+    ['View all education', '/resume'],
   ];
 
   for (const [label, address] of destinations) {

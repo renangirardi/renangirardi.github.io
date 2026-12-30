@@ -24,7 +24,7 @@ describe('HomepageAboutComponent', () => {
 });
 
 describe('HomepageAboutComponent links', () => {
-  const destinations = [['Learn more about me', '/about-me']];
+  const destinations = [['Learn more about me', '/about']];
 
   for (const [label, address] of destinations) {
     it(`leads from Home to ${address} with "${label}"`, async () => {

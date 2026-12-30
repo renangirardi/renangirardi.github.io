@@ -4,7 +4,7 @@ export interface RouteEntry {
   loadChildren?: unknown;
 }
 
-const PROJECT_PAGE_PATH = 'portfolio/portfolio-item/:route';
+const PROJECT_PAGE_PATH = 'projects/:route';
 const SEGMENT = /^[a-z0-9-]+$/;
 
 /**

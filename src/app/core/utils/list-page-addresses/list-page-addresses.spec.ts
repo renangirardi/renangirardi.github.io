@@ -1,6 +1,6 @@
 import { listPageAddresses, RouteEntry } from './list-page-addresses';
 
-const PROJECT_PAGE: RouteEntry = { path: 'portfolio/portfolio-item/:route' };
+const PROJECT_PAGE: RouteEntry = { path: 'projects/:route' };
 
 describe('listPageAddresses', () => {
   it('gives one address to each page, in the order of the routes', () => {
@@ -19,10 +19,7 @@ describe('listPageAddresses', () => {
   it('gives one address to each project of the project page', () => {
     const addresses = listPageAddresses([PROJECT_PAGE], ['zebra', 'apple-2']);
 
-    expect(addresses).toEqual([
-      '/portfolio/portfolio-item/zebra',
-      '/portfolio/portfolio-item/apple-2',
-    ]);
+    expect(addresses).toEqual(['/projects/zebra', '/projects/apple-2']);
   });
 
   it('gives the project page no address when there is no project', () => {
