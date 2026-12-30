@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T09:50:00Z",
+  "updatedAt": "2026-12-30T11:25:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -141,6 +141,23 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "bilingual-texts",
+      "brief": "docs/features/bilingual-texts.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-30T11:25:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T11:25:00Z",
+        "passing": 392,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],
