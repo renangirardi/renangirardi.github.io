@@ -114,9 +114,8 @@ edit it.
 - **Query string or fragment** (`/resume?x=1`, `/pt/resume#top`): ignored, as today.
 
 ## Open questions / assumptions
-- **Approved** by the developer on 2026-12-29: both paragraphs.
-- **To confirm with this Brief**: the heading "Summary" / "Resumo", which is new, and the look. He
-  was shown the simulation, which had no horizontal overflow at 1280 and 375.
+- **Approved** by the developer: both paragraphs on 2026-12-29; the heading "Summary" / "Resumo", the
+  look and the picture leaving on 2026-12-30, after a simulation on the built site.
 - **The picture leaves with no replacement**: he wants the new look less comical. It was already
   hidden up to 950 px wide.
 - **Accepted until `resume-skills`**: the skills' left edge, and English skills under "Resumo" on
