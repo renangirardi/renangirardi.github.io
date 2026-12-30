@@ -133,8 +133,8 @@ The first four entries share one branch, in this order, and one pull request whe
 
 - **resume-summary** — `planned`. New professional summary as Senior Fullstack Engineer. Replaces
   the current objectives and summary texts.
-- **resume-experience** — `planned`. Updated job list, adding the current senior role at Dell and
-  the Decision IT job, which the current site lacks.
+- **resume-experience** — `in-progress`. Six jobs with what he did, in both languages, adding the
+  senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
 - **resume-skills** — `planned`. Technologies in groups, without percentages; replaces the skill
   bars. Loads only the icons it uses.
 - **resume-certificates** — `planned`. Degrees kept, a few certificates highlighted and the rest
