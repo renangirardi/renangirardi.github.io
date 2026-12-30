@@ -143,7 +143,7 @@ The first four entries share one branch, in this order, and one pull request whe
 
 ### Planned: About
 
-- **about-page** — `planned`. Short text about Renan and his interests. Replaces the current,
-  longer story.
-- **about-gallery** — `planned`. The Cthulhu gallery and Instagram link, kept and adapted to the
-  new look.
+- **about-page** — `in-progress`. Short text about Renan and his interests, in both languages.
+  Replaces the longer story. Detail: `docs/features/about-page.md`.
+- **about-gallery** — `planned`. The 12 Cthulhu images in the new look, with alternative texts in
+  both languages and enlarging by keyboard. Their text and link come with `about-page`.
