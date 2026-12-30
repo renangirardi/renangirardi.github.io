@@ -7,6 +7,7 @@ import { Experience } from '../../../../core/models/experience';
 import { EducationService } from '../../../../core/services/education.service';
 import { ExperienceService } from '../../../../core/services/experience.service';
 import { deferred } from '../../../../../testing/deferred';
+import { mountOnHome } from '../../../../../testing/mount-on-home';
 
 describe('HomepageCvComponent', () => {
   let component: HomepageCvComponent;
@@ -81,4 +82,19 @@ describe('HomepageCvComponent when the data arrives', () => {
       'Invented Course',
     );
   });
+});
+
+describe('HomepageCvComponent links', () => {
+  const destinations = [
+    ['View the whole experience', '/cv'],
+    ['View all education', '/cv'],
+  ];
+
+  for (const [label, address] of destinations) {
+    it(`leads from Home to ${address} with "${label}"`, async () => {
+      const home = await mountOnHome(HomepageCvComponent);
+
+      expect(await home.addressAfterClicking(label)).toBe(address);
+    });
+  }
 });
