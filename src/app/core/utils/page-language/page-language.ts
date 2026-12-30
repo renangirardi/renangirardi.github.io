@@ -4,7 +4,8 @@ const PORTUGUESE_PREFIX = '/pt';
 
 /** Decided by the address alone: Portuguese when its first part is `pt`. */
 export function languageOfAddress(address: string): Language {
-  const [, firstPart] = address.split(/[/?#;]/);
+  const [path] = address.split(/[?#;]/);
+  const [, firstPart] = path.split('/');
   return `/${firstPart}` === PORTUGUESE_PREFIX ? 'pt-BR' : 'en';
 }
 
