@@ -1,4 +1,4 @@
-import { colors } from './tokens';
+import { colors, print } from './tokens';
 
 type Rgba = [number, number, number, number];
 type Name = keyof typeof colors;
@@ -82,6 +82,17 @@ describe('Contrast of the color pairs in the token file', () => {
       expect(ratio(colors[front], colors[back])).toBeGreaterThanOrEqual(
         minimum,
       );
+    });
+  }
+
+  // The résumé PDF is on white paper (`resume-pdf` Brief, "Look of the PDF").
+  for (const [name, color] of [
+    ['ink', colors.onPrimary],
+    ['soft', print.soft],
+    ['link', print.link],
+  ]) {
+    it(`gives the PDF's ${name} on white at least 4.5:1`, () => {
+      expect(ratio(color, '#ffffff')).toBeGreaterThanOrEqual(4.5);
     });
   }
 
