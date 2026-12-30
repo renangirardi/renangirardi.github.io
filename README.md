@@ -11,7 +11,7 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 - **"About Me" Page:** Personal story and interests, followed by a section on generative AI with a gallery of AI-made images.
 - **Content in the Repository:** The site's content (experience, education, certificates, projects and gallery images) is kept in typed TypeScript files in `src/app/core/content/`, so the build checks every entry.
 - **Scroll Animations:** Smooth, native user experience using a custom attribute directive (`fade-in.directive`) to trigger animations as elements enter the viewport.
-- **Deployment:** Published to GitHub Pages with `angular-cli-ghpages`, by a command run by hand. There is no CI yet.
+- **Deployment:** Published to GitHub Pages with `angular-cli-ghpages`, by a command run by hand. A CI on GitHub Actions checks every pull request and publishes nothing.
 
 ## 🛠 Tech Stack
 
@@ -64,8 +64,10 @@ npm run test:coverage
 - `npm run check-code`: ESLint, and a check for colors and fonts outside the design tokens
 - `npm run tokens`: writes the design tokens as CSS; start, build and test run it first
 - `npm run typecheck`: TypeScript type check
-- `npm run format:check`: Prettier check (fails today)
+- `npm run format:check`: Prettier check
+- `npm run check:ci`: the checks CI runs, except names, install and secrets; needs Chrome
 - `npm run audit:deps`: dependency audit
+- `npm run check:pages`: checks the page files of a finished build
 - `npm run deploy`: publishes the last build to GitHub Pages
 
 ## 📚 Documentation

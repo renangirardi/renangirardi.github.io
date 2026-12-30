@@ -59,9 +59,11 @@ Measured at commit fa5991d, in a temporary copy, with Node 26.15.1:
 | 36 | Code Style, "Language" | 2 comments, `docs/approved/` | Warden | backlog; accept |
 | 37 | Documentation, accuracy | new docs | Warden | fix now |
 | 38 | Security, personal data | git history | Warden | closed |
+| 39 | Code Style, "Branch naming" | `claude/` branches | Herald | accept |
 
-Rows 1 to 11 were decided by the developer at the Loremaster Checkpoint, and
-rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
+The developer decided rows 1 to 11 at the Loremaster Checkpoint, 12 to 25 at
+Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
+`ci-checks` (2026-12-30).
 
 ### Notes
 1. The Brief keeps Angular and GitHub Pages as a constraint, with no
@@ -71,8 +73,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
    the two specs that did not compile.
    Type errors never go into the violation baseline.
 3. Artificer added `npm run typecheck`, as decided in row 3.
-4. The type check runs nowhere automatically. Nothing now stops a CI job
-   from passing.
+4. Done by `ci-checks`: CI runs the type check.
 5. No tool checks that pure logic does not import from the UI, or that
    there are no circular imports. Reading the imports found no violation.
    A tool would be a new package. `clean-clone-build`, which it waited for, is done.
@@ -90,12 +91,8 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 10. "Logging", "Metrics" and "Healthcheck": no runtime logs, no metrics and
     no `/api/health`, because the host runs no code. ADR 0001.
 11. A deploy is published from a local folder, so it may match no commit.
-    Direction: publish from CI, started by hand. It comes after row 4's CI.
-    ADR 0001.
-12. `npm run format:check` fails: 21 TypeScript, 4 HTML, 2 CSS files and 2
-    `tsconfig` files (2026-12-30). Proposed: one formatting-only commit, now that
-    `clean-clone-build` is done and build and tests can show nothing broke. It
-    still needs the developer's explicit yes then.
+    Direction: publish from CI, started by hand (`publish-from-github`). ADR 0001.
+12. Done by `ci-checks`: the 29 files were formatted in one commit, and CI checks it.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
     file is over 300 lines today; the largest is `src/styles.css`, at 278.
 14. The template rules need `angular-eslint`, a new package, in the version
@@ -108,26 +105,19 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     backlog by choice. After `clean-clone-build` (2026-12-29): 0 findings, published and total,
     with `npm audit fix` run without `--force`.
 17. The deploy command downloads whatever version of `angular-cli-ghpages`
-    is current and runs it. To settle with row 11.
-18. No threshold is set. `test-suite-repair` got the tests running; the
-    floor comes later, with CI.
+    is current and runs it. To settle in `publish-from-github`.
+18. Done by `ci-checks`: a floor in `karma.conf.js`. It is raised by hand, not rewritten
+    by each run as Ops/Infra, "Regression gates", says: `karma-coverage` cannot.
 19. Tests ran in a fixed order (`random: false`), which can hide shared
     state. `test-suite-repair` set `random: true` in `karma.conf.js`.
-20. Since `content-in-repository`, type check, tests and build pass on a
-    clean clone, so CI could run them with install, lint, the markdown size
-    check, a secret scan and the commit and branch checks.
-    Proposed: one CI pull request, with row 4.
-21. A `commit-msg` hook would work today with no package. It needs a git
-    setting on each clone, and rejects commit messages that are not
-    Conventional Commits. A `pre-push` hook that runs the tests would pass
-    on a clean clone.
+20. Done by `ci-checks`, with rows 4 and 23: `.github/workflows/ci.yml`.
+21. CI checks names and messages since `ci-checks`. Left: the local hooks. `commit-msg`
+    needs a git setting on each clone; `pre-push` would run the tests.
 22. Commits up to and including this adoption mostly do not follow
     the format. History is not rewritten for that; new commits follow it.
-23. `gitleaks` is not installed and there is no CI job. A text search of the
-    tracked files at adoption found no secret; it is not a full scan;
-    Warden's pattern search of the git history found none either.
-24. Branch protection on `main` is a repository setting, set by the
-    developer by hand once there is a CI job to require. Not checked.
+23. Done by `ci-checks`: `gitleaks` in CI, over the history.
+24. Branch protection on `main` is set by Renan by hand, once `CI passed` has run on
+    `main`. Steps: `guilds/stack/ship.md`.
 25. Done by `content-in-repository`: no content is fetched, and the build
     checks each entry against its model.
 26. Done, as are 30 and 37.

@@ -7,30 +7,52 @@
 > file confirms or no run has shown to work here.
 
 ## CI commands
-There is no CI: `.github/` holds only the Dependabot config. **Missing**. By
-the step numbers of the Ops/Infra Guild:
+`.github/workflows/ci.yml` runs on every pull request and every push to `main`.
+It checks and never publishes. By the step numbers of the Ops/Infra Guild:
 
 | Step | Command here | State |
 |---|---|---|
-| 1. Branch name | none | **Missing** |
-| 2. Commit message | none | **Missing** |
-| 3. Install | `npm ci` | passes |
-| 4. Lint, size limits | `npm run check-code` | passes |
+| 1. Branch name | `node scripts/check-names.mjs` | blocks, pull requests |
+| 2. Commit message | the same script | blocks, pull requests |
+| 3. Install | `npm ci` | blocks |
+| 4. Lint, size limits | `npm run check-code` | blocks |
 | 4. Module boundaries | none | **Missing** |
-| 4. Markdown size | the `guildhall` line below | passes |
-| 5. Format check | `npm run format:check` | fails, row 12 |
-| 6. Type check | `npm run typecheck` | passes |
-| 7. Tests, coverage | `npm run test:coverage` (see `test.md`) | passes, row 18 |
-| 8. Secret scan | none (`gitleaks`) | **Missing** |
-| 9. Dependency audit | `npm run audit:deps` | passes |
-| 10. Build | `npm run build` | passes |
+| 4. Markdown size | `npm run check:markdown` | blocks |
+| 5. Format check | `npm run format:check` | blocks |
+| 6. Type check | `npm run typecheck` | blocks |
+| 7. Tests, coverage floor | `npm run test:ci` (see `test.md`) | blocks |
+| 8. Secret scan | `gitleaks`, downloaded by the workflow | blocks |
+| 9. Dependency audit | `npm run audit:deps` | blocks `high` and above |
+| 10. Build, page files | `npm run build`, `npm run check:pages` | blocks |
 | 11. Accessibility audit | none; see `ui.md` | **Missing** |
 
-Markdown size: `npx --yes github:renangirardi/guildhall#v0.12.0 check .`
-
-- The build (step 10) is also what checks the types in Angular templates.
+- `npm run check:ci` runs steps 4 to 7, 9 and 10 locally. It needs Chrome, and
+  reaches GitHub and the npm registry.
+- `check:markdown` runs `guildhall check .` at the `cliVersion` of
+  `.guildhall-lock.json`.
+- Node: the version of `.nvmrc`. The build (step 10) also checks the types in
+  Angular templates.
+- Names (rules in `src/app/core/utils/find-refused-names/`): a `claude/` branch
+  is accepted (`docs/conformance.md`, row 39). Merge commits are not checked, and
+  Dependabot's pull requests and pushes to `main` skip the job.
+- The final job, `CI passed`, is the only check to require in GitHub.
+- Secret scan: the history of the checked commit. `gitleaks` 8.30.1 and its
+  sha256 are in the workflow, and Dependabot does not update them. A false
+  alarm is ignored one finding at a time (`.gitleaksignore`), with the reason.
+- Actions are pinned by commit SHA; Dependabot proposes updates monthly.
 - Git hooks (`commit-msg`, `pre-push`): none. **Missing**.
-- When there is a CI, its Node version comes from `.nvmrc`.
+
+### Block the merge (by hand, by Renan)
+Not turned on yet. After the CI is on `main` and `CI passed` has run once:
+1. Repository **Settings**, **Rules**, **Rulesets**, **New branch ruleset**.
+2. Name it `main`, set enforcement to **Active**, leave the bypass list empty,
+   and add the default branch as target.
+3. Turn on **Require a pull request before merging**, with 0 approvals, or he
+   could not merge alone.
+4. Turn on **Require status checks to pass**, and add `CI passed`, from GitHub
+   Actions.
+5. Keep **Block force pushes** on, and save. A red pull request must now show
+   the merge blocked.
 
 ## Host
 GitHub Pages, at the repository's own address, with `/` as base path.

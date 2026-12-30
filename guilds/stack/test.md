@@ -9,7 +9,8 @@
 - Quiet run: `npm test -- --watch=false --browsers=ChromeHeadless
   --reporters=dots,seed --progress=false`. `seed` prints the random seed.
   Plain `npm test` keeps running and opens Chrome.
-- Coverage: `npm run test:coverage --` with the same options.
+- Coverage: `npm run test:ci`, which is `test:coverage` with those options, as
+  CI runs it.
 - One file: add `--include=<path of the spec>`. Every spec is still
   type-checked.
 - Expected-failure marker (`it.fails` in the Guilds): **none**. Jasmine's
@@ -47,9 +48,13 @@
 
 ## Coverage
 - `/lib` here is `src/app/core/utils/`: at least 80% of lines.
-- No threshold is set. **Missing**. Proposed: the `check` option of
-  `karma-coverage`, limited to that folder (to confirm). The HTML report
-  and the totals are both written.
+- Floor: `check.global.lines` in `karma.conf.js`, 99, for that folder taken as a
+  whole. Coverage elsewhere never fails the run. It is raised by hand, in the
+  feature that raises coverage.
+- A file that no test loads is not counted. A run of one file with coverage can
+  fail the floor.
+- A pattern that matches no file passes silently. After changing the pattern or
+  updating Angular, set the floor to 100 once and see the run fail.
 - Reports go to `coverage/angular-site/`, which git ignores.
 - `calculate-age.ts` has no test of its own. `simple-icons-slugs.ts` is tested
   through the icon component, `simple-icons.component.icons.spec.ts`.
