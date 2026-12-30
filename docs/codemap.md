@@ -34,7 +34,7 @@
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
-| `src/testing/` | Test entry point and shared test helpers; only tests use it | models |
+| `src/testing/` | Test entry point and shared helpers; tests only | models, contact, `src/app/` |
 | `scripts/` | Writes address files | list-page-addresses, page-language, content, `src/app/` |
 | `public/` | Images served as they are | — |
 

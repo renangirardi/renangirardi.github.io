@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T11:25:00Z",
+  "updatedAt": "2026-12-30T11:50:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -146,7 +146,8 @@
     {
       "slug": "bilingual-texts",
       "brief": "docs/features/bilingual-texts.md",
-      "status": "in-progress",
+      "status": "done",
+      "note": "Every text this change touches was covered by existing tests, so no characterization step was needed. Warden: 1 finding, a missing dependency in the codemap row of src/testing/. On 2026-12-30 the developer had it fixed as text by the orchestrator, without the fix cycle or a new review, which departs from the Guild. Seen on the way, older than this feature: an unknown project address breaks the project page (not-found-page).",
       "forgedAt": "2026-12-30T11:25:00Z",
       "baseline": {
         "recordedAt": "2026-12-30T11:25:00Z",
@@ -157,7 +158,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
