@@ -132,7 +132,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     checks each entry against its model.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
-28. Rest of Home, `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
+28. `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: `resume-certificates`. Reduced motion: `steady-pages`.

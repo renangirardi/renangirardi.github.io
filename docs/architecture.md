@@ -120,9 +120,9 @@ detailed. They name the decision to take, not the answer.
    by the address alone, and links and `<html lang>` that follow it
    ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts
    in two languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the
-   menu, footer and tab titles written in it. The opening and the projects
-   section of Home are translated and marked with the page's
-   language. Left: the other page texts, still in English and marked `en`
+   menu, footer and tab titles written in it. The opening, the projects
+   section and the approach section of Home are translated and marked
+   with the page's language. Left: the other page texts, still in English and marked `en`
    (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The format gives one text in two languages one type, usable in interface
