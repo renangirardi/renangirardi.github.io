@@ -70,7 +70,9 @@ A public website, with no login, whose content is maintained only by Renan:
 - "This site" is one of the six items on Projects and has its own page, but is not on Home, as in
   `site-texts.md`.
 - The design files are visual references, not runnable pages: they load a `support.js` that is
-  not in the repository. Their images (`images/...`) are kept out of the repository for now.
+  not in the repository. Their images (`images/...`) may enter the repository, each with the
+  backlog entry that uses it. Decided by Renan at `/quest-forge visual-identity`, Herald,
+  2026-12-30; it replaces "are kept out of the repository for now".
   Where the design and `site-texts.md` differ, the Feature Brief asks.
 
 ### For Loremaster and later agents

@@ -160,6 +160,24 @@
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
       }
+    },
+    {
+      "slug": "visual-identity",
+      "brief": "docs/features/visual-identity.md",
+      "status": "in-progress",
+      "note": "Herald proposed a split; the developer approved it in two slices on 2026-12-30. The other slice is steady-pages.",
+      "forgedAt": "2026-12-30T11:56:20Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T11:50:30Z",
+        "passing": 502,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
+      }
     }
   ],
   "deploys": []
