@@ -43,4 +43,38 @@ describe('LanguageService', () => {
     expect(service.address('/')).toBe('/pt');
     expect(document.documentElement.lang).toBe('pt-BR');
   });
+
+  const year = { en: 'Year {year}', 'pt-BR': 'Ano {year}' };
+
+  it('gives texts, the other language and the other address in English', () => {
+    const service = serviceAt('/about?x=1#top');
+
+    expect(service.text(year, { year: 2031 })).toBe('Year 2031');
+    expect(service.other).toBe('pt-BR');
+    expect(service.otherAddress).toBe('/pt/about?x=1#top');
+  });
+
+  it('gives texts, the other language and the other address in Portuguese', () => {
+    const service = serviceAt('/pt/about?x=1#top');
+
+    expect(service.text(year, { year: 2031 })).toBe('Ano 2031');
+    expect(service.other).toBe('en');
+    expect(service.otherAddress).toBe('/about?x=1#top');
+  });
+
+  it('gives them for the address shown now, not the first one', () => {
+    const service = serviceAt('/about');
+
+    location.go('/pt/resume');
+
+    expect(service.text(year)).toBe('Ano {year}');
+    expect(service.other).toBe('en');
+    expect(service.otherAddress).toBe('/resume');
+  });
+
+  it('gives an address on this site for one that looks like another', () => {
+    const service = serviceAt('/pt//example.com');
+
+    expect(service.otherAddress).toBe('/example.com');
+  });
 });
