@@ -30,11 +30,11 @@
 | `src/app/features/components/` | Blocks used by several pages | button, services |
 | `src/app/features/pages/homepage/` | Home page | content, services, button |
 | `src/app/features/pages/about-me/` | About me | directives, calculate-age, image-gallery, blocks |
-| `src/app/features/pages/cv/` | CV | content, services, blocks |
+| `src/app/features/pages/cv/` | CV | content, services, translated-text, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
-| `src/testing/` | Test entry point and shared helpers; tests only | models, contact, `src/app/` |
+| `src/testing/` | Test entry point, shared helpers | models, services, contact, cv, `src/app/` |
 | `src/styles/` | Design tokens: colors, font, sizes; `tokens.css` is generated | — |
 | `scripts/` | Build, checks | list-page-addresses, find-loose-styles, page-language, `src/` |
 | `public/` | Images and fonts (`assets/fonts/`) served as they are | — |

@@ -136,7 +136,7 @@ The first four entries share one branch, in this order, and one pull request whe
   senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
 - **resume-skills** — `done`. Technologies in groups replace the skill bars. Loads only the
   icons it uses. Detail: `docs/features/resume-skills.md`.
-- **resume-certificates** — `in-progress`. Degrees kept, a few certificates highlighted, the rest
+- **resume-certificates** — `done`. Degrees kept, a few certificates highlighted, the rest
   behind "see all". Replaces the sortable list. Detail: `docs/features/resume-certificates.md`.
 - **resume-pdf** — `planned`. Résumé download in English and Portuguese, without an e-mail
   address, from Home and Résumé.

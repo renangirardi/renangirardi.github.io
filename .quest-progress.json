@@ -309,8 +309,8 @@
     {
       "slug": "resume-certificates",
       "brief": "docs/features/resume-certificates.md",
-      "status": "in-progress",
-      "note": "At the Herald Checkpoint, on 2026-12-30, the developer approved the Brief after seeing a simulation on the built site. No characterization step: existing tests cover both parts and the page languages. The orchestrator applied the guilds/stack/ui.md edit the Brief asks for, because agents do not edit guilds/.",
+      "status": "done",
+      "note": "At the Herald Checkpoint, on 2026-12-30, the developer approved the Brief after seeing a simulation on the built site. No characterization step: existing tests cover both parts and the page languages. The orchestrator applied the guilds/stack/ui.md edit the Brief asks for, because agents do not edit guilds/. Warden: 1 blocking finding (missing dependencies in docs/codemap.md) and 2 non-blocking (stale count in docs/conformance.md, stale line in README.md). On 2026-12-30 the developer had the orchestrator fix the 3 directly, without the fix cycle or a new review, which departs from the Guild. Left open: the branch name, which the environment sets.",
       "forgedAt": "2026-12-30T17:12:00Z",
       "baseline": {
         "recordedAt": "2026-12-30T17:05:13Z",
@@ -321,7 +321,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

@@ -6,7 +6,7 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 
 ## ✨ Key Features
 
-- **Dynamic Portfolio & CV:** Structured presentation of professional experience, education, and projects, managed through dedicated Angular services and strongly typed models.
+- **Dynamic Portfolio & CV:** Structured presentation of professional experience, education, and projects, from typed content files.
 - **Custom UI Components:** Fully custom-built, lightweight UI elements (Image Galleries, Sliders, and Tags) crafted without relying on heavy external component libraries (like Material or Bootstrap).
 - **"About Me" Page:** Personal story and interests, followed by a section on generative AI with a gallery of AI-made images.
 - **Content in the Repository:** The site's content (experience, education, certificates, projects and gallery images) is kept in typed TypeScript files in `src/app/core/content/`, so the build checks every entry.
