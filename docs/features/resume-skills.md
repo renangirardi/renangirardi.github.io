@@ -16,7 +16,7 @@ Groups and items in this order; where one text is given, it is the same in both 
 | Back-end | Node.js, Express, MongoDB |
 | Product and design / Produto e design | the three items below |
 | AI in development / IA no desenvolvimento | the two items below |
-| Languages / Idiomas (proposed, see "Open questions") | the three items below |
+| Languages / Idiomas | the three items below |
 
 - Product and design: Figma; UX research / Pesquisa de UX; A/B testing with Adobe Target / Testes
   A/B com Adobe Target.
@@ -152,14 +152,12 @@ spec. If another assertion fails, stop and report; do not edit it.
 - **Query string or fragment** (`/resume?x=1`, `/pt/resume#top`): ignored, as today.
 
 ## Open questions / assumptions
-- **To approve: the "Languages" group.** It is not in the approved texts. Today's page shows
-  Portuguese at 100%, English at 80% and Spanish at 50%; native, advanced and intermediate are a
-  reading of those numbers. If the answer is no, that group goes and nothing else changes. If only a
-  level is wrong, only that item changes.
-- **To approve**: the heading, the English wording and the look, as in the simulation.
-- **To approve: soft skills leave** with no replacement, because the approved texts leave them out.
-- **To approve: one Brief for both parts.** The icon change could ship alone, so the size rule
-  calls for a split. Kept whole, as in the backlog entry: it is small and in one shared component.
+- **Approved** by the developer on 2026-12-30, after a simulation on the built site: the heading, the
+  English wording, the look, the soft skills leaving with no replacement, and the "Languages" group
+  with its levels. The group is not in the approved texts: the levels read today's bars (100%, 80%
+  and 50%) as native, advanced and intermediate.
+- **One Brief for both parts.** The icon change could ship alone, so the size rule calls for a
+  split. Kept whole, as in the backlog entry: it is small and in one shared component.
 - **Build limits**: 1 MB and 2 MB are proposed without a measurement of the new build. Before, the
   main file had 5.60 MB (1.94 MB in transfer), most of it assumed to be icons. If the build passes
   1 MB, stop and report the size; do not raise the limit. Set aside: keeping 5 MB and 6 MB, which
