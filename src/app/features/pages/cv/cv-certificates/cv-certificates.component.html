@@ -1,0 +1,69 @@
+<section class="certificates" [attr.lang]="language.current">
+  <div class="certificates__column">
+    <h2 class="certificates__heading">{{ language.text(texts.heading) }}</h2>
+
+    <ul class="groups">
+      @for (group of texts.highlighted; track group.name) {
+        <li class="group">
+          <h3 class="group__name">{{ group.name }}</h3>
+          <ng-container
+            *ngTemplateOutlet="list; context: { $implicit: group.certificates }"
+          />
+        </li>
+      }
+    </ul>
+
+    <button
+      type="button"
+      class="see-all"
+      [attr.aria-expanded]="open"
+      (click)="open = !open"
+    >
+      {{ language.text(texts.seeAll, { count }) }}
+      <svg
+        class="see-all__arrow"
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path [attr.d]="open ? 'M5 12.5l5-5 5 5' : 'M5 7.5l5 5 5-5'" />
+      </svg>
+    </button>
+
+    @if (open) {
+      <div class="group group--others">
+        <h3 class="group__name">{{ language.text(texts.others.name) }}</h3>
+        <ng-container
+          *ngTemplateOutlet="
+            list;
+            context: { $implicit: texts.others.certificates }
+          "
+        />
+      </div>
+    }
+  </div>
+</section>
+
+<ng-template #list let-certificates>
+  <ul class="group__certificates">
+    @for (certificate of certificates; track certificate.url) {
+      <li class="certificate">
+        <span class="certificate__name">
+          <a
+            class="certificate__link"
+            target="_blank"
+            [href]="certificate.url"
+            [attr.lang]="certificate.lang"
+            >{{ certificate.name }}</a
+          >
+        </span>
+        <span class="certificate__issued"
+          >{{ certificate.issuer }}, {{ certificate.year }}</span
+        >
+      </li>
+    }
+  </ul>
+</ng-template>

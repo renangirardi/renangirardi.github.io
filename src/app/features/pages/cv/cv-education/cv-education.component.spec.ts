@@ -1,214 +1,224 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
+// The `resume-certificates` Brief, criteria 1, 2 and 4 for the degrees, and the
+// order of the page. Layout and motion are in the `.layout` spec. The texts and
+// addresses are written from the Brief, never read from the app.
+import { TestBed } from '@angular/core/testing';
 
+import { mountApp } from '../../../../../testing/mount-app';
+import { restoreDocument } from '../../../../../testing/restore-document';
+import {
+  ENGLISH,
+  INSTITUTIONS,
+  PORTUGUESE,
+  YEARS,
+} from '../../../../../testing/resume-education-expected';
 import { CvEducationComponent } from './cv-education.component';
-import { EducationService } from '../../../../core/services/education.service';
-import { Education } from '../../../../core/models/education';
-import { Certificate } from '../../../../core/models/certificate';
-import { deferred } from '../../../../../testing/deferred';
 
-// mock data
-const mockEducationItems: Education[] = [
-  {
-    icon: 'school',
-    course: 'CS',
-    university: 'Uni A',
-    year: '2020',
-    description: 'desc',
-    skills: [],
-    logo: 'logo-a.png',
-    url: 'http://unia.com',
-  },
-  {
-    icon: 'code',
-    course: 'SE',
-    university: 'Uni B',
-    year: '2021',
-    description: 'desc',
-    skills: [],
-    logo: 'logo-b.png',
-    url: 'http://unib.com',
-  },
+// Found by component, so that a missing `lang` fails.
+const DEGREES = 'app-cv-education';
+
+// A line break inside a text is one space.
+const oneSpaced = (texts: string[]) =>
+  texts.map((text) => text.replace(/\s+/g, ' '));
+
+const allTexts = (expected: typeof ENGLISH) => [
+  expected.heading,
+  ...expected.degrees.flatMap((degree, i) => [
+    YEARS[i],
+    INSTITUTIONS[i][0],
+    degree.course,
+    degree.description,
+    ...degree.tags,
+  ]),
 ];
 
-const mockCertificates: Certificate[] = [
-  { name: 'Angular Basics', year: 2022, institution: 'Coursera', url: '#' },
-  { name: 'TypeScript Advanced', year: 2023, institution: 'Udemy', url: '#' },
-  { name: 'AI Fundamentals', year: 2021, institution: 'edX', url: '#' },
-];
+describe('Résumé degrees on the site', () => {
+  restoreDocument();
+  const site = mountApp();
 
-class MockEducationService {
-  getEducationItems() {
-    return Promise.resolve(mockEducationItems);
-  }
-  getCertificates() {
-    return Promise.resolve([...mockCertificates]); // clone
-  }
-}
+  const component = () => site.app.querySelector<HTMLElement>(DEGREES)!;
+  const outer = () => component().firstElementChild!;
+  const all = (selector: string) =>
+    Array.from(component().querySelectorAll<HTMLElement>(selector));
+  const tagNames = (elements: ArrayLike<Element>) =>
+    Array.from(elements, (e) => e.tagName);
+  const shownTexts = () => oneSpaced(site.textsOf(DEGREES));
+  const links = () =>
+    all('a').map((a) => [
+      a.textContent!.trim(),
+      a.getAttribute('href'),
+      a.getAttribute('target'),
+    ]);
+  const expectedLinks = INSTITUTIONS.map(([name, url]) => [
+    name,
+    url,
+    '_blank',
+  ]);
 
-describe('CvEducationComponent', () => {
-  let component: CvEducationComponent;
-  let fixture: ComponentFixture<CvEducationComponent>;
+  for (const expected of [ENGLISH, PORTUGUESE]) {
+    const { address, lang } = expected;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [CvEducationComponent],
-      providers: [
-        { provide: EducationService, useClass: MockEducationService },
-      ],
-    }).compileComponents();
+    // Criterion 1: texts, links and order.
+    it(`shows the approved heading and degrees, in order, when ${address} is opened directly`, async () => {
+      await site.open(address);
 
-    fixture = TestBed.createComponent(CvEducationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-  });
+      expect(shownTexts()).toEqual(allTexts(expected));
+    });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+    it(`links each institution's name to its site, in a new tab, at ${address}`, async () => {
+      await site.open(address);
 
-  it('should load education items and certificates from service on init', () => {
-    expect(component.educationItems.length).toBe(mockEducationItems.length);
-    expect(component.certificates.length).toBe(mockCertificates.length);
-    expect(component.sortedCertificates.length).toBe(mockCertificates.length);
-  });
+      expect(links()).toEqual(expectedLinks);
+    });
 
-  it('should render education items', () => {
-    const items = fixture.debugElement.queryAll(
-      By.css('app-cv-education-item'),
-    );
-    expect(items.length).toBe(mockEducationItems.length);
-  });
+    it(`has summary, skills, experience, degrees and certificates, in that order, at ${address}`, async () => {
+      await site.open(address);
 
-  it('should render certificates initially', () => {
-    const certs = fixture.debugElement.queryAll(
-      By.css('app-cv-education-certificate'),
-    );
-    expect(certs.length).toBe(mockCertificates.length);
-  });
-
-  it('should sort certificates by name', async () => {
-    const event = { target: { value: 'name' } } as unknown as Event;
-    await component.sortCertificates(event);
-
-    const sorted = [...mockCertificates].sort((a, b) =>
-      a.name.localeCompare(b.name),
-    );
-    expect(component.sortedCertificates.map((c) => c.name)).toEqual(
-      sorted.map((c) => c.name),
-    );
-  });
-
-  it('should sort certificates by year (desc)', async () => {
-    const event = { target: { value: 'year' } } as unknown as Event;
-    await component.sortCertificates(event);
-
-    const sorted = [...mockCertificates].sort((a, b) => b.year - a.year);
-    expect(component.sortedCertificates.map((c) => c.year)).toEqual(
-      sorted.map((c) => c.year),
-    );
-  });
-
-  it('should sort certificates by institution', async () => {
-    const event = { target: { value: 'institution' } } as unknown as Event;
-    await component.sortCertificates(event);
-
-    const sorted = [...mockCertificates].sort((a, b) =>
-      a.institution.localeCompare(b.institution),
-    );
-    expect(component.sortedCertificates.map((c) => c.institution)).toEqual(
-      sorted.map((c) => c.institution),
-    );
-  });
-});
-
-describe('CvEducationComponent when the data arrives', () => {
-  it('shows the education item and the certificate without a manual change detection', async () => {
-    const educations = deferred<Education[]>();
-    const certificates = deferred<Certificate[]>();
-    await TestBed.configureTestingModule({
-      imports: [CvEducationComponent],
-      providers: [
-        {
-          provide: EducationService,
-          useValue: {
-            getEducationItems: () => educations.promise,
-            getCertificates: () => certificates.promise,
-          },
-        },
-      ],
-    }).compileComponents();
-    const fixture = TestBed.createComponent(CvEducationComponent);
-    fixture.autoDetectChanges();
-    const page = fixture.nativeElement as HTMLElement;
-    expect(page.querySelector('app-cv-education-item')).toBeNull();
-    expect(page.querySelector('app-cv-education-certificate')).toBeNull();
-
-    educations.resolve([mockEducationItems[0]]);
-    certificates.resolve([mockCertificates[0]]);
-    await fixture.whenStable();
-
-    expect(page.querySelector('.cv__course')?.textContent).toBe('CS');
-    expect(
-      page.querySelector('.cv-education-certificate__title')?.textContent,
-    ).toBe('Angular Basics');
-  });
-});
-
-describe('CvEducationComponent on the real certificates', () => {
-  it('shows the same order after sorting by name and then by year as by year alone', async () => {
-    await TestBed.configureTestingModule({
-      imports: [CvEducationComponent],
-    }).compileComponents();
-    const fixture = TestBed.createComponent(CvEducationComponent);
-    const page = fixture.nativeElement as HTMLElement;
-    const settle = async () => {
-      await fixture.whenStable();
-      fixture.detectChanges();
-    };
-    const sortBy = async (value: string) => {
-      const select = page.querySelector<HTMLSelectElement>('#sort-by')!;
-      select.value = value;
-      select.dispatchEvent(new Event('change'));
-      await settle();
-      return Array.from(
-        page.querySelectorAll('.cv-education-certificate__title'),
-        (title) => title.textContent,
+      const sections = site.app.querySelectorAll(
+        'app-cv-summary, app-cv-skills, app-cv-experience, app-cv-education, app-cv-certificates',
       );
-    };
-    fixture.detectChanges();
-    await settle();
+      expect(tagNames(sections)).toEqual([
+        'APP-CV-SUMMARY',
+        'APP-CV-SKILLS',
+        'APP-CV-EXPERIENCE',
+        'APP-CV-EDUCATION',
+        'APP-CV-CERTIFICATES',
+      ]);
+      const block = component().parentElement!;
+      expect(block.classList).toContain('cv-education-container');
+      expect(tagNames(block.children)).toEqual([
+        'APP-CV-EDUCATION',
+        'APP-CV-CERTIFICATES',
+      ]);
+    });
 
-    const byYear = await sortBy('year');
-    const byName = await sortBy('name');
-    const byNameThenYear = await sortBy('year');
+    it(`has no sort control at ${address}`, async () => {
+      await site.open(address);
 
-    expect(byYear.length).toBeGreaterThan(0);
-    expect(byName).not.toEqual(byYear);
-    expect(byNameThenYear).toEqual(byYear);
-  });
+      expect(site.app.querySelectorAll('select').length).toBe(0);
+      expect(all('select, button, input').length).toBe(0);
+    });
+
+    // Criterion 2: structure.
+    it(`has one h2, then one list of three items, at ${address}`, async () => {
+      await site.open(address);
+
+      const headings = all('h1, h2, h3, h4, h5, h6, [role="heading"]');
+      expect(tagNames(headings)).toEqual(['H2', 'H3', 'H3', 'H3']);
+      const lists = all('ul, ol').filter(
+        (list) => !list.parentElement!.closest('ul, ol'),
+      );
+      expect(tagNames(lists)).toEqual(['UL']);
+      expect(
+        headings[0].compareDocumentPosition(lists[0]) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(tagNames(lists[0].children)).toEqual(['LI', 'LI', 'LI']);
+    });
+
+    it(`gives each degree a logo, years, institution, one h3, one p and one ul of tags at ${address}`, async () => {
+      await site.open(address);
+
+      const found = all('ul:has(h3) > li').map((item) => ({
+        parts: tagNames(item.querySelectorAll('img, a, h3, p, ul')),
+        logo: item.querySelector('img')!.getAttribute('src'),
+        years: item.querySelector('a')!.previousElementSibling!.textContent,
+        institution: item.querySelector('a')!.textContent!.trim(),
+        tags: Array.from(item.querySelectorAll('ul > li'), (tag) =>
+          tag.textContent!.trim(),
+        ),
+      }));
+
+      expect(found).toEqual(
+        expected.degrees.map(({ tags }, i) => ({
+          parts: ['IMG', 'A', 'H3', 'P', 'UL'],
+          logo: INSTITUTIONS[i][2],
+          years: YEARS[i],
+          institution: INSTITUTIONS[i][0],
+          tags,
+        })),
+      );
+    });
+
+    it(`has the three logos as its only images, as decoration and not links, at ${address}`, async () => {
+      await site.open(address);
+
+      expect(
+        all('img').map((img) => [
+          img.getAttribute('src'),
+          img.getAttribute('alt'),
+          img.closest('a'),
+        ]),
+      ).toEqual(INSTITUTIONS.map(([, , logo]) => [logo, '', null]));
+      expect(all('svg, picture, canvas, i, app-tag').length).toBe(0);
+      const pictured = all('*').filter(
+        (e) => getComputedStyle(e).backgroundImage !== 'none',
+      );
+      expect(pictured).toEqual([]);
+    });
+
+    it(`has the three institutions as its only Tab stops at ${address}`, async () => {
+      await site.open(address);
+
+      expect(all('*').filter((e) => e.tabIndex >= 0)).toEqual(all('a'));
+      expect(all('a').length).toBe(3);
+    });
+
+    // Criterion 4: language marking.
+    it(`marks itself ${lang} and each institution's name pt-BR at ${address}`, async () => {
+      await site.open(address);
+
+      expect(component().children.length).toBe(1);
+      expect(outer().getAttribute('lang')).toBe(lang);
+      expect(all('[lang]')).toEqual([outer() as HTMLElement, ...all('a')]);
+      for (const node of site.textNodes(DEGREES)) {
+        const around = node.parentElement!.closest('[lang]')!;
+        expect(around.getAttribute('lang'))
+          .withContext(node.data.trim())
+          .toBe(node.parentElement!.closest('a') ? 'pt-BR' : lang);
+      }
+    });
+  }
+
+  for (const [from, to] of [
+    [ENGLISH, PORTUGUESE],
+    [PORTUGUESE, ENGLISH],
+  ]) {
+    it(`changes texts and language from ${from.address} to ${to.address} without a reload`, async () => {
+      await site.open(from.address);
+
+      await site.open(to.address);
+
+      expect(shownTexts()).toEqual(allTexts(to));
+      expect(links()).toEqual(expectedLinks);
+      expect(outer().getAttribute('lang')).toBe(to.lang);
+    });
+  }
+
+  // Edge case: a query string or fragment changes nothing.
+  for (const [address, expected] of [
+    ['/resume?x=1', ENGLISH],
+    ['/pt/resume#top', PORTUGUESE],
+  ] as const) {
+    it(`shows the texts of ${expected.address} at ${address}`, async () => {
+      await site.open(address);
+
+      expect(shownTexts()).toEqual(allTexts(expected));
+    });
+  }
 });
 
-describe('CvEducationComponent certificate order list', () => {
-  it('is light on dark, closed and open, with a control border', async () => {
+describe('CvEducationComponent logo tile', () => {
+  it('stays white behind the dark university logos', async () => {
     await TestBed.configureTestingModule({
       imports: [CvEducationComponent],
-      providers: [
-        { provide: EducationService, useClass: MockEducationService },
-      ],
     }).compileComponents();
     const fixture = TestBed.createComponent(CvEducationComponent);
     fixture.detectChanges();
-    const page = fixture.nativeElement as HTMLElement;
-    const select = getComputedStyle(page.querySelector('select')!);
-    const option = getComputedStyle(page.querySelector('option')!);
+    const tiles = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll('img'),
+      (img) => getComputedStyle(img.parentElement!).backgroundColor,
+    );
 
-    for (const style of [select, option]) {
-      expect(style.backgroundColor).toBe('rgb(10, 34, 39)');
-      expect(style.color).toBe('rgb(234, 244, 241)');
-    }
-    expect(select.borderTopColor).toBe('rgb(79, 138, 134)');
+    expect(tiles).toEqual(Array(3).fill('rgb(255, 255, 255)'));
   });
 });

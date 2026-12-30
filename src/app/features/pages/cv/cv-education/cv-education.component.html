@@ -1,30 +1,36 @@
-<section class="container">
-  <h2 class="cv-education-container__title col-12 fade-in" appFadeIn>
-    Education
-  </h2>
-  <app-cv-education-item
-    class="col-12"
-    *ngFor="let item of educationItems"
-    [educationItem]="item"
-  ></app-cv-education-item>
-  <div class="col-12 cv-education-certificates fade-in" appFadeIn>
-    <div class="cv-education-certificates__header">
-      <h3 class="cv-education-certificates__title">Certificates</h3>
-      <div class="cv-education-certificates__sort">
-        <label for="sort-by">Sort By:</label>
-        <select id="sort-by" (change)="sortCertificates($event)">
-          <option value="year">Year</option>
-          <option value="name">Name</option>
-          <option value="institution">Institution</option>
-        </select>
-      </div>
-    </div>
-    <div class="cv-education-certificates__container container-sec">
-      <app-cv-education-certificate
-        class="cv-education-certificate__item col-4"
-        *ngFor="let certificate of sortedCertificates"
-        [certificate]="certificate"
-      ></app-cv-education-certificate>
-    </div>
+<section class="education" [attr.lang]="language.current">
+  <div class="education__column">
+    <h2 class="education__heading">{{ language.text(texts.heading) }}</h2>
+
+    <ul class="degrees">
+      @for (degree of texts.degrees; track degree.url) {
+        <li class="degree">
+          <div class="degree__where">
+            <span class="degree__tile">
+              <img class="degree__logo" [src]="degree.logo" alt="" />
+            </span>
+            <span class="degree__years">{{ degree.years }}</span>
+            <a
+              class="degree__institution"
+              lang="pt-BR"
+              target="_blank"
+              [href]="degree.url"
+              >{{ degree.institution }}</a
+            >
+          </div>
+          <div class="degree__body">
+            <h3 class="degree__course">{{ language.text(degree.course) }}</h3>
+            <p class="degree__description">
+              {{ language.text(degree.description) }}
+            </p>
+            <ul class="tags">
+              @for (tag of degree.tags; track tag) {
+                <li class="tags__item">{{ label(tag) }}</li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ul>
   </div>
 </section>

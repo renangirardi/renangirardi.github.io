@@ -1,0 +1,129 @@
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. */
+.certificates {
+  padding: 72px max(5vw, 20px) 104px;
+  color: var(--color-text);
+}
+
+.certificates__column {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.certificates__heading {
+  margin-bottom: 40px;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+/* On a phone, with enlarged text, a long word breaks rather than leave the
+   screen. */
+@media (max-width: 600px) {
+  .certificates {
+    overflow-wrap: anywhere;
+  }
+}
+
+.groups {
+  list-style: none;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 64px;
+  padding: 24px 0;
+  border-top: 1.5px solid var(--color-border);
+}
+
+.group--others {
+  margin-top: 24px;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.group__name {
+  flex: 1 1 240px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+/* The large grow factor gives this side nearly all the spare width. */
+.group__certificates {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+}
+
+.certificate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 24px;
+}
+
+.certificate__name {
+  flex: 999 1 320px;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.certificate__link {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-strong);
+  text-decoration-color: var(--color-primary);
+  text-underline-offset: 4px;
+}
+
+.certificate__link:hover,
+.certificate__link:active {
+  color: var(--color-primary-hover);
+  text-decoration-color: var(--color-primary-hover);
+}
+
+.certificate__issued {
+  flex: 1 1 128px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.see-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 8px 24px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background: none;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-strong);
+  cursor: pointer;
+}
+
+.see-all:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.see-all__arrow {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

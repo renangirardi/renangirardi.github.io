@@ -6,6 +6,8 @@ import { EXPERIENCE_TEXTS } from './experience-texts';
 import { INTERFACE_TEXTS } from './interface-texts';
 import { OPENING_TEXTS } from './opening-texts';
 import { PROJECTS_TEXTS } from './projects-texts';
+import { RESUME_CERTIFICATES_TEXTS } from './resume-certificates-texts';
+import { RESUME_EDUCATION_TEXTS } from './resume-education-texts';
 import { RESUME_EXPERIENCE_TEXTS } from './resume-experience-texts';
 import { RESUME_SKILLS_TEXTS } from './resume-skills-texts';
 import { RESUME_SUMMARY_TEXTS } from './resume-summary-texts';
@@ -19,6 +21,8 @@ describe('Texts in two languages', () => {
       APPROACH_TEXTS,
       EXPERIENCE_TEXTS,
       RESUME_EXPERIENCE_TEXTS,
+      RESUME_CERTIFICATES_TEXTS,
+      RESUME_EDUCATION_TEXTS,
       RESUME_SKILLS_TEXTS,
       RESUME_SUMMARY_TEXTS,
     });

@@ -6,7 +6,7 @@ Check out the live version here: [renangirardi.github.io](https://renangirardi.g
 
 ## ✨ Key Features
 
-- **Dynamic Portfolio & CV:** Structured presentation of professional experience, education, and projects, managed through dedicated Angular services and strongly typed models.
+- **Dynamic Portfolio & CV:** Structured presentation of professional experience, education, and projects, from typed content files.
 - **Custom UI Components:** Fully custom-built, lightweight UI elements (Image Galleries, Sliders, and Tags) crafted without relying on heavy external component libraries (like Material or Bootstrap).
 - **"About Me" Page:** Personal story and interests, followed by a section on generative AI with a gallery of AI-made images.
 - **Content in the Repository:** The site's content (experience, education, certificates, projects and gallery images) is kept in typed TypeScript files in `src/app/core/content/`, so the build checks every entry.
@@ -32,7 +32,7 @@ I'm a Senior Fullstack Engineer, and I architected this project focusing on main
 - **Building over Importing:** Instead of installing third-party packages for UI elements, I engineered custom solutions for complex elements like the `image-slider` and `image-gallery`. This gave me 100% control over the DOM and styles.
 - **Dynamic Icon Rendering:** A small icon system that imports only the brand icons it uses from `simple-icons`, by name, and picks one at runtime by the technology's name (`simple-icons-slugs.ts`).
 - **Custom Directives for Performance:** Created a reusable `fade-in` directive using the Intersection Observer API to handle scroll animations natively, avoiding the overhead of heavy animation libraries.
-- **Strong Typing:** Leveraged TypeScript to its fullest by defining strict interfaces and models (e.g., `education.ts`, `certificate.ts`) for all data flowing through the `core` services.
+- **Strong Typing:** Leveraged TypeScript to its fullest by defining strict interfaces and models (e.g., `portfolio-item.ts`) for all data flowing through the `core` services.
 
 ## 🚀 How to Run Locally
 

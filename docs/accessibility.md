@@ -20,8 +20,8 @@ Built site, checked by a script and by screenshots, 2026-12-30
   scroll; the focus outline shows whole at every Tab stop.
 - States looked at in screenshots: open mobile menu, enlarged gallery image,
   project card hover.
-- Not checked: LinkedIn's badge (not loaded there) and the open list of the
-  certificate order.
+- Not checked: LinkedIn's badge (not loaded there). The certificate order it
+  also left out is gone since `resume-certificates`.
 
 Opening of Home, built site, checked by a script, 2026-12-30 (`home-opening`),
 on `/` and `/pt` at 1280x800, 375x667, 320x568 and 1920x1080, against the
@@ -66,6 +66,15 @@ Skills of the Résumé, built site, checked by a script and by screenshots,
 heading and 17.5:1 for the group names and items. No text is cut or overlaps,
 also with the section's text at 200%, where long words break inside on phones;
 no Tab stop. The section adds no horizontal scroll: the page keeps its 3 px at
+320 px.
+
+Degrees and certificates of the Résumé, built site, checked by a script and by
+screenshots, 2026-12-30 (`resume-certificates`), on the same addresses and
+sizes, with the list closed and open: 17.5:1 for large text and 9.47:1 for the
+rest at the lowest. No text is cut or overlaps, also with the sections' text at
+200%. By keyboard, Enter and Space open and close the list, the focus stays on
+the button, and each of the 15 Tab stops (27 when open) shows its outline
+whole. The sections add no horizontal scroll: the page keeps its 3 px at
 320 px.
 
 ## Screen-reader and keyboard checks
