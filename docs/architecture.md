@@ -147,7 +147,7 @@ detailed. They name the decision to take, not the answer.
    page. The content is already in the application, but each consumer of a
    service still waits for a promise. The Résumé's sections do not. Making the
    services synchronous changes all pages and their tests.
-6. **Project fields** — `project-page`, `project-code-links`, `dell-page`.
+6. **Project fields** — `project-page`, `project-code-links`.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.
    Items without code, images or both must be valid.

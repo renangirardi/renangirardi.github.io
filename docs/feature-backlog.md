@@ -112,8 +112,9 @@ The first four entries share one branch, in this order, and one pull request whe
 
 ### Planned: Projects
 
-- **projects-page** — `planned`. All six items, the Dell work and five projects, with a link to
-  each page. Replaces the current project grid.
+- **projects-page** — `planned`. All six items: five projects, each with a link to its page, and the
+  Dell work as text only, with no page, link, image or code, because it is confidential (decided by
+  Renan on 2026-12-30). Replaces the current project grid.
 - **project-page** — `planned`. Short case format (problem, role, what was done, hardest part,
   result), first used for Pantry Planner, which has a design. Replaces the current details page.
   Also changes Home's Pantry Planner link from "See project" to the design's "Read the case".
@@ -122,7 +123,6 @@ The first four entries share one branch, in this order, and one pull request whe
 - **project-code-links** — `planned`. Half-built: the data has a links field, but the page shows
   an empty block. Show the code link where the repository is public; none for Dell, Sticker Story
   or the Storva app.
-- **dell-page** — `planned`. Dell work in the case format, with no internal screens or data.
 - **guildhall-page** — `planned`. Guildhall in the case format.
 - **storva-page** — `planned`. Storva in the case format.
 - **sticker-story-page** — `planned`. Sticker Story in the case format.
