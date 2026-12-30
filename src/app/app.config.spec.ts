@@ -7,19 +7,23 @@ import { bootstrapApplication } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import { appConfig } from './app.config';
-import { Education } from './core/models/education';
-import { EducationService } from './core/services/education.service';
+import { PortfolioItem } from './core/models/portfolio-item';
+import { PortfolioService } from './core/services/portfolio.service';
 import { deferred } from '../testing/deferred';
 
-const DEGREE: Education = {
-  icon: 'work',
-  course: 'Invented Lighthouse Keeping',
-  university: 'Invented University',
+// An empty picture, so that no file is asked for.
+const IMAGE =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+const PROJECT: PortfolioItem = {
+  title: 'Invented Lighthouse',
   year: '2001',
+  summary: 'Invented summary',
+  technologies: [],
   description: 'Invented description',
-  skills: [],
-  logo: 'fiap.png',
-  url: 'https://example.com',
+  features: [],
+  imageUrls: [IMAGE],
+  links: [],
+  route: 'invented-lighthouse',
 };
 
 // Waits for the condition, and gives up so that the assertion can report.
@@ -44,12 +48,14 @@ describe('appConfig', () => {
   });
 
   it('shows data that arrives after the page has settled', async () => {
-    const degrees = deferred<Education[]>();
-    const getDegrees = jasmine
-      .createSpy('getEducationItems')
-      .and.returnValue(degrees.promise);
+    const projects = deferred<PortfolioItem[]>();
+    const getProjects = jasmine
+      .createSpy('getPortfolioItems')
+      .and.returnValue(projects.promise);
+    const card = () =>
+      host.querySelector<HTMLElement>('.portfolio-item__container');
     const location = new SpyLocation();
-    location.setInitialPath('/resume');
+    location.setInitialPath('/projects');
 
     application = await bootstrapApplication(
       AppComponent,
@@ -58,25 +64,22 @@ describe('appConfig', () => {
           { provide: Location, useValue: location },
           { provide: LocationStrategy, useClass: MockLocationStrategy },
           {
-            provide: EducationService,
-            useValue: {
-              getEducationItems: getDegrees,
-              getCertificates: () => Promise.resolve([]),
-            },
+            provide: PortfolioService,
+            useValue: { getPortfolioItems: getProjects },
           },
         ],
       }),
     );
-    await waitFor(() => getDegrees.calls.any());
+    await waitFor(() => getProjects.calls.any());
     await application.whenStable();
-    expect(host.querySelector('app-cv')).not.toBeNull();
-    expect(host.textContent).not.toContain(DEGREE.course);
+    expect(host.querySelector('app-portfolio')).not.toBeNull();
+    expect(card()).toBeNull();
 
-    degrees.resolve([DEGREE]);
-    await waitFor(() => !!host.textContent?.includes(DEGREE.course));
+    projects.resolve([PROJECT]);
+    await waitFor(() => !!card());
 
-    expect(host.textContent)
-      .withContext('a degree that arrived after the page had settled')
-      .toContain(DEGREE.course);
+    expect(card()?.style.getPropertyValue('--bg'))
+      .withContext('a project that arrived after the page had settled')
+      .toContain(IMAGE);
   });
 });

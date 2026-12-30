@@ -74,12 +74,6 @@ h4 {
   letter-spacing: var(--letter-spacing-heading);
 }
 
-/* A heading that is a link keeps the link's color. */
-a h3,
-a h4 {
-  color: inherit;
-}
-
 h1 {
   font-size: 7.2rem;
   font-weight: var(--font-weight-black);
@@ -128,7 +122,6 @@ a:active {
 /* Scrolls a little past a focused control, so that its outline shows too. */
 a,
 button,
-select,
 app-button {
   scroll-margin-top: 8px;
   scroll-margin-bottom: 8px;

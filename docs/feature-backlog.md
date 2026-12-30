@@ -79,8 +79,7 @@ The first four entries share one branch, in this order, and one pull request whe
   `docs/features/visual-identity.md`.
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
   motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
-  screen. Split from `visual-identity`. Today: Résumé certificates too tall at 375x667,
-  2618 px (limit 2223); 3 px of sideways scroll on the Résumé at 320 px.
+  screen. Split from `visual-identity`. Today: 3 px of sideways scroll on the Résumé at 320 px.
 - **ci-checks** — `done`. GitHub runs every check on each pull request and each push to
   `main`, and one final check says whether all passed, so that Renan can block the merge of a
   broken change. Detail: `docs/features/ci-checks.md`.
@@ -136,8 +135,8 @@ The first four entries share one branch, in this order, and one pull request whe
   senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
 - **resume-skills** — `done`. Technologies in groups replace the skill bars. Loads only the
   icons it uses. Detail: `docs/features/resume-skills.md`.
-- **resume-certificates** — `planned`. Degrees kept, a few certificates highlighted and the rest
-  behind "see all". Replaces the current sortable list.
+- **resume-certificates** — `done`. Degrees kept, a few certificates highlighted, the rest
+  behind "see all". Replaces the sortable list. Detail: `docs/features/resume-certificates.md`.
 - **resume-pdf** — `planned`. Résumé download in English and Portuguese, without an e-mail
   address, from Home and Résumé.
 

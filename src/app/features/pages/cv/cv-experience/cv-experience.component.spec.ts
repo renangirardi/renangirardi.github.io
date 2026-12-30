@@ -13,6 +13,10 @@ const CONTENTS = 'app-header + div';
 // Also translated; found by position, so that a missing `lang` fails.
 const SUMMARY = 'app-cv-summary > section:first-child';
 const SKILLS = 'app-cv-skills';
+const EDUCATION = 'app-cv-education';
+const CERTIFICATES = 'app-cv-certificates';
+// Their links have their own language, checked in their specs.
+const OWN_LINKS = `${EDUCATION} a, ${CERTIFICATES} a`;
 
 describe('Résumé experience on the site', () => {
   restoreDocument();
@@ -127,11 +131,13 @@ describe('Résumé experience on the site', () => {
 
       const summary = site.app.querySelector(SUMMARY)!;
       const skills = site.app.querySelector(SKILLS)!;
+      const education = site.app.querySelector(EDUCATION)!;
+      const certificates = site.app.querySelector(CERTIFICATES)!;
+      const translated = [section(), summary, skills, education, certificates];
       let outside = 0;
       for (const node of site.textNodes(CONTENTS)) {
-        const inside = [section(), summary, skills].some((part) =>
-          part.contains(node),
-        );
+        if (node.parentElement!.closest(OWN_LINKS)) continue;
+        const inside = translated.some((part) => part.contains(node));
         if (!inside) outside++;
         expect(node.parentElement!.closest('[lang]')!.getAttribute('lang'))
           .withContext(node.data.trim())
