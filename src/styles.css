@@ -5,9 +5,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Rubik", sans-serif;
-  font-family: "Poppins", sans-serif;
-  font-family: "Epilogue", sans-serif;
+  font-family: var(--font-family);
 }
 
 :root {
@@ -21,13 +19,7 @@
   /* columns */
   --grid-columns: 12;
 
-  /* colors */
-  --color-primary: #071330;
-  --color-secondary: #c3ceda;
-  --color-tertiary: #4a90e2;
-  --color-quaternary: #0c4160;
-  --color-text: #1e1e1e;
-  --color-background: #fff;
+  color-scheme: dark;
 }
 
 .container {
@@ -69,26 +61,45 @@ html {
   font-weight: 400;
 }
 
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-text-strong);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+/* A heading that is a link keeps the link's color. */
+a h3,
+a h4 {
+  color: inherit;
+}
+
 h1 {
   font-size: 7.2rem;
-  font-weight: 800;
+  font-weight: var(--font-weight-black);
   line-height: 8rem;
 }
 
 h2 {
   font-size: 5.6rem;
-  font-weight: 800;
+  font-weight: var(--font-weight-heavy);
   line-height: 1.6;
 }
 
 h3 {
   font-size: 2.4rem;
-  font-weight: 500;
+  font-weight: var(--font-weight-heavy);
   line-height: 1.4;
 }
 
 h4 {
-  font-weight: 400;
+  font-weight: var(--font-weight-heavy);
   font-size: 1.8rem;
   line-height: 2.4rem;
   margin: 2.4rem 0 1.6rem;
@@ -103,17 +114,31 @@ p {
 }
 
 a {
-  color: inherit;
-  text-decoration: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   background-color: transparent;
 }
 
 a:hover,
-a:active,
-a:focus {
-  color: inherit;
-  text-decoration: none;
-  background-color: transparent;
+a:active {
+  color: var(--color-primary-hover);
+}
+
+/* Scrolls a little past a focused control, so that its outline shows too. */
+a,
+button,
+select,
+app-button {
+  scroll-margin-top: 8px;
+  scroll-margin-bottom: 8px;
+}
+
+:focus-visible {
+  outline-width: 3px;
+  outline-style: solid;
+  outline-color: var(--color-primary);
+  outline-offset: 3px;
 }
 
 main {
@@ -137,22 +162,22 @@ img {
 
 .primary-background {
   display: block;
-  background-color: var(--color-primary);
+  background-color: var(--color-background);
 }
 
 .secondary-background {
   display: block;
-  background-color: var(--color-secondary);
+  background-color: var(--color-surface);
 }
 
 .tertiary-background {
   display: block;
-  background-color: var(--color-tertiary);
+  background-color: var(--color-surface-warm);
 }
 
 .quaternary-background {
   display: block;
-  background-color: var(--color-quaternary);
+  background-color: var(--color-surface-raised);
 }
 
 .default-background {
@@ -166,7 +191,7 @@ img {
   height: 1px;
   width: 100%;
   margin-top: 1.6rem;
-  background-color: #738fa780;
+  background-color: var(--color-border);
 }
 
 .hidden {
@@ -201,7 +226,7 @@ img {
 /******** MOBILE STYLES ********/
 
 [class*="col-"] {
-  grid-column: span 12; /* mobile padrão */
+  grid-column: span 12; /* mobile default */
 }
 
 @media (min-width: 768px) {

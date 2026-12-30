@@ -1,11 +1,11 @@
 .cv-education-container {
-  background-color: #0c4160;
+  background-color: var(--color-background);
   width: 100%;
-  color: #fff;
+  color: var(--color-text);
 }
 
 .cv-experience-container {
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   width: 100%;
-  color: #1e1e1e;
+  color: var(--color-text);
 }

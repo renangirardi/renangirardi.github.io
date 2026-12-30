@@ -29,6 +29,7 @@
 }
 
 .about__bio {
+  color: var(--color-text-soft);
   margin-bottom: 5.8rem;
 }
 

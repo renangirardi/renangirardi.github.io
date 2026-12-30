@@ -34,10 +34,6 @@
   align-items: center;
 }
 
-.cv__cta a {
-  color: #fff;
-}
-
 app-homepage-cv-item {
   width: 100%;
 }

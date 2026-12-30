@@ -9,6 +9,7 @@ guilds/
 docs/approved/
 
 # Generated
+src/styles/tokens.css
 dist/
 .angular/
 coverage/

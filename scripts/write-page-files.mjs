@@ -2,25 +2,9 @@
 // gets a copy of the application shell, in its language. Runs after `ng build`.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import ts from "typescript";
+import { loadTypeScript, refuseImport } from "./load-typescript.mjs";
 
 const OUTPUT = "dist/angular-site/browser";
-
-function loadTypeScript(file, requireModule = refuseImport) {
-  const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-    },
-  });
-  const exports = {};
-  new Function("exports", "require", outputText)(exports, requireModule);
-  return exports;
-}
-
-function refuseImport(name) {
-  throw new Error(`Page files: cannot load the import "${name}".`);
-}
 
 const pageLanguage = loadTypeScript(
   "src/app/core/utils/page-language/page-language.ts",

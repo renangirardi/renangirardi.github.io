@@ -1,6 +1,6 @@
 .banner {
-  background-color: #071330;
-  color: white;
+  background-color: var(--color-surface);
+  color: var(--color-text-strong);
   width: 100%;
   height: auto;
   padding: 0 9.4rem 9.4rem;
@@ -22,7 +22,7 @@
 }
 
 .banner__heading {
-  font-weight: 800;
+  font-weight: var(--font-weight-black);
   line-height: 8rem;
   margin-bottom: 2.4rem;
 }

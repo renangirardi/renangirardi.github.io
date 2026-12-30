@@ -18,16 +18,17 @@
   font-size: 3.2rem;
   margin-right: 1.6rem;
 
-  color: #4a90e2;
+  color: var(--color-primary);
 }
 
 .cv__course {
-  font-weight: 600;
+  font-weight: var(--font-weight-heavy);
   font-size: 1.8rem;
   line-height: 2.4rem;
 }
 
 .cv__university {
+  color: var(--color-text-muted);
   font-weight: 400;
   font-size: 1.6rem;
 }

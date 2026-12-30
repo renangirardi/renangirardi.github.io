@@ -133,9 +133,12 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
 28. Home entries, `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
-29. `visual-identity`, `resume-certificates`. Includes reduced motion.
-31. `contact-footer` (script), `visual-identity` (fonts). The content part is
-    done by `content-in-repository`.
+29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
+    sizes and radii in the current pages: each entry that replaces a page. The
+    certificate part: `resume-certificates`. Reduced motion: `steady-pages`.
+31. `contact-footer` (script). The text font is in the site since
+    `visual-identity`; Material Symbols still comes from Google. The content part
+    is done by `content-in-repository`.
 32. `about-gallery`, `contact-footer`, `home-opening`. `content-in-repository`
     removed the services' requests and their error handling.
 33. `content-in-repository` tests the content through the services.
@@ -143,5 +146,5 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 34. `unused-files-cleanup` removed the unused component and images. `home-projects` remains.
 35. 3 unused packages removed by `clean-clone-build`; the whole icon library stays for
     `resume-skills`.
-36. Comments: `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).
+36. Comments: done by `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).
 38. No longer applies: old author addresses were replaced in the history.

@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer.
+> of truth. Updated 2026-12-30 by Artificer (`visual-identity`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.
@@ -15,6 +15,7 @@
 | `src/app/core/utils/page-language/` | Language of an address, address in a language | — |
 | `src/app/core/utils/translated-text/` | Texts in two languages; blank ones | page-language |
 | `src/app/core/utils/list-page-addresses/` | Page files needed; languages missing | page-language |
+| `src/app/core/utils/find-loose-styles/` | Colors and fonts written outside the tokens | — |
 | `src/app/core/content/` | The site content and interface texts | models, translated-text |
 | `src/app/core/services/` | Content, language | content, models, page-language, translated-text |
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
@@ -35,14 +36,17 @@
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
 | `src/testing/` | Test entry point and shared helpers; tests only | models, contact, `src/app/` |
-| `scripts/` | Writes address files | list-page-addresses, page-language, content, `src/app/` |
-| `public/` | Images served as they are | — |
+| `src/styles/` | Design tokens: colors, font, sizes; `tokens.css` is generated | — |
+| `scripts/` | Build, checks | list-page-addresses, find-loose-styles, page-language, `src/` |
+| `public/` | Images and fonts (`assets/fonts/`) served as they are | — |
 
 ## Entry points
 - `src/main.ts` — starts the application
-- `src/index.html` — the only HTML document; loads the web fonts
+- `src/index.html` — the only HTML document; loads the icon font
+- `scripts/write-token-css.mjs` — `npm run tokens`, before start, build and test
+- `scripts/check-loose-styles.mjs` — part of `npm run check-code`
 - `scripts/write-page-files.mjs` — second step of `npm run build`
-- `src/styles.css` — global styles, color variables, grid
+- `src/styles.css` — global styles, links, focus outline, grid
 - `src/app/app.routes.ts` — route table:
   - `/` — `src/app/features/pages/homepage/`
   - `/about` — `src/app/features/pages/about-me/`
@@ -60,4 +64,5 @@
 
 ## External boundaries
 - `src/app/features/pages/contact/` — loads LinkedIn's badge script
-- `src/index.html` — loads fonts and icons from Google Fonts
+- `src/index.html` — loads the Material Symbols icon font from Google Fonts;
+  text fonts are served by the site

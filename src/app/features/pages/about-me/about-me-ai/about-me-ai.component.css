@@ -19,53 +19,6 @@ h2 {
 .midjourney,
 .dall-e,
 .cthulhu {
-  font-weight: bold;
-}
-
-.chatgpt {
-  color: darkblue;
-}
-
-.gemini {
-  color: darkslateblue;
-}
-
-.claude {
-  color: darkcyan;
-}
-
-.github-copilot {
-  color: darkorange;
-}
-
-.windsurf {
-  color: darkviolet;
-}
-
-.stable-diffusion {
-  color: darkred;
-}
-
-.midjourney {
-  color: darkgoldenrod;
-}
-
-.dall-e {
-  color: darkmagenta;
-}
-
-.cthulhu {
-  animation: colorChange 1s infinite alternate;
-}
-
-@keyframes colorChange {
-  0% {
-    color: darkslateblue;
-  }
-  50% {
-    color: green;
-  }
-  100% {
-    color: sienna;
-  }
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-strong);
 }

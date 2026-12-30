@@ -34,6 +34,11 @@ export default defineConfig([
     plugins: { css },
     language: "css/css",
     extends: ["css/recommended"],
+    rules: {
+      // The variables come from the token file, which this rule cannot see;
+      // scripts/check-loose-styles.mjs rejects an unknown one.
+      "css/no-invalid-properties": ["error", { allowUnknownVariables: true }],
+    },
   },
   globalIgnores([
     "dist/*",
@@ -42,5 +47,6 @@ export default defineConfig([
     ".angular/*",
     "karma.conf.js",
     "coverage/*",
+    "src/styles/tokens.css",
   ]),
 ]);

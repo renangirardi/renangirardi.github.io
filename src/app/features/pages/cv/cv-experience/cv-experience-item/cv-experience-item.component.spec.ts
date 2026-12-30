@@ -74,3 +74,18 @@ describe('CvExperienceItemComponent', () => {
     });
   });
 });
+
+describe('CvExperienceItemComponent logo tile', () => {
+  it('stays dark behind the white company logos', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CvExperienceItemComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CvExperienceItemComponent);
+    fixture.detectChanges();
+    const tile = (fixture.nativeElement as HTMLElement).querySelector(
+      '.logo_container',
+    )!;
+
+    expect(getComputedStyle(tile).backgroundColor).toBe('rgb(11, 43, 48)');
+  });
+});

@@ -81,18 +81,21 @@ The first four entries share one branch, in this order, and one pull request whe
   `docs/features/bilingual-texts.md`.
 - **language-alternates** — `planned`. Each page tells search engines about its version in the other
   language (`hreflang`). Comes after the page entries, when the Portuguese texts exist.
-- **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu
-  illustration style and buttons (`app-button`), shared by all pages; replaces the current colors
-  and logo. Known defect: images have no dimensions, so the page shifts as they load.
-  Respects reduced motion, shows tall blocks despite the fade-in, and decides how fonts
-  are hosted.
+- **visual-identity** — `done`. The approved dark look on every current page: colors, font,
+  buttons (`app-button`), focus outline, contrast, logo and favicon. Detail:
+  `docs/features/visual-identity.md`.
+- **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
+  motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
+  screen. Split from `visual-identity`. Too tall today: Résumé certificates at
+  375x667, 2618 px (limit 2223).
 
 ### Planned: every page
 
 - **site-header** — `planned`. New top bar with links to Projects, Résumé, About and the contact
   footer, plus the language button. Replaces the current header and mobile menu.
 - **contact-footer** — `planned`. Footer on every page inviting visitors to message Renan on
-  LinkedIn. Replaces the current footer, and removes the contact page and its LinkedIn badge.
+  LinkedIn, with the approved tentacles drawing. Replaces the current footer, and removes the
+  contact page and its LinkedIn badge.
 
 ### Planned: Home
 

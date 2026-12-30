@@ -61,7 +61,8 @@ npm run test:coverage
 - `npm start`: local development server
 - `npm run build`: production build
 - `npm test`, `npm run test:coverage`: unit tests, with coverage
-- `npm run check-code`: ESLint
+- `npm run check-code`: ESLint, and a check for colors and fonts outside the design tokens
+- `npm run tokens`: writes the design tokens as CSS; start, build and test run it first
 - `npm run typecheck`: TypeScript type check
 - `npm run format:check`: Prettier check (fails today)
 - `npm run audit:deps`: dependency audit

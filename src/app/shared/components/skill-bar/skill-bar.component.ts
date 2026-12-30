@@ -21,9 +21,9 @@ export class SkillBarComponent implements AfterViewInit {
   @Input() color!: number;
 
   colors: Record<number, string> = {
-    0: '#071330',
-    1: '#0C4160',
-    2: '#4A90E2',
+    0: 'var(--color-border-strong)',
+    1: 'var(--color-text-muted)',
+    2: 'var(--color-primary)',
   };
 
   ngAfterViewInit() {

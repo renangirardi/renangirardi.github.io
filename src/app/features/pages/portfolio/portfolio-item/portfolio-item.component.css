@@ -1,3 +1,7 @@
 .portfolio-item__detailed-content-section {
   margin-bottom: 3.2rem;
 }
+
+h4 {
+  color: var(--color-text-muted);
+}

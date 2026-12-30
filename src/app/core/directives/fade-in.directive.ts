@@ -15,7 +15,7 @@ export class FadeInDirective implements OnInit, OnDestroy {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             this.el.nativeElement.classList.add('element');
-            this.observer.unobserve(this.el.nativeElement); // anima só 1 vez
+            this.observer.unobserve(this.el.nativeElement); // animates only once
           }
         });
       },

@@ -1,69 +1,61 @@
-/* Styles */
-
-.primary {
-  background-color: #4a90e2;
-  text-transform: uppercase;
-  box-shadow: 2px 1px 5px #1e1e1e;
-  border: 0;
-  color: #fff;
+/* The host takes the focus too where routerLink applies to it, so it has the
+   shape of the button. */
+:host {
+  display: block;
+  width: fit-content;
+  border-radius: var(--radius-control);
 }
 
-.primary:hover,
-.primary:active,
-.primary:focus {
-  background-color: #0c4160;
+button {
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-lg);
+  border: 2px solid;
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-md);
   cursor: pointer;
 }
 
-.secondary {
-  text-transform: uppercase;
-  border: solid 1px #738fa7;
-  white-space: nowrap;
+/* Styles */
+
+.primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.primary:hover,
+.primary:active {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.secondary,
+.tertiary {
   background-color: transparent;
-  color: #fff;
+  border-color: var(--color-border-strong);
+  color: var(--color-text-strong);
+}
+
+.secondary {
+  white-space: nowrap;
 }
 
 .secondary:hover,
 .secondary:active,
-.secondary:focus {
-  background-color: #738fa7;
-  cursor: pointer;
-}
-
-.tertiary {
-  background-color: #fff;
-  text-transform: uppercase;
-  box-shadow: 2px 1px 5px #888888;
-  border: 0;
-}
-
 .tertiary:hover,
-.tertiary:active,
-.tertiary:focus {
-  color: #fff;
-  background-color: #0c4160;
-  cursor: pointer;
+.tertiary:active {
+  background-color: var(--color-surface-raised);
 }
 
 /* Sizes */
 
 .large {
-  font-size: 2.1rem;
-  font-weight: 900;
-  padding: 2.4rem 5rem 2.4rem;
-  border-radius: 6px;
-}
-
-.medium {
-  font-size: 1.4rem;
-  font-weight: 900;
-  padding: 1.8rem 3.6rem 1.6rem;
-  border-radius: 6px;
+  min-height: calc(var(--size-touch-target) + var(--space-sm));
+  padding: 0 var(--space-xl);
 }
 
 .small {
-  font-size: 1.2rem;
-  font-weight: 900;
-  padding: 1.2rem 2rem 1rem;
-  border-radius: 6px;
+  padding: 0 var(--space-md);
 }

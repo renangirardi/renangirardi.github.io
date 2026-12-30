@@ -13,6 +13,7 @@ import { PortfolioItem } from '../../../core/models/portfolio-item';
 import { NextPageComponent } from '../../components/next-page/next-page.component';
 import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
 import { deferred } from '../../../../testing/deferred';
+import { inNarrowFrame } from '../../../../testing/narrow-frame';
 
 const mockPortfolioItems: PortfolioItem[] = [
   {
@@ -220,5 +221,30 @@ describe('PortfolioComponent when the window is resized', () => {
     await resizeTo(951);
 
     expect(shownDetails()).toBe(0);
+  });
+});
+
+describe('PortfolioComponent project cards on a narrow screen', () => {
+  it('lays the token overlay between the image and the text', async () => {
+    await TestBed.configureTestingModule({
+      imports: [PortfolioComponent],
+      providers: [
+        provideRouter([]),
+        { provide: PortfolioService, useClass: MockPortfolioService },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PortfolioComponent);
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+    const page = fixture.nativeElement as HTMLElement;
+    const card = page.querySelector<HTMLElement>('.portfolio-item__container')!;
+    const frame = inNarrowFrame(page);
+
+    const image = frame.window.getComputedStyle(card).backgroundImage;
+    frame.remove();
+
+    expect(image).toMatch(
+      /^linear-gradient\(rgba\(3, 13, 16, 0\.82\), rgba\(3, 13, 16, 0\.82\)\), url\(.*image1\.jpg/,
+    );
   });
 });
