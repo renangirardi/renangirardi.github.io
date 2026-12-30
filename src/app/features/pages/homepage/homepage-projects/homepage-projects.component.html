@@ -1,0 +1,171 @@
+<section class="projects" [attr.lang]="language.current">
+  <div class="projects__column">
+    <h2 class="projects__heading">{{ language.text(texts.heading) }}</h2>
+
+    <article class="card card--dell">
+      <div class="card__text">
+        <h3 class="card__name">{{ texts.dell.name }}</h3>
+        <p class="paragraph">{{ language.text(texts.dell.paragraph) }}</p>
+        <ul class="tags">
+          @for (tag of texts.dell.tags; track tag) {
+            <li class="tags__item">{{ tag }}</li>
+          }
+        </ul>
+      </div>
+      <div
+        class="versions"
+        role="img"
+        [attr.aria-label]="language.text(texts.dell.versions)"
+      >
+        @for (version of ["A", "B"]; track version) {
+          <div class="version" aria-hidden="true">
+            <strong class="version__letter">{{ version }}</strong>
+            <div class="version__page">
+              <div class="version__image"></div>
+              <div class="version__title"></div>
+              <div class="version__line"></div>
+              <div class="version__line version__line--short"></div>
+              <div class="version__button"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <!-- The text comes first, so its heading is read before the agents. -->
+    <article class="card card--guildhall">
+      <div class="card__text">
+        <h3 class="card__name">{{ texts.guildhall.name }}</h3>
+        @for (paragraph of texts.guildhall.paragraphs; track paragraph.en) {
+          <p class="paragraph">{{ language.text(paragraph) }}</p>
+        }
+        <ul class="tags">
+          @for (tag of texts.guildhall.tags; track tag) {
+            <li class="tags__item">{{ tag }}</li>
+          }
+        </ul>
+        <a
+          class="link"
+          [href]="texts.guildhall.code"
+          [attr.aria-label]="
+            language.text(texts.guildhall.link) + ': ' + texts.guildhall.name
+          "
+          >{{ language.text(texts.guildhall.link) }}</a
+        >
+      </div>
+      <ol class="agents">
+        @for (agent of texts.guildhall.agents; track agent.name) {
+          <li class="agent">
+            <span class="agent__who">
+              <strong class="agent__name">{{ agent.name }}</strong>
+              <span class="agent__role">{{ language.text(agent.role) }}</span>
+            </span>
+            <span class="agent__state">
+              <svg
+                class="agent__check"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="10" />
+                <path d="M5.5 10.5l3 3 6-7" />
+              </svg>
+              {{ language.text(texts.guildhall.approved) }}
+            </span>
+          </li>
+        }
+      </ol>
+    </article>
+
+    <article class="card card--storva">
+      <div class="card__text">
+        <h3 class="card__name">{{ texts.storva.name }}</h3>
+        <p class="paragraph">{{ language.text(texts.storva.paragraph) }}</p>
+        <ul class="tags">
+          @for (tag of texts.storva.tags; track tag) {
+            <li class="tags__item">{{ tag }}</li>
+          }
+        </ul>
+        <a
+          class="link"
+          [href]="texts.storva.code"
+          [attr.aria-label]="
+            language.text(texts.storva.link) + ': ' + texts.storva.name
+          "
+          >{{ language.text(texts.storva.link) }}</a
+        >
+      </div>
+      <div class="window">
+        <div class="phone">
+          <img
+            class="phone__screen"
+            src="assets/images/homepage/storva-workout.png"
+            [alt]="language.text(texts.storva.screen)"
+            width="780"
+            height="1600"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </article>
+
+    <div class="small-cards">
+      <article class="small-card">
+        <div class="picture picture--pantry">
+          <div class="phone">
+            <img
+              class="phone__screen"
+              src="assets/images/homepage/pantry-planner-shopping.png"
+              [alt]="language.text(texts.pantryPlanner.shopping)"
+              width="408"
+              height="836"
+              loading="lazy"
+            />
+          </div>
+          <div class="phone">
+            <img
+              class="phone__screen"
+              src="assets/images/homepage/pantry-planner-list.png"
+              [alt]="language.text(texts.pantryPlanner.list)"
+              width="408"
+              height="836"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <h3 class="small-card__name">{{ texts.pantryPlanner.name }}</h3>
+        <p class="paragraph">
+          {{ language.text(texts.pantryPlanner.paragraph) }}
+        </p>
+        <a
+          class="link"
+          [routerLink]="language.address(texts.pantryPlanner.page)"
+          [attr.aria-label]="
+            language.text(texts.pantryPlanner.link) +
+            ': ' +
+            texts.pantryPlanner.name
+          "
+          >{{ language.text(texts.pantryPlanner.link) }}</a
+        >
+      </article>
+
+      <article class="small-card">
+        <div class="picture">
+          <img
+            class="picture__cover"
+            src="assets/images/homepage/portfolio-sticker-story.png"
+            [alt]="language.text(texts.stickerStory.screens)"
+            width="500"
+            height="500"
+            loading="lazy"
+          />
+        </div>
+        <h3 class="small-card__name">{{ texts.stickerStory.name }}</h3>
+        <p class="paragraph">
+          {{ language.text(texts.stickerStory.paragraph) }}
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

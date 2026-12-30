@@ -1,0 +1,111 @@
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. Headings keep the site's color. */
+.projects {
+  --card-inside: clamp(28px, 4.4vw, 60px);
+  padding: 96px max(5vw, 20px);
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+.projects__column {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.projects__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+}
+
+@supports (text-wrap: balance) {
+  .projects__heading {
+    text-wrap: balance;
+  }
+}
+
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 36px 56px;
+  padding: var(--card-inside);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.card--dell {
+  background: var(--color-surface);
+}
+
+/* Reversed, so the agents show left of the text that comes before them in the
+   code, and below it once they no longer fit beside it. */
+.card--guildhall {
+  flex-direction: row-reverse;
+  background: var(--color-surface-raised);
+  color: var(--color-text-strong);
+}
+
+.card--storva {
+  background: var(--color-surface-warm);
+}
+
+.card__text {
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.card__name {
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.08;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.015em;
+}
+
+.paragraph {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@supports (text-wrap: pretty) {
+  .paragraph {
+    text-wrap: pretty;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tags__item {
+  padding: 5px 12px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.card--storva .tags__item {
+  border-color: var(--color-border-warm);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 17px;
+  font-weight: var(--font-weight-bold);
+  text-underline-offset: 4px;
+}

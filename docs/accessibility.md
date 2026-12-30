@@ -20,8 +20,8 @@ Built site, checked by a script and by screenshots, 2026-12-30
   scroll; the focus outline shows whole at every Tab stop.
 - States looked at in screenshots: open mobile menu, enlarged gallery image,
   project card hover.
-- Not checked: LinkedIn's badge (not loaded there), the open list of the
-  certificate order, and the Home section that is switched off.
+- Not checked: LinkedIn's badge (not loaded there) and the open list of the
+  certificate order.
 
 Opening of Home, built site, checked by a script, 2026-12-30 (`home-opening`),
 on `/` and `/pt` at 1280x800, 375x667, 320x568 and 1920x1080, against the
@@ -29,6 +29,12 @@ lightest pixel behind each text, illustration included: the lowest ratios were
 5.25:1 for the name, 6.17:1 for the title, 8.67:1 for the paragraph and 11.02:1
 for the button label. No horizontal scroll, one Tab stop on the button, and
 its focus outline shows whole.
+
+Projects section of Home, built site, checked by a script and by screenshots,
+2026-12-30 (`home-projects`), on `/` and `/pt` at 1280x800, 768x1024, 375x667
+and 320x568: the lowest text ratios were 14.72:1 for large text and 9.66:1 for
+the rest. No text is cut or overlaps, no horizontal scroll, three Tab stops on
+the three links, and each focus outline shows whole.
 
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus

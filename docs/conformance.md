@@ -97,7 +97,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     `clean-clone-build` is done and build and tests can show nothing broke. It
     still needs the developer's explicit yes then.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 293.
+    file is over 300 lines today; the largest is `src/styles.css`, at 291.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in
@@ -143,7 +143,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     removed the services' requests and their error handling.
 33. `content-in-repository` tests the content through the services.
     `test-suite-repair` took the tests off the network.
-34. `unused-files-cleanup` removed the unused component and images. `home-projects` remains.
+34. Done by `unused-files-cleanup` and `home-projects`, which removed the switched-off section.
 35. 3 unused packages removed by `clean-clone-build`; the whole icon library stays for
     `resume-skills`.
 36. Comments: done by `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).

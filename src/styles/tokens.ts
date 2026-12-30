@@ -18,6 +18,11 @@ export const colors = {
   border: '#14363b',
   borderStrong: '#4f8a86',
   borderControl: '#3f8f8a',
+  // Drawings, list lines and the edges of pictures of a phone or a tag: no text
+  // is drawn in or on these three.
+  decoration: '#276665',
+  borderWarm: '#8a7a4a',
+  deviceEdge: '#59696b',
   // Company logos keep their tiles: white logos need the dark one.
   logoTileDark: '#0b2b30',
   logoTileLight: '#ffffff',

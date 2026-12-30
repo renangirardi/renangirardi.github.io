@@ -82,7 +82,8 @@ A public website, with no login, whose content is maintained only by Renan:
   clean clone installs, builds and passes its tests.
 - `docs/conformance.md`, "Before", records how install, build and tests failed at adoption. Read in
   the code, not confirmed by a run:
-  - `homepage.component.html` line 7 has a value with no attribute name.
+  - `homepage.component.html` line 7 has a value with no attribute name. Fixed by `home-projects`
+    (2026-12-30).
   - `app.routes.ts` has no route for unknown addresses, and an unknown project address leaves the
     project page without data.
 - `README.md` needs an update with the new site.

@@ -7,7 +7,7 @@ replaces a half-built section with sample content that was never switched on.
 
 ## Scope
 **Texts.** English is the design's. The Portuguese paragraphs are cut from the approved, longer
-ones; **they, and every Portuguese text below, await the developer's approval at this Checkpoint.**
+ones. The developer approved every Portuguese text below on 2026-12-30.
 
 | Part | English | Portuguese |
 |---|---|---|
@@ -57,8 +57,9 @@ Loremaster, Artificer, Sentinel, Warden, Quartermaster, Scribe:
 > Um app web que transforma as tarefas das crianças em jogo. Meu projeto final da faculdade, feito
 > sozinho com Angular e Node.js.
 
-"e-commerce" has a plain hyphen, as in `site-texts.md`: the design's non-breaking one (U+2011) is
-not in the site's font files. Names and tags are the same in both languages.
+"e-commerce" uses the design's non-breaking hyphen (U+2011). A plain one, first asked for here, split
+the word at the end of a line. The font files lack U+2011, so the browser draws it with another font.
+Names and tags are the same in both languages.
 
 **Images**, in `public/assets/images/homepage/`; the first three are copied unchanged from the
 project's shared files (`storva-session.png`, `pp-shop.png`, `pp-list.png`):
@@ -191,7 +192,7 @@ fails, stop and report; do not edit it.
 
 ## Open questions / assumptions
 
-### To confirm at this Checkpoint
+### Confirmed by the developer (2026-12-30)
 - **The Portuguese texts** above, alternative texts included.
 - **"See project" / "Ver projeto"** instead of "Read the case", until that page is a case.
 - **"See projects" in the opening stays leading to `/projects`**, not to this section. Set aside:
