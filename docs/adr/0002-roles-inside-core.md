@@ -16,6 +16,9 @@ but would change many imports without changing what the site does.
 Keep `src/app/core/` as it is, and give each sub-folder one role:
 - `utils/` is the pure logic (the Guilds' `/lib`), with its types in
   `models/`. It imports nothing from Angular or from the UI.
+- `content/` is the site's content: fixed data, typed by `models/`, with no
+  logic. `services/` reads it. Added by `content-in-repository`,
+  2026-12-30.
 - `services/` is data access. A rule or calculation on the data goes to
   `utils/`.
 - `directives/` is UI.

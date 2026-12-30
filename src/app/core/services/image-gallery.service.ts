@@ -1,17 +1,13 @@
 import { Injectable } from '@angular/core';
 
+import { GALLERY_IMAGES } from '../content/gallery-images';
 import { ImageGalleryItem } from '../models/image-gallery-item';
-import { Gists } from '../utils/gists/gists';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ImageGalleryService {
-  imagesUrl = Gists.IMAGES_URL;
-
   async getAboutMeImages(): Promise<ImageGalleryItem[]> {
-    const response = await fetch(this.imagesUrl);
-    const data = await response.json();
-    return data;
+    return structuredClone(GALLERY_IMAGES);
   }
 }

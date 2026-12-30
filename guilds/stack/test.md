@@ -12,8 +12,6 @@
 - Coverage: `npm run test:coverage --` with the same options.
 - One file: add `--include=<path of the spec>`. Every spec is still
   type-checked.
-- A clean clone cannot run the suite: the Gists module is missing
-  (`content-in-repository`). It runs with a local placeholder.
 - Expected-failure marker (`it.fails` in the Guilds): **none**. Jasmine's
   `xit` and `pending()` skip a test instead of checking that it still
   fails, so they do not replace it and are not used for known defects.
@@ -40,8 +38,8 @@
 - There are no import aliases to resolve.
 - Tests run in random order (`random: true`). To replay a run, set `seed` in
   `karma.conf.js` to the number it printed.
-- Rule: a test never reaches the network. Fake requests (`fakeFetch`, or a
-  fake service) and stop scripts from other hosts from being added. The
+- Rule: a test never reaches the network. Fake a service to decide the data
+  or when it arrives, and stop scripts from other hosts from being added. The
   guard fails a test on an unfaked `fetch` or a foreign script, even when the
   code catches the error. It does not watch XMLHttpRequest, images, styles,
   fonts, iframes, WebSocket or `sendBeacon`, a few rare ways of adding a script
@@ -58,9 +56,8 @@
 
 ## Layers
 - **Pure logic** (`src/app/core/utils/`): plain Jasmine, without `TestBed`.
-- **Services** (`src/app/core/services/`): `TestBed`, with a fake `fetch`,
-  including the failure case. Set the service's address in the spec when the
-  fake depends on it; no test depends on the Gists module's values.
+- **Services** (`src/app/core/services/`): `TestBed`, with the real content
+  and no fake.
 - **UI** (`src/app/shared/`, `src/app/features/`, `src/app/core/directives/`):
   `TestBed`; act on the rendered page and check what it shows.
   - A component needs a test when its template has an event binding
@@ -71,4 +68,4 @@
     Angular writes them only with `provideNgReflectAttributes()`. No test does.
   - To check that data shows when it arrives, use `autoDetectChanges()` and
     a promise the test resolves (`deferred`), with no `detectChanges()` after.
-- Tests sit next to the file they test, as `<name>.spec.ts`. All 39 do.
+- Tests sit next to the file they test, as `<name>.spec.ts`. All do.

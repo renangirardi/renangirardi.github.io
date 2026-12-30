@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 
 import { HomepageCvComponent } from './homepage-cv.component';
-import { fakeFetch } from '../../../../../testing/fake-fetch';
 import { Education } from '../../../../core/models/education';
 import { Experience } from '../../../../core/models/experience';
 import { EducationService } from '../../../../core/services/education.service';
@@ -14,8 +13,6 @@ describe('HomepageCvComponent', () => {
   let fixture: ComponentFixture<HomepageCvComponent>;
 
   beforeEach(async () => {
-    fakeFetch([]);
-
     await TestBed.configureTestingModule({
       imports: [HomepageCvComponent, RouterModule.forRoot([])],
     }).compileComponents();

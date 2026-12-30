@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-29 by Loremaster.
+> of truth. Updated 2026-12-30 by Artificer.
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.
@@ -12,7 +12,8 @@
 | `src/app/core/models/` | Types of the site content | — |
 | `src/app/core/utils/calculate-age/` | Age in years from a date | — |
 | `src/app/core/utils/simple-icons-slugs/` | Technology name to icon id | — |
-| `src/app/core/services/` | Fetches the site content | models, gists (not in git, see below) |
+| `src/app/core/content/` | The site content | models |
+| `src/app/core/services/` | Hands out copies of the site content | content, models |
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
 | `src/app/shared/components/button/` | Button that navigates to a route | — |
 | `src/app/shared/components/footer/` | Footer of every page | — |
@@ -47,9 +48,5 @@
   - `/contact` — `src/app/features/pages/contact/`
 
 ## External boundaries
-- `src/app/core/services/` — reads the site content from GitHub Gists, in
-  the visitor's browser
-- `src/app/core/utils/gists/` — addresses of those Gists; ignored by git
-  and missing from a clean clone, so the project does not compile
 - `src/app/features/pages/contact/` — loads LinkedIn's badge script
 - `src/index.html` — loads fonts and icons from Google Fonts

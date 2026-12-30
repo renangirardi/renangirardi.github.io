@@ -7,16 +7,12 @@ import { InnerBannerComponent } from '../../components/inner-banner/inner-banner
 import { AboutMeContentComponent } from './about-me-content/about-me-content.component';
 import { AboutMeAiComponent } from './about-me-ai/about-me-ai.component';
 import { NextPageComponent } from '../../components/next-page/next-page.component';
-import { fakeFetch } from '../../../../testing/fake-fetch';
-import { fakeImages } from '../../../../testing/fake-images';
 
 describe('AboutMeComponent', () => {
   let component: AboutMeComponent;
   let fixture: ComponentFixture<AboutMeComponent>;
 
   beforeEach(async () => {
-    fakeFetch(fakeImages(12));
-
     await TestBed.configureTestingModule({
       imports: [
         AboutMeComponent,

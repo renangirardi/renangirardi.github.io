@@ -4,15 +4,12 @@ import { RouterModule } from '@angular/router';
 
 import { CvComponent } from './cv.component';
 import { NextPageComponent } from '../../components/next-page/next-page.component';
-import { fakeFetch } from '../../../../testing/fake-fetch';
 
 describe('CvComponent', () => {
   let component: CvComponent;
   let fixture: ComponentFixture<CvComponent>;
 
   beforeEach(async () => {
-    fakeFetch([]);
-
     await TestBed.configureTestingModule({
       imports: [CvComponent, RouterModule.forRoot([])],
     }).compileComponents();

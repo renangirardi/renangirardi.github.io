@@ -15,9 +15,8 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 - Angular 22 (`@angular/*` `^22.3.4`), with standalone components and
   `zone.js` `~0.15`.
 - Build tools: `@angular/cli` and `@angular/build` 22 (`^22.3.2`), with
-  TypeScript `~6.0` (they accept `>=6.0 <6.1`). `npm ci` needs no flags. A
-  clean clone still does not compile: the Gists module is not in the
-  repository.
+  TypeScript `~6.0` (they accept `>=6.0 <6.1`). `npm ci` needs no flags, and
+  a clean clone compiles.
 - Change detection: Angular 22's defaults, no `zone.js` and OnPush, are not
   used. `app.config.ts` calls `provideZoneChangeDetection`, and every
   component the site uses declares `ChangeDetectionStrategy.Eager`. A new
@@ -31,8 +30,8 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 
 ### Type check
 - `npm run typecheck` runs `tsc --noEmit` on `tsconfig.app.json` and then
-  on `tsconfig.spec.json`. With the local Gists module both pass. The second
-  config runs only once the first passes.
+  on `tsconfig.spec.json`. Both pass. The second config runs only once the
+  first passes.
 - `tsc` does not read Angular templates. Only `npm run build` checks them,
   so a green `tsc` alone does not mean the types are right.
 
@@ -41,6 +40,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 |---|---|
 | `/lib` (pure logic) | `src/app/core/utils/`; its types: `src/app/core/models/` |
 | Data access | `src/app/core/services/` |
+| Site content | `src/app/core/content/` |
 | `/components` | `src/app/shared/components/`, `src/app/features/components/` |
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
 | UI behavior | `src/app/core/directives/` |
@@ -94,9 +94,8 @@ Angular's own convention replaces the Guild's file-name rule:
 Everything else follows the Code Style Guild.
 
 ## Persistence
-No database, no migrations, no backup. Site content is read from GitHub
-Gists today and moves into the repository with `content-in-repository`.
-See `docs/architecture.md`, "Persistence".
+No database, no migrations, no backup. Site content is TypeScript files in
+`src/app/core/content/`. See `docs/architecture.md`, "Persistence".
 
 ## Security defaults
 - The whole application reaches the visitor's device: every value in
@@ -106,9 +105,9 @@ See `docs/architecture.md`, "Persistence".
   variable name is exposed. The project must never need a secret.
 - Angular escapes what templates show. `innerHTML` and the
   `bypassSecurityTrust...` functions are not used; keep it so.
-- Content fetched from outside is not validated today. Zod, the Guild's
-  default, is not a dependency of this project (it is in the lock file only
-  through another package).
+- No content is fetched: it is in the repository, and the build checks it
+  against its models. Zod, the Guild's default, is not a dependency of this
+  project (it is in the lock file only through another package).
 - `.gitignore` ignores `.env*` except `.env.example`.
 - Dependencies: `npm run audit:deps` (fails on `high` or `critical`), and
   Dependabot in `.github/dependabot.yml`.

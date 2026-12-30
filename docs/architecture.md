@@ -28,34 +28,32 @@ the Architecture Guild default, accepted with the host's limits in
 **The framework and the build tools are on the same major version, 22**, so
 `npm ci` needs no flags. At adoption the build tools were on 21, the
 framework on 19 and nothing installed (`docs/conformance.md`, "Before").
-`clean-clone-build` moved both to 22. A clean clone still does not compile
-(see "Persistence").
+`clean-clone-build` moved both to 22.
 
 ## Persistence
 **No database, and none is needed**: the site stores nothing about its
 visitors. It reads content only.
 
 - Experience, education, certificates, projects and gallery images are
-  JSON documents in GitHub Gists, fetched in the browser on each visit.
-  Reason not recorded.
-- The module with their addresses is ignored by git, so a clean clone does
-  not compile. Reason not recorded.
-- The response is used as if it had the expected type; nothing checks its
-  shape or its HTTP status. Three of the four services return an empty list
-  when the request itself fails, but they return `response.json()` without
-  `await`, so a response that cannot be read is not caught. The gallery
-  service has no error handling.
-- The Brief moves this content into the repository. Backlog:
-  `content-in-repository`. After that, git is the only store.
+  five TypeScript files in `src/app/core/content/`, each typed with its
+  model, so the build checks every entry. Git is the only store.
+- They are built into the application: the site makes no request for its
+  content, and a content change needs a new deploy.
+- The services in `src/app/core/services/` read these files and keep
+  returning promises. Each call returns a new deep copy, so a consumer may
+  change what it receives.
+- Until `content-in-repository`, the content was in GitHub Gists, fetched in
+  the visitor's browser.
 
 ## Modules
 Three layers, as the README describes them:
 
-- `src/app/core/` — content types, content services, small functions, and
-  the fade-in directive. Imports nothing from the other two.
+- `src/app/core/` — content types, the site content, content services,
+  small functions, and the fade-in directive. Imports nothing from the other
+  two.
 - `src/app/shared/` — visual components without a page of their own.
-  Imports from `core/`. The image gallery fetches its own data, so it is
-  not a purely visual component.
+  Imports from `core/`. The image gallery asks a service for its own
+  data, so it is not a purely visual component.
 - `src/app/features/` — the pages, and blocks used by several pages.
   Imports from `core/` and `shared/`. No page imports another page.
 
@@ -74,8 +72,8 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   the site uses declares `ChangeDetectionStrategy.Eager`. A new component
   needs it too, or data that arrives later may not show.
 - Pages are loaded together: no route is lazy-loaded. Reason not recorded.
-- Each component fetches its content when it is created, with no cache.
-  Changing the certificate order fetches the certificates again.
+- Each component asks a service for its content when it is created, with no
+  cache. Changing the certificate order asks for the certificates again.
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
 - `inner-wip-content`, in `src/app/features/components/`, is used only by
@@ -120,13 +118,13 @@ detailed. They name the decision to take, not the answer.
    templates and routes, `<html lang="en">` is fixed, and some links are
    absolute (`/cv`). The language mechanism affects the addresses, the build
    and the content format, so it should be settled before the page entries.
-4. **Content format** — `content-in-repository`. The types hold one
-   language, and dates are free text (`year: string`). A format chosen only
-   to move the data would be changed again by `bilingual-site`,
-   `project-page` and `resume-pdf`. Read those three before choosing it.
-5. **Reading content without a request** — `content-in-repository`. Every
-   consumer waits for a request today. Whether the services stay, and
-   whether they stay asynchronous, changes all pages and their tests.
+4. **Content format** — `bilingual-site`, `project-page`, `resume-pdf`.
+   The types hold one language, and dates are free text (`year: string`).
+   These entries may change the format, and the content files with it.
+5. **Content read through asynchronous services** — every entry that adds a
+   page. The content is already in the application, but each consumer still
+   waits for a promise. Making the services synchronous changes all pages
+   and their tests.
 6. **Project fields** — `project-page`, `project-code-links`, `dell-page`.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.
@@ -135,8 +133,8 @@ detailed. They name the decision to take, not the answer.
    page. The four old page addresses and the old project addresses
    (`/portfolio/portfolio-item/...`) must lead to the new pages. The host
    has no redirects, so they need static files or a rule in the
-   application. The old project names are in the Gists, not in this
-   repository: record them when `content-in-repository` moves the data.
+   application. The old project names are `personal-website` and
+   `pantry-planner-mobile` (`src/app/core/content/portfolio.ts`).
 8. **Résumé PDF** — `resume-pdf`. Nothing in the project generates a PDF.
    The PDF and the page need the same content source, or they will differ.
 9. **Design tokens** — `visual-identity`. Colors are CSS variables plus

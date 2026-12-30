@@ -11,7 +11,6 @@ import { Experience } from './core/models/experience';
 import { ExperienceService } from './core/services/experience.service';
 import { deferred } from '../testing/deferred';
 
-const JOBS_URL = 'https://example.invalid/jobs';
 const JOB: Experience = {
   icon: 'work',
   job: 'Invented Lighthouse Keeper',
@@ -22,10 +21,6 @@ const JOB: Experience = {
   skills: [],
   logo: 'fiap.png',
 };
-
-function answer(data: unknown): Response {
-  return { json: () => Promise.resolve(data) } as Response;
-}
 
 // Waits for the condition, and gives up so that the assertion can report.
 async function waitFor(condition: () => boolean): Promise<void> {
@@ -49,14 +44,12 @@ describe('appConfig', () => {
   });
 
   it('shows data that arrives after the page has settled', async () => {
-    const jobs = deferred<Response>();
-    const fetchSpy = spyOn(window, 'fetch').and.callFake((address) =>
-      address === JOBS_URL ? jobs.promise : Promise.resolve(answer([])),
-    );
+    const jobs = deferred<Experience[]>();
+    const getJobs = jasmine
+      .createSpy('getExperienceItems')
+      .and.returnValue(jobs.promise);
     const location = new SpyLocation();
     location.setInitialPath('/cv');
-    const experience = new ExperienceService();
-    experience.experienceUrl = JOBS_URL;
 
     application = await bootstrapApplication(
       AppComponent,
@@ -64,16 +57,19 @@ describe('appConfig', () => {
         providers: [
           { provide: Location, useValue: location },
           { provide: LocationStrategy, useClass: MockLocationStrategy },
-          { provide: ExperienceService, useValue: experience },
+          {
+            provide: ExperienceService,
+            useValue: { getExperienceItems: getJobs },
+          },
         ],
       }),
     );
-    await waitFor(() => fetchSpy.calls.allArgs().flat().includes(JOBS_URL));
+    await waitFor(() => getJobs.calls.any());
     await application.whenStable();
     expect(host.querySelector('app-cv')).not.toBeNull();
     expect(host.textContent).not.toContain(JOB.job);
 
-    jobs.resolve(answer([JOB]));
+    jobs.resolve([JOB]);
     await waitFor(() => !!host.textContent?.includes(JOB.job));
 
     expect(host.textContent)

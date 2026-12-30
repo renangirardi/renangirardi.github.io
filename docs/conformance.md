@@ -28,7 +28,7 @@ Measured at commit fa5991d, in a temporary copy, with Node 26.15.1:
 | 5 | Architecture, "Separation of concerns" | no tool | Loremaster | tooling |
 | 6 | Architecture, "Separation of concerns" | 4 components | Loremaster | backlog |
 | 7 | Architecture, "Folder structure" | `src/app/core/` | Loremaster | accept |
-| 8 | Data, "Default database" | content in Gists | Loremaster | backlog |
+| 8 | Data, "Default database" | site content | Loremaster | backlog |
 | 9 | Ops/Infra, "Environment strategy" | GitHub Pages | Loremaster | accept |
 | 10 | Monitoring, 3 rules (note 10) | GitHub Pages | Loremaster | accept |
 | 11 | Ops/Infra, "Deploy platform" | `npm run deploy` | Loremaster | tooling |
@@ -66,16 +66,13 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 ### Notes
 1. The Brief keeps Angular and GitHub Pages as a constraint, with no
    technical reason recorded. ADR 0001.
-2. The services in `src/app/core/services/` import the Gists module, which
-   is not in the repository (the 4 errors in "Before"). Covered by
-   `content-in-repository`. `test-suite-repair` repaired the two specs that
-   did not compile.
+2. Done by `content-in-repository`: no service imports the Gists module, and
+   the type check passes on a clean clone. `test-suite-repair` had repaired
+   the two specs that did not compile.
    Type errors never go into the violation baseline.
-3. There is no type-check script. Adding one needs no new package. It fails
-   on a clean clone until row 2 is done.
-   Artificer added `npm run typecheck`, as decided in row 3.
-4. The type check runs nowhere automatically. A CI job can only pass after
-   `content-in-repository`, so it comes after it.
+3. Artificer added `npm run typecheck`, as decided in row 3.
+4. The type check runs nowhere automatically. Nothing now stops a CI job
+   from passing.
 5. No tool checks that pure logic does not import from the UI, or that
    there are no circular imports. Reading the imports found no violation.
    A tool would be a new package. `clean-clone-build`, which it waited for, is done.
@@ -87,9 +84,8 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 7. `src/app/core/` holds pure logic, Angular services and a UI directive
    together. The profile gives each sub-folder its role, so no file needs to
    move (`guilds/stack/build.md`, "Folders"). ADR 0002.
-8. The site's content is kept in GitHub Gists, outside the repository, with
-   no recorded reason. Covered by `content-in-repository`. No database is
-   needed before or after it.
+8. Done by `content-in-repository`: the content is in
+   `src/app/core/content/`. No database is needed.
 9. No preview for each pull request and no staged production. ADR 0001.
 10. "Logging", "Metrics" and "Healthcheck": no runtime logs, no metrics and
     no `/api/health`, because the host runs no code. ADR 0001.
@@ -117,14 +113,14 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     floor comes later, with CI.
 19. Tests ran in a fixed order (`random: false`), which can hide shared
     state. `test-suite-repair` set `random: true` in `karma.conf.js`.
-20. Type check, tests and build cannot pass on a clean clone yet. Install,
-    lint, the markdown size check, a secret scan and the commit and branch
-    checks could run in CI today.
+20. Since `content-in-repository`, type check, tests and build pass on a
+    clean clone, so CI could run them with install, lint, the markdown size
+    check, a secret scan and the commit and branch checks.
     Proposed: one CI pull request, with row 4.
 21. A `commit-msg` hook would work today with no package. It needs a git
     setting on each clone, and rejects commit messages that are not
     Conventional Commits. A `pre-push` hook that runs the tests would pass
-    only where the local Gists module exists (`test-suite-repair`).
+    on a clean clone.
 22. Commits up to and including this adoption mostly do not follow
     the format. History is not rewritten for that; new commits follow it.
 23. `gitleaks` is not installed and there is no CI job. A text search of the
@@ -132,16 +128,19 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     Warden's pattern search of the git history found none either.
 24. Branch protection on `main` is a repository setting, set by the
     developer by hand once there is a CI job to require. Not checked.
-25. The content fetched from the Gists is used without checking its shape or
-    the HTTP status. Covered by `content-in-repository`.
+25. Done by `content-in-repository`: no content is fetched, and the build
+    checks each entry against its model.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
 28. Home entries, `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
 29. `visual-identity`, `resume-certificates`. Includes reduced motion.
-31. `contact-footer` (script), `content-in-repository`, `visual-identity` (fonts).
-32. `content-in-repository`, `about-gallery`, `contact-footer`, `home-opening`.
-33. `content-in-repository`. `test-suite-repair` took the tests off the network.
-34. `home-projects`, `content-in-repository` (unused component and images).
+31. `contact-footer` (script), `visual-identity` (fonts). The content part is
+    done by `content-in-repository`.
+32. `about-gallery`, `contact-footer`, `home-opening`. `content-in-repository`
+    removed the services' requests and their error handling.
+33. `content-in-repository` tests the content through the services.
+    `test-suite-repair` took the tests off the network.
+34. `home-projects`, `unused-files-cleanup` (unused component and images).
 35. 3 unused packages removed by `clean-clone-build`; the whole icon library stays for
     `resume-skills`.
 36. Comments: `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).
