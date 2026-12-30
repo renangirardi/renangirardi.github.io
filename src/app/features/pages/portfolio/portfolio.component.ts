@@ -6,6 +6,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
+import { LanguageService } from '../../../core/services/language.service';
 import { PortfolioService } from '../../../core/services/portfolio.service';
 
 import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
@@ -33,6 +34,7 @@ export class PortfolioComponent {
   constructor(
     private portfolioService: PortfolioService,
     private router: Router,
+    private language: LanguageService,
   ) {}
 
   ngOnInit() {
@@ -43,7 +45,8 @@ export class PortfolioComponent {
   }
 
   navigateToPortfolioItem(item: PortfolioItem) {
-    this.router.navigate(['projects', item.route]);
+    const projects = this.language.address('/projects');
+    this.router.navigate([projects, item.route]);
   }
 
   @HostListener('window:resize')

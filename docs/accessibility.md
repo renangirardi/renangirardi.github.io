@@ -6,8 +6,8 @@ code: `guilds/stack/ui.md`.
 
 ## Automated audits
 None run yet. No route is audited: `/`, `/about`, `/resume`, `/projects`,
-the project pages under `/projects/` and `/contact`. The old addresses only
-forward to these.
+the project pages under `/projects/` and `/contact`, nor the same pages under
+`/pt`. The old addresses only forward to the English ones.
 
 ## Screen-reader and keyboard checks
 None done yet.

@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { FadeInDirective } from '../../../../core/directives/fade-in.directive';
 
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { LanguageService } from '../../../../core/services/language.service';
 
 @Component({
   selector: 'app-homepage-about',
@@ -13,5 +14,5 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
   styleUrl: './homepage-about.component.css'
 })
 export class HomepageAboutComponent {
-
+  protected readonly language = inject(LanguageService);
 }

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
@@ -10,6 +10,7 @@ import { FadeInDirective } from '../../../../core/directives/fade-in.directive';
 
 import { HomepageCvItemComponent } from './homepage-cv-item/homepage-cv-item.component';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { LanguageService } from '../../../../core/services/language.service';
 
 @Component({
   selector: 'app-homepage-cv',
@@ -25,6 +26,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
   styleUrl: './homepage-cv.component.css',
 })
 export class HomepageCvComponent {
+  protected readonly language = inject(LanguageService);
   educationItems!: Education[];
   experienceItems!: Experience[];
 

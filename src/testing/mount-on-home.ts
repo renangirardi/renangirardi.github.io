@@ -8,16 +8,17 @@ class OtherPage {}
 
 // Opens a section of Home as the page at "/", where the site shows it, so that
 // its links resolve as they do there. Every other address opens an empty page.
-export async function mountOnHome(section: Type<unknown>) {
+// `home` is the Home of either language.
+export async function mountOnHome(section: Type<unknown>, home = '/') {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([
-        { path: '', component: section },
+        { path: home.slice(1), component: section },
         { path: '**', component: OtherPage },
       ]),
     ],
   });
-  const harness = await RouterTestingHarness.create('/');
+  const harness = await RouterTestingHarness.create(home);
   const page = harness.routeNativeElement!;
 
   return {

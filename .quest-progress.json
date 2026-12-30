@@ -124,6 +124,24 @@
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
       }
+    },
+    {
+      "slug": "portuguese-addresses",
+      "brief": "docs/features/portuguese-addresses.md",
+      "status": "done",
+      "note": "Split from bilingual-site; the developer approved the split and the same address words under /pt on 2026-12-30. The other slices are bilingual-texts and language-alternates. Every link and address test this change touches already existed, so no characterization step was needed. Sentinel found languageOfAddress reading \"?pt\" as Portuguese; on 2026-12-30 the developer had it fixed by Artificer and reviewed right after, with no Checkpoint between them. Warden: 4 non-blocking findings; on 2026-12-30 the developer had them fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only. The re-review was clean, which is what the developer had set as the condition to close the feature.",
+      "forgedAt": "2026-12-30T10:26:54Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T10:05:02Z",
+        "passing": 226,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
     }
   ],
   "deploys": []

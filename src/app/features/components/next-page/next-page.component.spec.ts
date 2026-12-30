@@ -45,7 +45,7 @@ describe('NextPageComponent', () => {
     expect(buttonInstance.text).toBe('Go!');
     expect(buttonInstance.style).toBe('tertiary');
     expect(buttonInstance.size).toBe('medium');
-    expect(buttonInstance.routerLink).toEqual(['/', 'about']);
+    expect(buttonInstance.routerLink).toBe('/about');
   });
 
   it('should have correct column classes', () => {
@@ -67,6 +67,6 @@ describe('NextPageComponent', () => {
     const buttonDebug = fixture.debugElement.query(By.css('app-button'));
     const buttonInstance = buttonDebug.componentInstance;
     expect(buttonInstance.text).toBe('Next!');
-    expect(buttonInstance.routerLink).toEqual(['/', 'portfolio']);
+    expect(buttonInstance.routerLink).toBe('/portfolio');
   });
 });

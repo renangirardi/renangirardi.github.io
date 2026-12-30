@@ -39,7 +39,7 @@ visitors. It reads content only.
   model, so the build checks every entry. Git is the only store.
 - They are built into the application: the site makes no request for its
   content, and a content change needs a new deploy.
-- The services in `src/app/core/services/` read these files and keep
+- The content services in `src/app/core/services/` read these files and keep
   returning promises. Each call returns a new deep copy, so a consumer may
   change what it receives.
 - Until `content-in-repository`, the content was in GitHub Gists, fetched in
@@ -50,7 +50,8 @@ Three layers, as the README describes them:
 
 - `src/app/core/` — content types, the site content, content services,
   small functions, and the fade-in directive. Imports nothing from the other
-  two.
+  two. `core/services/` also holds the page-language service, whose rule is
+  in `core/utils/page-language/`.
 - `src/app/shared/` — visual components without a page of their own.
   Imports from `core/`. The image gallery asks a service for its own
   data, so it is not a purely visual component.
@@ -102,23 +103,26 @@ detailed. They name the decision to take, not the answer.
 1. **Direct links on a static host** — `not-found-page`.
    GitHub Pages answers 200 only for files that exist, so `npm run build`
    copies the application shell to the files of each page address
-   (`scripts/write-page-files.mjs`; a route whose addresses it cannot list
-   fails the build or the test suite). Left for `not-found-page`: unknown addresses and
-   unknown projects, including the `.html` forms of the page files, which
+   (`scripts/write-page-files.mjs`; a route whose addresses it cannot list,
+   or a page in one language only, fails the build or the test suite).
+   Left for `not-found-page`: unknown addresses and unknown projects,
+   including the `.html` forms of the page files, which
    answer 200 with no route behind them. The `gh-pages` branch holds a
    `404.html` identical to `index.html`, so an unknown address shows the
    shell with status 404.
-2. **Generating pages at build time** — `bilingual-site`.
+2. **Generating pages at build time** — `language-alternates`.
    Angular's package for this (`@angular/ssr`) is not installed. Four places
    use browser-only features while a component starts, and would fail
    outside a browser: the home banner, the project list, the contact page
    and the fade-in directive.
-3. **Two languages under `/pt`** — `bilingual-site`, and every entry with
-   text. Today all texts, page titles and button labels are written in the
-   templates and routes, `<html lang="en">` is fixed, and some links are
-   absolute (`/resume`). The language mechanism affects the addresses, the build
-   and the content format, so it should be settled before the page entries.
-4. **Content format** — `bilingual-site`, `project-page`, `resume-pdf`.
+3. **Two languages under `/pt`** — `bilingual-texts`, and every entry with
+   text. Settled ([ADR 0003](adr/0003-language-from-the-address.md)): one
+   build, the addresses under `/pt`, the language decided by the address
+   alone, and links and `<html lang>` that follow it. Left: the texts. All
+   texts, page titles and button labels are still written in English in the
+   templates and routes, and the application is marked `lang="en"`
+   (`app.component.ts`).
+4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The types hold one language, and dates are free text (`year: string`).
    These entries may change the format, and the content files with it.
 5. **Content read through asynchronous services** — every entry that adds a
@@ -141,6 +145,6 @@ detailed. They name the decision to take, not the answer.
    TypeScript token file, which plain CSS files cannot read by themselves.
 
 ## Not decided here
-The new site's structure, its language mechanism, the page addresses under
-`/pt` and the way pages are generated belong to the Feature Briefs. A choice
-that changes this document comes back to it.
+The new site's structure, the format of texts in two languages and the way
+pages are generated belong to the Feature Briefs. A choice that changes this
+document comes back to it.

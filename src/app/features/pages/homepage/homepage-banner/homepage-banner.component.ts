@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { LanguageService } from '../../../../core/services/language.service';
 
 @Component({
   selector: 'app-homepage-banner',
@@ -10,6 +11,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
   styleUrl: './homepage-banner.component.css'
 })
 export class HomepageBannerComponent implements OnInit {
+  protected readonly language = inject(LanguageService);
   slides!: NodeListOf<Element>;
 
   ngOnInit() {

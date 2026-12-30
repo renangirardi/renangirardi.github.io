@@ -13,5 +13,5 @@ export class ButtonComponent {
   @Input() style: string = 'primary';
   @Input() size: string = 'medium';
   @Input() text: string = 'Button';
-  @Input() routerLink: string[] = ['/'];
+  @Input() routerLink: string | string[] = ['/'];
 }

@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-header',
@@ -11,6 +12,7 @@ import { ButtonComponent } from '../button/button.component';
   styleUrl: './header.component.css'
 })
 export class HeaderComponent {
+  protected readonly language = inject(LanguageService);
   @ViewChild('mobileMenu') mobileMenu!: ElementRef;
   @ViewChild('overlay') overlay!: ElementRef;
 

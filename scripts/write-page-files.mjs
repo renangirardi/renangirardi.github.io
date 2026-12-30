@@ -1,6 +1,6 @@
 // A static host only answers 200 for files that exist, so each page address
-// gets a copy of the application shell. Runs after `ng build`.
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+// gets a copy of the application shell, in its language. Runs after `ng build`.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
 
@@ -22,23 +22,50 @@ function refuseImport(name) {
   throw new Error(`Page files: cannot load the import "${name}".`);
 }
 
-const { listPageAddresses } = loadTypeScript(
+const pageLanguage = loadTypeScript(
+  "src/app/core/utils/page-language/page-language.ts",
+);
+
+// For the files that need the real rule of languages, and nothing else.
+function requirePageLanguage(otherwise) {
+  return (name) =>
+    name.endsWith("/page-language") ? pageLanguage : otherwise(name);
+}
+
+const { listPageAddresses, listMissingAddresses } = loadTypeScript(
   "src/app/core/utils/list-page-addresses/list-page-addresses.ts",
+  requirePageLanguage(refuseImport),
 );
 const { PORTFOLIO } = loadTypeScript("src/app/core/content/portfolio.ts");
-// Imports are stubbed, so imported values are undefined. The listing needs
-// only each path and whether a route has a children or loadChildren key.
-const { routes } = loadTypeScript("src/app/app.routes.ts", () => ({}));
-
-const addresses = listPageAddresses(
-  routes,
-  PORTFOLIO.map((project) => project.route),
+// Other imports are stubbed, so their values are undefined. The listing needs
+// only each path and which keys a route has.
+const { routes } = loadTypeScript(
+  "src/app/app.routes.ts",
+  requirePageLanguage(() => ({})),
 );
+const projectRoutes = PORTFOLIO.map((project) => project.route);
 
-const shell = join(OUTPUT, "index.html");
+const missing = listMissingAddresses(routes, projectRoutes);
+if (missing.length > 0) {
+  throw new Error(`Page files: no page for ${missing.join(", ")}`);
+}
+
+const shell = readFileSync(join(OUTPUT, "index.html"), "utf8");
+
+function shellFor(address) {
+  const language = pageLanguage.languageOfAddress(address);
+  const tag = /(<html\b[^>]*?\slang=")en(")/;
+  if (!tag.test(shell)) {
+    throw new Error('Page files: index.html has no <html lang="en">.');
+  }
+  return shell.replace(tag, `$1${language}$2`);
+}
+
+const addresses = listPageAddresses(routes, projectRoutes);
 for (const address of addresses) {
+  const page = shellFor(address);
   mkdirSync(join(OUTPUT, address), { recursive: true });
-  copyFileSync(shell, join(OUTPUT, `${address}.html`));
-  copyFileSync(shell, join(OUTPUT, address, "index.html"));
+  writeFileSync(join(OUTPUT, `${address}.html`), page);
+  writeFileSync(join(OUTPUT, address, "index.html"), page);
 }
 console.log(`Page files written for: ${addresses.join(", ")}`);
