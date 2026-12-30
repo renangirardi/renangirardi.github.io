@@ -408,8 +408,8 @@
       },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "done", "checkpoint": "pending" },
-        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
