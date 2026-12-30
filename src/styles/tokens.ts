@@ -23,8 +23,7 @@ export const colors = {
   decoration: '#276665',
   borderWarm: '#8a7a4a',
   deviceEdge: '#59696b',
-  // Company logos keep their tiles: white logos need the dark one.
-  logoTileDark: '#0b2b30',
+  // Company logos keep their tile: dark logos need a light one.
   logoTileLight: '#ffffff',
   imageOverlay: 'rgb(3 13 16 / 0.82)',
   controlBackdrop: 'rgb(3 13 16 / 0.8)',

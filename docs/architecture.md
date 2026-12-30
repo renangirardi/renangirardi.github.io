@@ -34,9 +34,11 @@ framework on 19 and nothing installed (`docs/conformance.md`, "Before").
 **No database, and none is needed**: the site stores nothing about its
 visitors. It reads content only.
 
-- Experience, education, certificates, projects and gallery images are
-  five TypeScript files in `src/app/core/content/`, each typed with its
-  model, so the build checks every entry. Git is the only store.
+- Education, certificates, projects and gallery images are four TypeScript
+  files in `src/app/core/content/`, each typed with its model, so the build
+  checks every entry. Git is the only store.
+- The experience of the Résumé is a set of texts in two languages in the same
+  folder, with its own type. The component reads it directly, with no service.
 - They are built into the application: the site makes no request for its
   content, and a content change needs a new deploy.
 - The content services in `src/app/core/services/` read these files and keep
@@ -74,8 +76,8 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   the site uses declares `ChangeDetectionStrategy.Eager`. A new component
   needs it too, or data that arrives later may not show.
 - Pages are loaded together: no route is lazy-loaded. Reason not recorded.
-- Each component asks a service for its content when it is created, with no
-  cache. Changing the certificate order asks for the certificates again.
+- Each component with content from a service asks for it when it is created,
+  with no cache. Changing the certificate order asks for the certificates again.
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
 - The desktop menu navigates inside the application; the mobile menu uses
@@ -116,23 +118,24 @@ detailed. They name the decision to take, not the answer.
    outside a browser: the project list, the contact page and the fade-in
    directive.
 3. **Two languages under `/pt`** — `bilingual-texts`, and every entry with
-   text. Settled: one build, the addresses under `/pt`, the language decided
-   by the address alone, and links and `<html lang>` that follow it
-   ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts
-   in two languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the
-   menu, footer and tab titles written in it. All of Home is
-   translated and marked with the page's language. Left: the other page
-   texts, still in English and marked `en` (`app.component.html`).
+   text. Settled: one build, the addresses under `/pt`, the language decided by
+   the address alone, and links and `<html lang>` that follow it
+   ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts in two
+   languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the menu,
+   footer and tab titles written in it. All of Home is translated and marked
+   with the page's language, and so is the experience of the Résumé. Left: the
+   other page texts, still in English and marked `en` (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The format gives one text in two languages one type, usable in interface
-   texts and content files, with a check for a missing or empty side. The
-   types of `core/models/` still hold one language, and dates are free text
-   (`year: string`). The entries that translate content still decide lists,
-   dates and the shape of projects and jobs in two languages.
+   texts and content files, with a check for a missing or empty side. The types
+   of `core/models/` still hold one language, and dates are free text
+   (`year: string`). Jobs are settled: the set of texts of the Résumé's experience, with
+   lists and periods as texts. The entries that translate content still decide
+   lists, dates and the shape of projects in two languages.
 5. **Content read through asynchronous services** — every entry that adds a
-   page. The content is already in the application, but each consumer still
-   waits for a promise. Making the services synchronous changes all pages
-   and their tests.
+   page. The content is already in the application, but each consumer of a
+   service still waits for a promise. The Résumé's experience does not. Making
+   the services synchronous changes all pages and their tests.
 6. **Project fields** — `project-page`, `project-code-links`, `dell-page`.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.

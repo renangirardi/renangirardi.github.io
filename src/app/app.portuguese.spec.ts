@@ -67,6 +67,8 @@ describe('The whole site under /pt', () => {
   const APPROACH = 'app-homepage-approach';
   const EXPERIENCE = 'app-homepage-experience';
 
+  const RESUME_EXPERIENCE = 'app-cv-experience';
+
   // The text of the contents, without that of the translated parts.
   function textOutsideTranslated(): string {
     const copy = contents().cloneNode(true) as HTMLElement;
@@ -74,6 +76,7 @@ describe('The whole site under /pt', () => {
     copy.querySelector(PROJECTS)?.remove();
     copy.querySelector(APPROACH)?.remove();
     copy.querySelector(EXPERIENCE)?.remove();
+    copy.querySelector(RESUME_EXPERIENCE)?.remove();
     return copy.textContent!;
   }
 
@@ -107,7 +110,8 @@ describe('The whole site under /pt', () => {
         'Contato',
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
-      // The page contents are still in English, but for four parts of Home.
+      // The page contents are still in English, but for four parts of Home
+      // and the experience of the Résumé.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -130,6 +134,10 @@ describe('The whole site under /pt', () => {
           'Crio produtos web e mobile de ponta a ponta, de interfaces em Angular e React a APIs em Node.js. Na Dell Technologies desde 2020, hoje como engenheiro de software sênior.',
           'Ver projetos',
         ]);
+      } else if (english === '/resume') {
+        const section = contents().querySelector(`${RESUME_EXPERIENCE} > *`)!;
+        expect(marked).toEqual([section]);
+        expect(section.getAttribute('lang')).toBe('pt-BR');
       } else {
         expect(marked).toEqual([]);
       }

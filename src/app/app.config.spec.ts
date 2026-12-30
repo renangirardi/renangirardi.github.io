@@ -7,19 +7,19 @@ import { bootstrapApplication } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
 import { appConfig } from './app.config';
-import { Experience } from './core/models/experience';
-import { ExperienceService } from './core/services/experience.service';
+import { Education } from './core/models/education';
+import { EducationService } from './core/services/education.service';
 import { deferred } from '../testing/deferred';
 
-const JOB: Experience = {
+const DEGREE: Education = {
   icon: 'work',
-  job: 'Invented Lighthouse Keeper',
-  company: 'Invented Company',
+  course: 'Invented Lighthouse Keeping',
+  university: 'Invented University',
   year: '2001',
-  city: 'Invented City',
-  description: ['Invented task'],
+  description: 'Invented description',
   skills: [],
   logo: 'fiap.png',
+  url: 'https://example.com',
 };
 
 // Waits for the condition, and gives up so that the assertion can report.
@@ -44,10 +44,10 @@ describe('appConfig', () => {
   });
 
   it('shows data that arrives after the page has settled', async () => {
-    const jobs = deferred<Experience[]>();
-    const getJobs = jasmine
-      .createSpy('getExperienceItems')
-      .and.returnValue(jobs.promise);
+    const degrees = deferred<Education[]>();
+    const getDegrees = jasmine
+      .createSpy('getEducationItems')
+      .and.returnValue(degrees.promise);
     const location = new SpyLocation();
     location.setInitialPath('/resume');
 
@@ -58,22 +58,25 @@ describe('appConfig', () => {
           { provide: Location, useValue: location },
           { provide: LocationStrategy, useClass: MockLocationStrategy },
           {
-            provide: ExperienceService,
-            useValue: { getExperienceItems: getJobs },
+            provide: EducationService,
+            useValue: {
+              getEducationItems: getDegrees,
+              getCertificates: () => Promise.resolve([]),
+            },
           },
         ],
       }),
     );
-    await waitFor(() => getJobs.calls.any());
+    await waitFor(() => getDegrees.calls.any());
     await application.whenStable();
     expect(host.querySelector('app-cv')).not.toBeNull();
-    expect(host.textContent).not.toContain(JOB.job);
+    expect(host.textContent).not.toContain(DEGREE.course);
 
-    jobs.resolve([JOB]);
-    await waitFor(() => !!host.textContent?.includes(JOB.job));
+    degrees.resolve([DEGREE]);
+    await waitFor(() => !!host.textContent?.includes(DEGREE.course));
 
     expect(host.textContent)
-      .withContext('a job that arrived after the page had settled')
-      .toContain(JOB.job);
+      .withContext('a degree that arrived after the page had settled')
+      .toContain(DEGREE.course);
   });
 });

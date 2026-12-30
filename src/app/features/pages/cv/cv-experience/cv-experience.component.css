@@ -1,4 +1,118 @@
-.cv-experience-container__title {
-  margin-bottom: 6.4rem;
-  text-align: center;
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. */
+.experience {
+  padding: 96px max(5vw, 20px) 104px;
+  color: var(--color-text);
+}
+
+.experience__column {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.experience__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+@supports (text-wrap: balance) {
+  .experience__heading {
+    text-wrap: balance;
+  }
+}
+
+/* On a phone, with enlarged text, a long word breaks rather than leave the
+   screen. */
+@media (max-width: 600px) {
+  .experience {
+    overflow-wrap: anywhere;
+  }
+}
+
+.jobs {
+  list-style: none;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 64px;
+  padding: 32px 0;
+  border-top: 1.5px solid var(--color-border);
+}
+
+.job__when {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.job__period,
+.job__company {
+  font-size: 16px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+/* The large grow factor gives this side nearly all the spare width. */
+.job__body {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job__title {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.job__did {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.job__item {
+  max-width: 75ch;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+@supports (text-wrap: pretty) {
+  .job__item {
+    text-wrap: pretty;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  list-style: none;
+}
+
+.tags__item {
+  padding: 5px 12px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
 }

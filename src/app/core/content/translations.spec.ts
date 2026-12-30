@@ -6,6 +6,7 @@ import { EXPERIENCE_TEXTS } from './experience-texts';
 import { INTERFACE_TEXTS } from './interface-texts';
 import { OPENING_TEXTS } from './opening-texts';
 import { PROJECTS_TEXTS } from './projects-texts';
+import { RESUME_EXPERIENCE_TEXTS } from './resume-experience-texts';
 
 describe('Texts in two languages', () => {
   it('have both languages filled in', () => {
@@ -15,6 +16,7 @@ describe('Texts in two languages', () => {
       PROJECTS_TEXTS,
       APPROACH_TEXTS,
       EXPERIENCE_TEXTS,
+      RESUME_EXPERIENCE_TEXTS,
     });
 
     expect(blank)

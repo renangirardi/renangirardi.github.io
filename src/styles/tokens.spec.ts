@@ -80,7 +80,6 @@ const rows: Row[] = [
   ),
   ...across(['textMuted', 'textStrong'], ['controlBackdrop'], 3, 'slider dots'),
   ...across(edges, ['modalBackdrop'], 3, 'around the enlarged image'),
-  ...across(['textStrong'], ['logoTileDark'], 3, 'white company logos'),
 ];
 
 describe('Contrast of the color pairs in the token file', () => {

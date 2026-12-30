@@ -48,6 +48,14 @@ and 320x568: 19.65:1 for the heading, 17.5:1 for the jobs and 9.47:1 for the
 rest. No text is cut or overlaps, also with the text at 200%, where the heading
 breaks inside the word on phones; no horizontal scroll and no Tab stop.
 
+Experience section of the Résumé, built site, checked by a script and by
+screenshots, 2026-12-30 (`resume-experience`), on `/resume` and `/pt/resume`
+at 1280x800, 768x1024, 375x667 and 320x568: 16.52:1 for the heading, 14.72:1
+for the job titles, texts and technologies, and 7.97:1 for periods and
+companies. No text is cut or overlaps, also with the text at 200%; no Tab
+stop. The section causes no horizontal scroll. The page has 3 px of it at
+320 px, as before this change and also with the section hidden.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only. The closed mobile menu is still in the tab order; it now opens

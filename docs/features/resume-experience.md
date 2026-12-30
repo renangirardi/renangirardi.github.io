@@ -7,7 +7,7 @@ role at Dell or Decision IT. This entry replaces that list. It touches `core/` (
 and models), the `cv/` page and `src/styles/`.
 
 ## Scope
-**Texts: proposed, awaiting the Herald Checkpoint.** A line break inside a text below is one space.
+**Texts**, approved by the developer on 2026-12-30. A line break inside a text below is one space.
 Periods have an en dash with a space on each side. "e‑commerce" and "e‑mail" have the non-breaking
 hyphen (U+2011), and "Dell’s", "clinic’s" and "company’s" the curly apostrophe. Companies and
 technologies are the same in both languages. Heading: "Experience" / "Experiência".
@@ -212,10 +212,11 @@ report; do not edit it.
 
 ## Open questions / assumptions
 
-### For the developer, at the Herald Checkpoint
-- **All the texts above**, in both languages.
-- **Senior role**: is there something new in it to add? His LinkedIn has no description for it, so
-  it uses the approved text about Dell, in the present tense.
+### Decided by the developer (2026-12-30)
+- **All the texts above**, in both languages, after a simulation on the built site.
+- **No company logos.** Set aside: keeping today's three, with none for Decision IT.
+- **The senior role** uses the approved text about Dell, in the present tense: his LinkedIn has no
+  description for it. He was asked for anything new in the role, and added nothing.
 
 ### Sources
 - Job list and months: "Currículo" in `docs/approved/site-texts.md`, and his LinkedIn. Job titles in
