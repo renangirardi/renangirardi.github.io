@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T17:05:00Z",
+  "updatedAt": "2026-12-30T17:48:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -322,6 +322,23 @@
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "resume-pdf",
+      "brief": "docs/features/resume-pdf.md",
+      "status": "in-progress",
+      "forgedAt": "2026-12-30T17:48:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T17:42:46Z",
+        "passing": 970,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],
