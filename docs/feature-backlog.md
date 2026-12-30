@@ -52,7 +52,7 @@ The first four entries share one branch, in this order, and one pull request whe
 - **content-in-repository** — `done`. Move experience, education, certificates, projects and
   gallery data from the Gists into the repository, unchanged, and test the real content, so that
   a clean clone builds. Detail: `docs/features/content-in-repository.md`.
-- **unused-files-cleanup** — `in-progress`. Delete what nothing uses; the site looks the same. Split
+- **unused-files-cleanup** — `done`. Delete what nothing uses; the site looks the same. Split
   from `content-in-repository`, and done right after it. Detail:
   `docs/features/unused-files-cleanup.md`.
   - `src/app/features/components/inner-wip-content/`: `inner-wip-content.component.ts`, `.html`,
@@ -86,6 +86,8 @@ The first four entries share one branch, in this order, and one pull request whe
 
 - **home-opening** — `planned`. Name, title, short introduction, Cthulhu illustration and a button
   to the projects. Replaces the current welcome banner and its image slider.
+  Known defect: `homepage-banner.component.css` has a `change-image` animation that nothing uses and
+  that names images at paths that do not exist.
 - **home-projects** — `planned`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
   Sticker Story. Replaces a half-built section that is switched off and holds sample content.
   Known defect: `homepage.component.html` has a value, `quaternary-background`, with no attribute.
