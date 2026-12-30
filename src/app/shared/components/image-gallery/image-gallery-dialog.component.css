@@ -5,14 +5,17 @@
   height: 100%;
   max-width: none;
   max-height: none;
-  padding: 72px 20px 24px;
+  padding: 16px 20px 24px;
   border: 0;
   overflow: auto;
+  /* The scroll keys stop here, and do not reach the page behind. */
+  overscroll-behavior: contain;
   background: var(--color-modal-backdrop);
 }
 
 .enlarged[open] {
   display: flex;
+  flex-direction: column;
 }
 
 .enlarged::backdrop {
@@ -42,9 +45,13 @@
 }
 
 .enlarged__close {
-  position: fixed;
-  top: 16px;
-  right: max(16px, 2vw);
+  /* Not fixed: the scroll keys pressed on it must scroll the dialog. */
+  position: sticky;
+  top: 0;
+  flex: none;
+  align-self: flex-end;
+  /* Over the dialog's side padding, to max(16px, 2vw) from the edge. */
+  margin: 0 calc(max(16px, 2vw) - 20px) 8px 0;
   width: var(--size-touch-target);
   height: var(--size-touch-target);
   border: 2px solid var(--color-border-strong);

@@ -424,11 +424,15 @@
         "passing": 1281,
         "failing": []
       },
+      "fixFindings": [
+        "The keyboard scrolls the page behind the open dialog, never the dialog: image-gallery-dialog.component.css, position fixed on .enlarged__close.",
+        "Pressing the mouse on the figure and releasing it outside closes the dialog: image-gallery.component.ts, closeOnOutsideClick."
+      ],
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "artificer": { "status": "done", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],

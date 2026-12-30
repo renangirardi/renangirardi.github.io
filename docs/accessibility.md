@@ -132,7 +132,11 @@ the close button; Tab does not reach the page behind, Escape closes it and the
 focus returns to that image. The caption is at least 16.51:1, counted over a
 white page behind the backdrop. With the section's and the caption's text at
 200%, no text is cut, the page does not scroll sideways, and scrolling the
-dialog reaches the whole caption. The gallery has no animation or transition.
+dialog reaches the whole caption. The gallery has no animation or transition. With real
+key presses from the close button, at 640x360 and 667x300, and at 667x375 and
+320x568 with the caption at 200%, the arrow, Page, End and Home keys scroll the
+dialog and the page behind stays still; it also stays still when the dialog has
+nothing to scroll, at 1280x800 and 375x667. Checked in Chromium only.
 
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab passes above cover the focus

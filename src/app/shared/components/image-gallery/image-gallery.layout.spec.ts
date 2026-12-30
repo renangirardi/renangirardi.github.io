@@ -142,27 +142,21 @@ describe('about-gallery look', () => {
 
   it('criterion 4: covers the window with a dialog with no border, that scrolls', () => {
     const dialog = openFirst();
+    // A tall figure has no room to be centered, and starts where the space does.
+    one('figure').style.minHeight = '300vh';
 
+    expect(box(one('figure')).top - box(dialog).top).toBeCloseTo(72, 1);
     expect(
       css(
         dialog,
         'border-top-width',
         'background-color',
-        'padding-top',
         'padding-right',
         'padding-bottom',
         'padding-left',
         'overflow-y',
       ),
-    ).toEqual([
-      '0px',
-      'rgba(2, 8, 9, 0.95)',
-      '72px',
-      '20px',
-      '24px',
-      '20px',
-      'auto',
-    ]);
+    ).toEqual(['0px', 'rgba(2, 8, 9, 0.95)', '20px', '24px', '20px', 'auto']);
   });
 
   // Window, and the figure's width: the least of the space, 900 and the height
@@ -220,19 +214,30 @@ describe('about-gallery look', () => {
     [1280, 25.6],
     [375, 16],
   ]) {
-    it(`criterion 4: fixes the round close button 16 px from the top and ${right} px from the right at ${width}`, () => {
+    it(`criterion 4: keeps the round close button 16 px from the top and ${right} px from the right at ${width}`, () => {
       const dialog = openFirst();
 
       const measured = inWindow(width, 800, () => {
         dialog.close();
         dialog.showModal();
         const button = one('dialog button');
-        const place = box(button);
+        const measure = () => {
+          const place = box(button);
+          // From the dialog's inner edge: a classic scrollbar is outside it.
+          const right = dialog.clientWidth - place.right;
+          return [place.top, right, place.width, place.height];
+        };
+        const before = measure();
+        one('figure').style.minHeight = '300vh';
+        dialog.scrollTop = dialog.scrollHeight;
+        const after = measure();
+        const scrolled = dialog.scrollTop;
+        one('figure').style.minHeight = '';
         return {
-          place: [place.top, width - place.right, place.width, place.height],
+          places: [before, after],
+          scrolled,
           style: css(
             button,
-            'position',
             'border-top-width',
             'font-size',
             'border-top-left-radius',
@@ -241,10 +246,13 @@ describe('about-gallery look', () => {
         };
       });
 
-      expect(measured.place[0]).toBeCloseTo(16, 1);
-      expect(measured.place[1]).toBeCloseTo(right, 1);
-      expect(measured.place.slice(2)).toEqual([48, 48]);
-      expect(measured.style).toEqual(['fixed', '2px', '28px', '9999px']);
+      expect(measured.scrolled).toBeGreaterThan(800);
+      for (const place of measured.places) {
+        expect(place[0]).toBeCloseTo(16, 1);
+        expect(place[1]).toBeCloseTo(right, 1);
+        expect(place.slice(2)).toEqual([48, 48]);
+      }
+      expect(measured.style).toEqual(['2px', '28px', '9999px']);
       expect(measured.glyph).toBe('×');
     });
   }

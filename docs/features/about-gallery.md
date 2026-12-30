@@ -21,6 +21,10 @@ description below as `alt`, `width="1024"`, `height="1024"` and `loading="lazy"`
 - The close button shows `×` and is named `Close` or `Fechar`. It has the focus on opening.
 - It closes with that button, with Escape and with a click outside the `<figure>`. The focus returns
   to the button of the image that was opened.
+- Arrow, Page and End keys scroll the dialog when it is taller than the window, never the page
+  behind. Pressing the mouse on the figure and releasing it outside does not close the dialog.
+  (Both added at the Warden Checkpoint, 2026-12-30, approved by the developer. The close button was
+  "fixed", which sent the keys to the page behind.)
 - Before the first opening the caption is empty.
 
 ### Texts
@@ -72,7 +76,7 @@ In px, from the CSS of the simulation on the built site. Colors are tokens.
 | Figure, at least | 200 wide, or the space if less |
 | Enlarged image | as wide as the figure, square, radius 14, no filter |
 | Caption | 16 below the image; 18, line height 1.5, centered, `text` |
-| Close button | fixed, 16 from the top and `max(16px, 2vw)` from the right; 48 round |
+| Close button | 16 from the window's top, also after scrolling, and `max(16px, 2vw)` from the right; 48 round |
 | Close button's colors | `controlBackdrop`, 2 px `borderStrong` border; `×` 28, `textStrong` |
 | Close button on hover | `×` in `primary` |
 

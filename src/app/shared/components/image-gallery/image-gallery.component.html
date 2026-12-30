@@ -25,6 +25,7 @@
   #dialog
   class="enlarged"
   [attr.aria-label]="caption || null"
+  (pointerdown)="notePress($event)"
   (click)="closeOnOutsideClick($event)"
   (close)="returnFocus()"
 >

@@ -31,6 +31,7 @@ export class ImageGalleryComponent implements OnInit {
   protected images: ImageGalleryItem[] = [];
   protected opened?: ImageGalleryItem;
   private opener?: HTMLElement;
+  private pressStartedInside = false;
 
   protected get caption(): string {
     return this.opened ? this.language.text(this.opened.alt) : '';
@@ -55,11 +56,16 @@ export class ImageGalleryComponent implements OnInit {
     dialog.scrollTop = 0;
   }
 
+  protected notePress(event: PointerEvent): void {
+    this.pressStartedInside = event.target !== event.currentTarget;
+  }
+
   // The figure and the button are children: only a click around them has the
-  // dialog itself as its target.
+  // dialog itself as its target. So has a press on one of them released
+  // outside, which is not a click outside.
   protected closeOnOutsideClick(event: MouseEvent): void {
     const dialog = event.currentTarget as HTMLDialogElement;
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog && !this.pressStartedInside) dialog.close();
   }
 
   // Safari does not focus a button on click, so the browser alone would not
