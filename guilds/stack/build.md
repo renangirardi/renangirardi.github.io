@@ -87,6 +87,8 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
   `eslint-config-prettier` is not needed.
 - Generated and ignored by ESLint: `dist/`, `.angular/`, `coverage/` and
   `src/styles/tokens.css`, which `npm run tokens` writes.
+- Also generated, and ignored by git: the résumé PDFs in
+  `public/assets/resume/`, which `npm run resume-pdf` writes (ADR 0006).
 
 ## Naming
 Angular's own convention replaces the Guild's file-name rule:

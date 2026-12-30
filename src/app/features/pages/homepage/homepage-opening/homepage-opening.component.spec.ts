@@ -49,16 +49,18 @@ describe('HomepageOpeningComponent texts on the site', () => {
     'Senior Fullstack Engineer',
     'I build web and mobile products end to end, from Angular and React interfaces to Node.js APIs. At Dell Technologies since 2020, now as a Senior Software Engineer.',
     'See projects',
+    'Download résumé',
   ];
   const portuguese = [
     'Renan Girardi',
     'Engenheiro fullstack sênior',
     'Crio produtos web e mobile de ponta a ponta, de interfaces em Angular e React a APIs em Node.js. Na Dell Technologies desde 2020, hoje como engenheiro de software sênior.',
     'Ver projetos',
+    'Baixar currículo',
   ];
   const texts = () => site.textsOf('app-homepage-opening');
 
-  it('shows the approved English texts, in order, and no résumé button at /', async () => {
+  it('shows the approved English texts, in order, at /', async () => {
     await site.open('/');
 
     expect(texts()).toEqual(english);
@@ -124,12 +126,15 @@ describe('HomepageOpeningComponent on the page', () => {
 
   const image = () => page.querySelector('img')!;
 
-  it('has a single Tab stop, the button', () => {
+  it('has two Tab stops, the button and then the link', () => {
     const stops = Array.from(page.querySelectorAll<HTMLElement>('*')).filter(
       (element) => element.tabIndex >= 0,
     );
 
-    expect(stops).toEqual([page.querySelector('button')!]);
+    expect(stops).toEqual([
+      page.querySelector('button')!,
+      page.querySelector('a')!,
+    ]);
   });
 
   // A script cannot press Enter for the browser, so this checks what makes

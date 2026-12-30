@@ -1,8 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`ci-checks`,
-> `resume-certificates`).
+> of truth. Updated 2026-12-30 by Artificer (`resume-pdf`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.
@@ -19,6 +18,7 @@
 | `src/app/core/utils/find-loose-styles/` | Colors and fonts written outside the tokens | — |
 | `src/app/core/utils/find-refused-names/` | Branch and commit names refused | — |
 | `src/app/core/utils/find-page-file-problems/` | Problems in built page files | page-language |
+| `src/app/core/utils/build-resume-content/` | PDF text | content, page-language, translated-text |
 | `src/app/core/content/` | The site content and interface texts | models, translated-text |
 | `src/app/core/services/` | Content, language | content, models, page-language, translated-text |
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
@@ -28,25 +28,28 @@
 | `src/app/shared/components/image-gallery/` | Enlargeable image grid | models, services |
 | `src/app/shared/components/image-slider/` | Slider for a list of images | — |
 | `src/app/shared/components/loading-indicator/` | Loading animation | — |
+| `src/app/shared/components/resume-download/` | PDF link | content, services, translated-text |
 | `src/app/shared/components/simple-icons/` | Technology icon, by name | simple-icons-slugs |
 | `src/app/shared/components/tag/` | Technology label | simple-icons |
 | `src/app/features/components/` | Blocks used by several pages | button, services |
-| `src/app/features/pages/homepage/` | Home page | content, services, button |
+| `src/app/features/pages/homepage/` | Home page | content, services, button, resume-download |
 | `src/app/features/pages/about-me/` | About me | directives, calculate-age, image-gallery, blocks |
-| `src/app/features/pages/cv/` | CV | content, services, translated-text, blocks |
+| `src/app/features/pages/cv/` | CV | content, services, translated-text, resume-download, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
 | `src/testing/` | Test entry point, shared helpers | models, services, contact, cv, `src/app/` |
 | `src/styles/` | Design tokens: colors, font, sizes; `tokens.css` is generated | — |
-| `scripts/` | Build, checks | the `utils` for pages, styles and names, `src/` |
-| `public/` | Images and fonts (`assets/fonts/`) served as they are | — |
+| `scripts/` | Build, checks, PDF | `utils`, `content`, `src/styles/`, `src/` |
+| `public/` | Images and fonts (`assets/fonts/`) served as is; `assets/resume/` is generated | — |
 
 ## Entry points
 - `src/main.ts` — starts the application
 - `src/index.html` — the only HTML document; loads the icon font
 - `scripts/write-token-css.mjs` — `npm run tokens`, before start, build and test
 - `scripts/check-loose-styles.mjs` — part of `npm run check-code`
+- `scripts/write-resume-pdf.mjs` — `npm run resume-pdf`, before start, build
+  and test; the drawing is in `draw-resume.mjs` and `resume-pdf-*.mjs`
 - `scripts/write-page-files.mjs` — second step of `npm run build`
 - `scripts/check-page-files.mjs` — `npm run check:pages`, after a build
 - `scripts/load-page-addresses.mjs` — the addresses, for the two scripts above

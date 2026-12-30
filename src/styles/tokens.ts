@@ -35,6 +35,14 @@ export const colors = {
   warning: '#ca8a04',
 } as const;
 
+// The résumé PDF, on white paper. Not in `colors`: the site's styles never use
+// them.
+export const print = {
+  soft: '#3b5257',
+  link: '#0b5563',
+  line: '#cfdcda',
+} as const;
+
 export const spacing = {
   xs: 4,
   sm: 8,

@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+/* The look of the secondary `app-button`, but its text may wrap, so that
+   enlarged text fits a phone. */
+a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch-target);
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  /* 24 px, and it grows with the text, which may wrap. */
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  color: var(--color-text-strong);
+}
+
+a:hover,
+a:active {
+  color: var(--color-text-strong);
+  background-color: var(--color-surface-raised);
+}

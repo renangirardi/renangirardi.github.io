@@ -163,8 +163,8 @@ assertion fails, stop and report; do not edit it.
 
 ## Open questions / assumptions
 Decided by Renan: made by the project, two languages, Home and Résumé, no e-mail, LinkedIn as the
-only contact, and Home's button text (`docs/approved/site-texts.md`, line 34). Proposed here,
-after a simulation, for him to confirm:
+only contact, and Home's button text (`docs/approved/site-texts.md`, line 34). Proposed here, and
+approved by him on 2026-12-30 after a simulation:
 
 - **Button on the Résumé**: "Download résumé (PDF)" / "Baixar currículo (PDF)" is a new text.
   "(PDF)" because the page is already the résumé. Set aside: the same text as on Home.

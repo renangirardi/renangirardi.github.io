@@ -63,6 +63,7 @@ npm run test:coverage
 - `npm test`, `npm run test:coverage`: unit tests, with coverage
 - `npm run check-code`: ESLint, and a check for colors and fonts outside the design tokens
 - `npm run tokens`: writes the design tokens as CSS; start, build and test run it first
+- `npm run resume-pdf`: writes the résumé PDFs; start, build and test run it first
 - `npm run typecheck`: TypeScript type check
 - `npm run format:check`: Prettier check
 - `npm run check:ci`: the checks CI runs, except names, install and secrets; needs Chrome
