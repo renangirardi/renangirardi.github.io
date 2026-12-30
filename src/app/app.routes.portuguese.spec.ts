@@ -15,7 +15,8 @@ import {
 import { AboutMeComponent } from './features/pages/about-me/about-me.component';
 import { restoreDocument } from '../testing/restore-document';
 
-// Criterion 1 of the `portuguese-addresses` Brief: same page and tab title.
+// Criterion 1 of the `portuguese-addresses` Brief: same page. The tab title is
+// the Portuguese one of the `bilingual-texts` Brief; project pages set none.
 describe('Each Portuguese address shows the page of its English one', () => {
   const pairs = [
     ['/', '/pt'],
@@ -28,6 +29,13 @@ describe('Each Portuguese address shows the page of its English one', () => {
       `/pt/projects/${route}`,
     ]),
   ];
+  const titles: Record<string, string> = {
+    '/pt': 'Renan Girardi - Início',
+    '/pt/about': 'Renan Girardi - Sobre',
+    '/pt/resume': 'Renan Girardi - Currículo',
+    '/pt/projects': 'Renan Girardi - Projetos',
+    '/pt/contact': 'Renan Girardi - Contato',
+  };
   let router: Router;
 
   restoreDocument();
@@ -58,9 +66,14 @@ describe('Each Portuguese address shows the page of its English one', () => {
     return shown();
   }
 
+  async function expectedAt(english: string, portuguese: string) {
+    const page = await shownAt(english);
+    return { ...page, title: titles[portuguese] ?? page.title };
+  }
+
   for (const [english, portuguese] of pairs) {
     it(`shows at ${portuguese} what ${english} shows`, async () => {
-      const expected = await shownAt(english);
+      const expected = await expectedAt(english, portuguese);
 
       expect(await shownAt(portuguese)).toEqual(expected);
       expect(router.url).toBe(portuguese);
@@ -80,7 +93,7 @@ describe('Each Portuguese address shows the page of its English one', () => {
       const opened = shown();
       const openedAt = router.url;
 
-      expect(opened).toEqual(await shownAt(english));
+      expect(opened).toEqual(await expectedAt(english, portuguese));
       expect(openedAt).toBe(portuguese);
     });
   }

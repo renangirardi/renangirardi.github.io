@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, inject } fro
 import { RouterModule } from '@angular/router';
 import { ButtonComponent } from '../button/button.component';
 import { LanguageService } from '../../../core/services/language.service';
+import { INTERFACE_TEXTS } from '../../../core/content/interface-texts';
 
 @Component({
   selector: 'app-header',
@@ -13,6 +14,7 @@ import { LanguageService } from '../../../core/services/language.service';
 })
 export class HeaderComponent {
   protected readonly language = inject(LanguageService);
+  protected readonly texts = INTERFACE_TEXTS;
   @ViewChild('mobileMenu') mobileMenu!: ElementRef;
   @ViewChild('overlay') overlay!: ElementRef;
 

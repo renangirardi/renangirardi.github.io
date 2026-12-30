@@ -9,8 +9,6 @@ import { FooterComponent } from './shared/components/footer/footer.component';
   imports: [RouterOutlet, HeaderComponent, FooterComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
-  // Every text is still in English, on Portuguese addresses too.
-  host: { lang: 'en' },
 })
 export class AppComponent {
   title = 'Renan Girardi';

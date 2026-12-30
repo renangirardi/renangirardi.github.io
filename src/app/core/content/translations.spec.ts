@@ -1,0 +1,14 @@
+// The check for missing translations. A missing side does not compile; this
+// catches an empty one. Add to the object every new set of translated texts.
+import { listBlankTexts } from '../utils/translated-text/translated-text';
+import { INTERFACE_TEXTS } from './interface-texts';
+
+describe('Texts in two languages', () => {
+  it('have both languages filled in', () => {
+    const blank = listBlankTexts({ INTERFACE_TEXTS });
+
+    expect(blank)
+      .withContext(`no translation for ${blank.join(', ')}`)
+      .toEqual([]);
+  });
+});

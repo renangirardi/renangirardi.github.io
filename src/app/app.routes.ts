@@ -1,4 +1,4 @@
-import { Route, Routes } from '@angular/router';
+import { ResolveFn, Route, Routes } from '@angular/router';
 
 import { HomepageComponent } from './features/pages/homepage/homepage.component';
 import { AboutMeComponent } from './features/pages/about-me/about-me.component';
@@ -6,34 +6,46 @@ import { ContactComponent } from './features/pages/contact/contact.component';
 import { CvComponent } from './features/pages/cv/cv.component';
 import { PortfolioComponent } from './features/pages/portfolio/portfolio.component';
 import { PortfolioItemComponent } from './features/pages/portfolio/portfolio-item/portfolio-item.component';
-import { addressInLanguage } from './core/utils/page-language/page-language';
+import { INTERFACE_TEXTS } from './core/content/interface-texts';
+import {
+  addressInLanguage,
+  languageOfAddress,
+} from './core/utils/page-language/page-language';
+import { textIn } from './core/utils/translated-text/translated-text';
 
-// Written once, in English. Each page also gets its Portuguese address below.
+// The text is read on navigation only: the build loads this file with its
+// imports empty (scripts/write-page-files.mjs).
+function tabTitle(name: keyof typeof INTERFACE_TEXTS): ResolveFn<string> {
+  return (_route, state) =>
+    textIn(INTERFACE_TEXTS[name], languageOfAddress(state.url));
+}
+
+// Written once, with English paths. Each page also gets its Portuguese address below.
 const PAGES: Routes = [
   {
     path: '',
     component: HomepageComponent,
-    title: 'Renan Girardi - Homepage',
+    title: tabTitle('titleHome'),
   },
   {
     path: 'about',
     component: AboutMeComponent,
-    title: 'Renan Girardi - About Me',
+    title: tabTitle('titleAbout'),
   },
   {
     path: 'resume',
     component: CvComponent,
-    title: 'Renan Girardi - Curriculum vitæ',
+    title: tabTitle('titleResume'),
   },
   {
     path: 'projects',
     component: PortfolioComponent,
-    title: 'Renan Girardi - Portfolio',
+    title: tabTitle('titleProjects'),
   },
   {
     path: 'contact',
     component: ContactComponent,
-    title: 'Renan Girardi - Contact',
+    title: tabTitle('titleContact'),
   },
   {
     path: 'projects/:route',
