@@ -1,193 +1,116 @@
+/* Sizes are in px: a rem changes at two screen widths. Line heights have no
+   unit, so that lines of enlarged text do not overlap. */
 .header {
-  color: var(--color-text-strong);
-  width: 100%;
+  padding: 0 max(5vw, 20px);
+}
+
+.header__column {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
 }
 
 .header__link {
   display: inline-flex;
-}
-
-.header__title > img {
-  width: 4.8rem;
-  height: 4.8rem;
-}
-
-.header__title {
-  display: flex;
-  flex-direction: row;
   align-items: center;
-  line-height: 3.2;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: var(--font-weight-heavy);
+  line-height: calc(24 / 19);
 }
 
-.header__title > h1 {
-  padding: 1.4rem 0 1.2rem 1.4rem;
-  font-weight: var(--font-weight-heavy);
-  font-size: 3.2rem;
-  line-height: 2.4rem;
+.header__link > img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+/* Wraps, with enlarged text, instead of leaving the page. */
+.header__name {
+  min-width: 0;
+}
+
+.nav {
+  min-width: 0;
 }
 
 .nav__list {
-  margin: 0 auto;
   list-style-type: none;
-  width: 37rem;
-  max-height: 3.2rem;
-
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-}
-
-.nav__item {
-  max-height: 3.2rem;
-  line-height: 3.2rem;
-  font-size: 1.6rem;
-  padding: 0 1.6rem;
-}
-
-.header__link,
-.nav__item a,
-.header__language,
-.mobile-menu ul li a {
-  color: var(--color-text-strong);
-  text-decoration: none;
-}
-
-.nav__item:hover {
-  border-bottom: var(--color-primary) 2px solid;
-}
-
-.nav-mobile {
-  display: none;
-}
-
-.header__contact-link {
-  display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.6rem;
+  gap: 0 clamp(12px, 2vw, 26px);
 }
 
-.header__language {
-  font-size: 1.6rem;
-}
-
-.header__language:hover {
-  text-decoration: underline;
-}
-
-/* A link with the look of the secondary button. */
-.header__contact {
+.nav__link,
+.nav__language {
   display: inline-flex;
   align-items: center;
-  min-height: var(--size-touch-target);
-  padding: 0 var(--space-lg);
-  border: 2px solid var(--color-border-strong);
+  min-height: 44px;
+  line-height: 1.5;
+}
+
+.nav__link {
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+}
+
+.nav__language {
+  justify-content: center;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--color-border-control);
   border-radius: var(--radius-control);
-  font-size: var(--font-size-md);
+  font-size: 15px;
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-md);
-  white-space: nowrap;
-  text-decoration: none;
 }
 
 /* The second and third undo the colors of every link on hover. */
-.header__contact,
-.header__contact:hover,
-.header__contact:active {
+.header__link,
+.header__link:hover,
+.header__link:active,
+.nav__link,
+.nav__link:hover,
+.nav__link:active,
+.nav__language,
+.nav__language:hover,
+.nav__language:active {
   color: var(--color-text-strong);
+  text-decoration: none;
 }
 
-.header__contact:hover,
-.header__contact:active {
+.nav__link[aria-current],
+.nav__link:hover,
+.nav__link:active {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.nav__language:hover,
+.nav__language:active {
   background-color: var(--color-surface-raised);
 }
 
-@media (min-width: 951px) {
-  .header {
-    padding: 3.2rem 0 5.2rem;
-  }
-}
-
-@media (max-width: 950px) {
-  .header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+@media (max-width: 480px) {
+  .header__column {
+    padding: 10px 0;
   }
 
-  .header .header__contact-link,
   .nav {
-    display: none;
+    flex: 1 1 100%;
   }
 
   .nav__list {
-    flex-direction: column;
-    align-items: center;
-    padding: 1rem 0;
-  }
-
-  .nav__item {
-    padding: 0.5rem 0;
-  }
-  .nav-mobile {
-    display: block;
-  }
-
-  .material-symbols-outlined {
-    font-size: 40px;
-  }
-
-  .mobile-menu {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 100%;
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-border);
-    transform: translateY(-100%);
-    transition: transform 0.3s ease-in-out;
-    z-index: 1500;
-  }
-
-  /* The closed menu is off screen but still in the tab order: it opens when
-     the keyboard enters it, so that the focus is never out of sight. It is an
-     animation because that also wins over the style that closing sets. */
-  .mobile-menu:focus-within {
-    animation: show-menu 0.3s ease-in-out forwards;
-  }
-
-  @keyframes show-menu {
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--color-menu-overlay);
-    display: none;
-    z-index: 1400;
-  }
-
-  .mobile-menu ul {
-    list-style-type: none;
-    padding: 3.2rem;
-  }
-
-  .mobile-menu ul li a {
-    font-size: 2.4rem;
-    display: block;
-    padding: 10px;
-  }
-
-  #close-menu {
-    display: block;
-    text-align: right;
-    padding: 3.2rem;
+    justify-content: space-between;
+    column-gap: 8px;
   }
 }

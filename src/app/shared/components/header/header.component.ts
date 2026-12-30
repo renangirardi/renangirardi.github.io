@@ -1,38 +1,47 @@
-import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  ViewChild,
-  inject,
-} from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Location } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ContactService } from '../../../core/services/contact.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { INTERFACE_TEXTS } from '../../../core/content/interface-texts';
+import { currentPageMark } from '../../../core/utils/current-page-mark/current-page-mark';
 
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [RouterModule, CommonModule],
+  imports: [RouterLink],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css',
 })
 export class HeaderComponent {
+  private readonly location = inject(Location);
   protected readonly language = inject(LanguageService);
   protected readonly texts = INTERFACE_TEXTS;
   protected readonly contact = inject(ContactService);
-  @ViewChild('mobileMenu') mobileMenu!: ElementRef;
-  @ViewChild('overlay') overlay!: ElementRef;
+  protected readonly pages = [
+    {
+      address: '/projects',
+      text: INTERFACE_TEXTS.menuProjects,
+      hasPagesUnder: true,
+    },
+    {
+      address: '/resume',
+      text: INTERFACE_TEXTS.menuResume,
+      hasPagesUnder: false,
+    },
+    {
+      address: '/about',
+      text: INTERFACE_TEXTS.menuAbout,
+      hasPagesUnder: false,
+    },
+  ];
 
-  toggleMobileMenu() {
-    this.mobileMenu.nativeElement.style.transform = 'translateY(0)';
-    this.overlay.nativeElement.style.display = 'block';
-  }
-
-  closeMobileMenu() {
-    this.mobileMenu.nativeElement.style.transform = 'translateY(-100%)';
-    this.overlay.nativeElement.style.display = 'none';
+  protected currentMark(address: string, hasPagesUnder: boolean) {
+    return currentPageMark(
+      this.location.path(),
+      this.language.address(address),
+      hasPagesUnder,
+    );
   }
 
   openContact(event: MouseEvent) {
@@ -40,7 +49,6 @@ export class HeaderComponent {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
       return;
     event.preventDefault();
-    this.closeMobileMenu();
     void this.contact.open();
   }
 }

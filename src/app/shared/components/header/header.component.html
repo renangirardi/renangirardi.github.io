@@ -1,87 +1,41 @@
-<header class="container header">
-  <div class="col-3">
+<header class="header">
+  <div class="header__column">
     <a class="header__link" [routerLink]="language.address('/')">
-      <div class="header__title">
-        <img src="assets/images/deep-mark.svg" alt="" width="48" height="48" />
-        <h1>Renan Girardi</h1>
-      </div>
+      <img src="assets/images/deep-mark.svg" alt="" width="40" height="40" />
+      <span class="header__name">Renan Girardi</span>
     </a>
-  </div>
-  <nav class="nav col-6">
-    <ul class="nav__list">
-      <li class="nav__item">
-        <a [routerLink]="language.address('/about')">{{
-          language.text(texts.menuAbout)
-        }}</a>
-      </li>
-      <li class="nav__item">
-        <a [routerLink]="language.address('/resume')">{{
-          language.text(texts.menuResume)
-        }}</a>
-      </li>
-      <li class="nav__item">
-        <a [routerLink]="language.address('/projects')">{{
-          language.text(texts.menuProjects)
-        }}</a>
-      </li>
-    </ul>
-  </nav>
-  <div class="header__contact-link col-3">
-    <a
-      class="header__language"
-      [href]="language.otherAddress"
-      [lang]="language.other"
-      >{{ language.text(texts.languageLink) }}</a
-    >
-    <a
-      class="header__contact"
-      [href]="contact.address"
-      (click)="openContact($event)"
-      >{{ language.text(texts.menuContact) }}</a
-    >
-  </div>
-  <div class="nav-mobile">
-    <span
-      class="material-symbols-outlined"
-      id="menu-toggle"
-      (click)="toggleMobileMenu()"
-      >menu</span
-    >
-    <div #mobileMenu class="mobile-menu">
-      <span
-        class="material-symbols-outlined"
-        id="close-menu"
-        (click)="closeMobileMenu()"
-        >close</span
-      >
-      <ul>
+    <nav class="nav">
+      <ul class="nav__list">
+        @for (page of pages; track page.address) {
+          <li>
+            <a
+              class="nav__link"
+              [routerLink]="language.address(page.address)"
+              [attr.aria-current]="
+                currentMark(page.address, page.hasPagesUnder)
+              "
+              >{{ language.text(page.text) }}</a
+            >
+          </li>
+        }
         <li>
-          <a [href]="language.address('/about')">{{
-            language.text(texts.menuAbout)
-          }}</a>
+          <a
+            class="nav__link"
+            [href]="contact.address"
+            (click)="openContact($event)"
+            >{{ language.text(texts.menuContact) }}</a
+          >
         </li>
         <li>
-          <a [href]="language.address('/resume')">{{
-            language.text(texts.menuResume)
-          }}</a>
-        </li>
-        <li>
-          <a [href]="language.address('/projects')">{{
-            language.text(texts.menuProjects)
-          }}</a>
-        </li>
-        <li>
-          <a [href]="contact.address" (click)="openContact($event)">{{
-            language.text(texts.menuContact)
-          }}</a>
-        </li>
-        <li>
-          <a [href]="language.otherAddress" [lang]="language.other">{{
-            language.text(texts.languageLink)
-          }}</a>
+          <a
+            class="nav__language"
+            [href]="language.otherAddress"
+            [lang]="language.other"
+            [attr.aria-label]="language.text(texts.languageLinkLabel)"
+            >{{ language.text(texts.languageLink) }}</a
+          >
         </li>
       </ul>
-    </div>
-    <div #overlay class="overlay" (click)="closeMobileMenu()"></div>
+    </nav>
   </div>
 </header>

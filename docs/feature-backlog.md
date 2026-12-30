@@ -20,7 +20,7 @@ The order below is a suggestion; Renan chooses what to forge next.
 - **home-page** — `done` (pre-existing). Welcome, short introduction, AI section, and a summary of
   experience and education.
 - **site-navigation** — `done` (pre-existing). Header with a mobile menu, and a footer with a
-  LinkedIn link. `contact-footer` replaced the footer; `site-header` replaces the header.
+  LinkedIn link. `contact-footer` replaced the footer; `site-header` replaced the header.
 - **about-story** — `done` (pre-existing). Personal story and interests, with photos.
 - **cthulhu-gallery** — `done` (pre-existing). AI-made Cthulhu images that open enlarged, with a
   link to the Instagram account.
@@ -90,7 +90,7 @@ The first four entries share one branch, in this order, and one pull request whe
 ### Planned: every page
 
 - **site-header** — `in-progress`. New top bar with links to Projects, Résumé, About and the contact
-  footer, plus the language button. Replaces the current header and mobile menu, and keeps today's
+  footer, plus the language button. Replaced the header and mobile menu, and kept the
   "Contact" behavior. Detail: `docs/features/site-header.md`.
 - **contact-footer** — `done`. Footer on every page inviting visitors to message Renan on
   LinkedIn, with the approved tentacles drawing. Replaces the current footer, and removes the

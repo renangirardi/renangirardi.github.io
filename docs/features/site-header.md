@@ -165,7 +165,7 @@ edit it.
 - **The logo does not load**: its space stays, and the name still leads to Home.
 
 ## Open questions / assumptions
-**Proposals, for the developer to approve:**
+**Approved by the developer on 2026-12-30, after the simulation:**
 1. **English labels**: Projects, Résumé and About, as in the design, replace Portfolio, Curriculum
    vitæ and About me. Until their entries, the pages keep the old names as headings.
 2. **"PT" and "EN"** replace the approved "Português" and "English". The design shows PT. Set aside:

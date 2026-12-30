@@ -83,11 +83,11 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   with no cache.
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
-- The desktop menu navigates inside the application; the mobile menu uses
-  ordinary links, so each tap loads the page again from the server. "Contact"
-  is the exception in both: it brings the footer of the page shown into view,
-  without a reload (`core/services/contact.service.ts`). The same happens on
-  any page opened with `#contact`.
+- The header's one menu, for every width, navigates inside the application;
+  only the language link loads the page again from the server. "Contact"
+  brings the footer of the page shown into view
+  (`core/services/contact.service.ts`). The same happens on any page opened
+  with `#contact`.
 - The production build warns at 1 MB of initial files and fails at 2 MB. The
   icon component picks icons by name at runtime from those it imports by name
   from `simple-icons`: the whole package would not fit.

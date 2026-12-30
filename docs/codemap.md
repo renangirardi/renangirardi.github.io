@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`contact-footer`).
+> of truth. Updated 2026-12-30 by Artificer (`site-header`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`. In the `services` row, `utils` is `page-language` and
@@ -14,6 +14,7 @@
 | `src/app/core/utils/calculate-age/` | Age in years from a date | — |
 | `src/app/core/utils/simple-icons-slugs/` | Technology name to icon id | — |
 | `src/app/core/utils/page-language/` | Language of an address, in a language, of a part | — |
+| `src/app/core/utils/current-page-mark/` | Whether a link is to the page shown | — |
 | `src/app/core/utils/translated-text/` | Texts in two languages; blank ones | page-language |
 | `src/app/core/utils/list-page-addresses/` | Page files needed; languages missing | page-language |
 | `src/app/core/utils/find-loose-styles/` | Colors and fonts written outside the tokens | — |
@@ -25,7 +26,7 @@
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
 | `src/app/shared/components/button/` | Button that navigates to a route | — |
 | `src/app/shared/components/footer/` | Footer of every page: the contact | content, services |
-| `src/app/shared/components/header/` | Header of every page | services, content |
+| `src/app/shared/components/header/` | Top bar | services, content, current-page-mark |
 | `src/app/shared/components/image-gallery/` | Enlargeable image grid | models, services |
 | `src/app/shared/components/image-slider/` | Slider for a list of images | — |
 | `src/app/shared/components/resume-download/` | PDF link | content, services, translated-text |
