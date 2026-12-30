@@ -17,7 +17,7 @@ None is installed. **Missing**:
 - Audit of the running site, score 90 or more. There is no preview
   deployment (`ship.md`, "Host"), so it would run against a local
   production build. Proposed: Lighthouse (to confirm). Every address needs
-  to be in the list, in both languages once they exist.
+  to be in the list, in both languages.
 
 ## Design tokens
 - Today: CSS variables in `src/styles.css` (six colors, page width, two

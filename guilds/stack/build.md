@@ -39,7 +39,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 | Guild name | Folder here |
 |---|---|
 | `/lib` (pure logic) | `src/app/core/utils/`; its types: `src/app/core/models/` |
-| Data access | `src/app/core/services/` |
+| Data access, page language | `src/app/core/services/` |
 | Site content | `src/app/core/content/` |
 | `/components` | `src/app/shared/components/`, `src/app/features/components/` |
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
@@ -53,6 +53,9 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 - A service is an Angular class, so it is not pure logic. It gets data and
   hands it over: any rule or calculation on that data goes to
   `src/app/core/utils/`, where the coverage threshold applies.
+- `src/app/core/services/` also holds the page-language service, which says
+  the language of the page shown. Its rule is in
+  `src/app/core/utils/page-language/`.
 - Static files are in `public/`, copied to the root of the build.
 
 ## Module boundaries

@@ -56,8 +56,10 @@
 
 ## Layers
 - **Pure logic** (`src/app/core/utils/`): plain Jasmine, without `TestBed`.
-- **Services** (`src/app/core/services/`): `TestBed`, with the real content
-  and no fake.
+- **Services** (`src/app/core/services/`): `TestBed`. The content services
+  use the real content and no fake. The page-language service
+  (`language.service.ts`, rule in `src/app/core/utils/page-language/`) reads
+  no content.
 - **UI** (`src/app/shared/`, `src/app/features/`, `src/app/core/directives/`):
   `TestBed`; act on the rendered page and check what it shows.
   - A component needs a test when its template has an event binding
