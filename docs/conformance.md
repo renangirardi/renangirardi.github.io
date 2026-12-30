@@ -80,7 +80,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
    - `cv-education.component.ts`, certificate order: `resume-certificates`
    - `image-gallery.component.ts`, which images to show: `about-gallery`
    - `image-slider.component.ts`, next and previous image: `project-page`
-   - `homepage-banner.component.ts`, slide rotation: `home-opening`
+   - `homepage-banner.component.ts`, rotation: removed by `home-opening`
 7. `src/app/core/` holds pure logic, Angular services and a UI directive
    together. The profile gives each sub-folder its role, so no file needs to
    move (`guilds/stack/build.md`, "Folders"). ADR 0002.
@@ -132,14 +132,14 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     checks each entry against its model.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
-28. Home entries, `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
+28. Rest of Home, `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: `resume-certificates`. Reduced motion: `steady-pages`.
 31. `contact-footer` (script). The text font is in the site since
     `visual-identity`; Material Symbols still comes from Google. The content part
     is done by `content-in-repository`.
-32. `about-gallery`, `contact-footer`, `home-opening`. `content-in-repository`
+32. `about-gallery`, `contact-footer`; `home-opening` did its part. `content-in-repository`
     removed the services' requests and their error handling.
 33. `content-in-repository` tests the content through the services.
     `test-suite-repair` took the tests off the network.

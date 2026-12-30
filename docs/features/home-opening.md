@@ -27,7 +27,8 @@ in Portuguese.
 - The button is the shared `app-button`, `primary` and `medium`. It leads to the projects page in
   the page's language: `/projects` or `/pt/projects`.
 
-**Look**, from the approved design (`docs/approved/design/Main.dc.html`, section `top`), in px:
+**Look**, from the approved design (`docs/approved/design/Main.dc.html`, section `top`), with the
+space and illustration adjusted by the developer (see Decided), in px:
 
 | Part | Values |
 |---|---|
@@ -35,9 +36,9 @@ in Portuguese.
 | Title | `clamp(22px, 2.4vw, 30px)`, line 1.2, weight 700, accent |
 | Paragraph | 19px, line 1.5, at most 46ch, softer text |
 | Layout | centered column, at most 1200px, 22px between parts, 8px more above the button |
-| Space | above `clamp(400px, 47vw, 600px)`; below 88px; sides `max(5vw, 20px)` |
-| Illustration | behind the text, centered, `max(860px, 88vw)` up to 1240px wide, top at -40px |
-| Illustration fade | vertical: clear at 3%, full from 22% to 74%, clear again at 100% |
+| Space | above `clamp(235px, 21.5vw, 275px)`; below 88px; sides `max(5vw, 20px)` |
+| Illustration | behind the text, centered, `clamp(600px, 68vw, 870px)` wide, never wider than the page, top at `clamp(-110px, calc(10px - 9.4vw), -25px)` |
+| Illustration fade | vertical: clear at the top edge of the section, full above the brows, full to 74%, clear at 100% |
 
 - **Illustration.** `abyss-eyes.svg` from the project's shared files, the design's
   `images/cthulhu-hero.svg`, copied unchanged into this repository. It is decorative (`alt=""`) and
@@ -79,7 +80,7 @@ Constraints; the mechanism is otherwise free:
    banner's code are no longer in the repository.
 5. **Built site, checked by an agent.** After `npm run build`, in a browser, on `/` and `/pt` at
    1280x800, 375x667, 320x568 and 1920x1080:
-   - Sizes, colors, order and spacing match the Look table, and screenshots match the design.
+   - Sizes, colors, order and spacing match the Look table, and screenshots match the design, as adjusted.
    - Each text has at least 4.5:1, or 3:1 if large, against the lightest pixel drawn behind it,
      illustration included.
    - No text is cut or overlaps, the page has no horizontal scroll, and the button's focus outline
@@ -121,7 +122,7 @@ stop and report; do not edit it.
 - **The illustration fails or is slow to load**: texts and button are in place and readable on the
   dark background, with no broken-image icon or text in its place.
 - **Narrow screens**: the name may break between "Renan" and "Girardi", never inside a word.
-- **Wide screens**: past 1240px the illustration stops growing and shows no hard edge at its sides.
+- **Wide screens**: past 1280px the illustration stops growing and shows no hard edge at its sides.
 - **Text at 200% zoom**: nothing is cut; the section grows.
 - **Global styles**: `p` is left-aligned with line height 2 in `src/styles.css`, and `rem` changes
   size at two widths. The opening keeps the design's values.
@@ -129,15 +130,11 @@ stop and report; do not edit it.
 
 ## Open questions / assumptions
 
-### For the developer, each with a proposed default
-- **Space above the name.** Measured on the built site at 1280x800: with the approved spacing the
-  name starts at 736px and the button at 1046px, so the first screen cuts the name in half. The
-  current top bar is taller (136px) than the design's. Proposed: a smaller Cthulhu, set higher
-  (`clamp(600px, 68vw, 870px)` wide, about 235 to 275px above the name), so that the eyes, name,
-  title and button all fit the first screen. Alternative: keep the approved spacing. Less space
-  alone does not work: the text covers the eyes.
-- **The résumé button.** Proposed: leave it out until `resume-pdf`, because there is no PDF.
-  Alternative: show it now, leading to the Résumé page, with a label that is not "Download".
+### Decided by the developer (2026-12-30)
+- **A smaller Cthulhu, set higher**, so that at 1280x800 the eyes, name, title and button all fit
+  the first screen. With the design's spacing the name started at 736px and was cut in half. Seen
+  by the developer as a simulation on the built site.
+- **No résumé button** until `resume-pdf`, because there is no PDF.
 
 ### Assumptions
 - "See projects" leads to the projects page, not to `#projects` as in the design, because that

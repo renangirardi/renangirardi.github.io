@@ -1,0 +1,21 @@
+<section class="opening" [attr.lang]="language.current">
+  <img
+    class="opening__illustration"
+    src="assets/images/homepage/abyss-eyes.svg"
+    alt=""
+    width="640"
+    height="760"
+  />
+  <div class="opening__content">
+    <h1 class="opening__name">{{ language.text(texts.name) }}</h1>
+    <p class="opening__title">{{ language.text(texts.title) }}</p>
+    <p class="opening__paragraph">{{ language.text(texts.paragraph) }}</p>
+    <app-button
+      class="opening__button"
+      [style]="'primary'"
+      [size]="'medium'"
+      [text]="language.text(texts.projectsButton)"
+      [routerLink]="language.address('/projects')"
+    ></app-button>
+  </div>
+</section>

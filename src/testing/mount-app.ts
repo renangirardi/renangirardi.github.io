@@ -21,8 +21,7 @@ export function mountApp() {
   };
 
   beforeEach(() => {
-    // Keeps the banner's repeating timer and the LinkedIn script away.
-    spyOn(window, 'setInterval');
+    // Keeps the LinkedIn script away.
     spyOn(ContactComponent.prototype, 'loadLinkedInScript');
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     mounted.router = TestBed.inject(Router);

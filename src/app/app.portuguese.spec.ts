@@ -18,8 +18,7 @@ describe('The whole site under /pt', () => {
   restoreDocument();
 
   beforeEach(() => {
-    // Keeps the banner's repeating timer and the LinkedIn script away.
-    spyOn(window, 'setInterval');
+    // Keeps the LinkedIn script away.
     spyOn(ContactComponent.prototype, 'loadLinkedInScript');
     TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
     router = TestBed.inject(Router);
@@ -62,6 +61,16 @@ describe('The whole site under /pt', () => {
     );
   }
 
+  // The part of Home that is in Portuguese; on English pages it is in English.
+  const OPENING = 'app-homepage-opening';
+
+  // The text of the contents, without that of the opening.
+  function textOutsideOpening(): string {
+    const copy = contents().cloneNode(true) as HTMLElement;
+    copy.querySelector(OPENING)?.remove();
+    return copy.textContent!;
+  }
+
   const menu = ['Sobre', 'Currículo', 'Projetos'];
   const footerLine = `Copyright © ${new Date().getFullYear()} Renan Girardi. Todos os direitos reservados.`;
 
@@ -79,12 +88,12 @@ describe('The whole site under /pt', () => {
 
     it(`shows at ${portuguese} the contents of ${english}, with the menu and footer in Portuguese`, async () => {
       await open(english);
-      const expected = contents().textContent;
+      const expected = textOutsideOpening();
 
       await open('/pt/about');
       await open(portuguese);
 
-      expect(contents().textContent).toBe(expected);
+      expect(textOutsideOpening()).toBe(expected);
       expect(textsOf('.nav a')).toEqual(menu);
       expect(textsOf('.header__contact-link button')).toEqual(['Contato']);
       expect(textsOf('.mobile-menu a:not([lang])')).toEqual([
@@ -92,9 +101,26 @@ describe('The whole site under /pt', () => {
         'Contato',
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
-      // The page contents are still in English; the rest follows the page.
+      // The page contents are still in English, but for the opening of Home.
       expect(contents().getAttribute('lang')).toBe('en');
-      expect(contents().querySelector('[lang]:not([lang="en"])')).toBeNull();
+      const marked = Array.from(
+        contents().querySelectorAll('[lang]:not([lang="en"])'),
+      );
+      if (english === '/') {
+        const opening = contents().querySelector(`${OPENING} > [lang]`)!;
+        expect(marked).toEqual([opening]);
+        expect(opening.getAttribute('lang')).toBe('pt-BR');
+        expect(
+          textsOf(`${OPENING} h1, ${OPENING} p, ${OPENING} button`),
+        ).toEqual([
+          'Renan Girardi',
+          'Engenheiro fullstack sênior',
+          'Crio produtos web e mobile de ponta a ponta, de interfaces em Angular e React a APIs em Node.js. Na Dell Technologies desde 2020, hoje como engenheiro de software sênior.',
+          'Ver projetos',
+        ]);
+      } else {
+        expect(marked).toEqual([]);
+      }
       for (const part of ['app-header', 'app-footer']) {
         const marked = app.querySelector(part)!.closest('[lang]')!;
         expect(marked.getAttribute('lang')).withContext(part).toBe('pt-BR');
@@ -144,7 +170,7 @@ describe('The whole site under /pt', () => {
   const pages: Record<string, string[][]> = {
     '/pt': [
       header,
-      ['View my portfolio', '/pt/projects'],
+      ['Ver projetos', '/pt/projects'],
       ['Learn more about me', '/pt/about'],
       ['View the whole experience', '/pt/resume'],
       ['View all education', '/pt/resume'],

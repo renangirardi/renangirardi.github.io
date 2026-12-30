@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`visual-identity`).
+> of truth. Updated 2026-12-30 by Artificer (`home-opening`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.
@@ -29,7 +29,7 @@
 | `src/app/shared/components/skill-bar/` | Bar with a skill percentage | — |
 | `src/app/shared/components/tag/` | Technology label | simple-icons |
 | `src/app/features/components/` | Blocks used by several pages | button, services |
-| `src/app/features/pages/homepage/` | Home page | models, services, directives, button |
+| `src/app/features/pages/homepage/` | Home page | content, models, services, directives, button |
 | `src/app/features/pages/about-me/` | About me | directives, calculate-age, image-gallery, blocks |
 | `src/app/features/pages/cv/` | CV page | models, services, directives, tag, skill-bar, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |

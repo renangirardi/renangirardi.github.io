@@ -1,0 +1,78 @@
+.opening {
+  position: relative;
+  overflow: hidden;
+  padding: 0 max(5vw, 20px);
+}
+
+/* Behind the text. The fade is clear where the section starts, however far
+   above it the illustration begins, and full above the brows. The global
+   `img` rule keeps it no wider than the page on narrow screens, as in the
+   simulation the developer approved. */
+.opening__illustration {
+  --illustration-top: clamp(-110px, calc(10px - 9.4vw), -25px);
+  position: absolute;
+  top: var(--illustration-top);
+  left: 50%;
+  width: clamp(600px, 68vw, 870px);
+  transform: translateX(-50%);
+}
+
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+  .opening__illustration {
+    mask-image: linear-gradient(
+      transparent calc(-1 * var(--illustration-top)),
+      var(--color-background) 22%,
+      var(--color-background) 74%,
+      transparent 100%
+    );
+  }
+}
+
+.opening__content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(235px, 21.5vw, 275px) 0 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.opening__name,
+.opening__title,
+.opening__paragraph {
+  text-align: center;
+}
+
+.opening__name {
+  font-size: clamp(52px, 9.4vw, 128px);
+  line-height: 0.95;
+  font-weight: var(--font-weight-black);
+  letter-spacing: -0.035em;
+  color: var(--color-text-strong);
+}
+
+.opening__title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.opening__paragraph {
+  max-width: 46ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+@supports (text-wrap: pretty) {
+  .opening__paragraph {
+    text-wrap: pretty;
+  }
+}
+
+.opening__button {
+  margin-top: 8px;
+}

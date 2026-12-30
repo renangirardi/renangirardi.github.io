@@ -2,10 +2,11 @@
 // catches an empty one. Add to the object every new set of translated texts.
 import { listBlankTexts } from '../utils/translated-text/translated-text';
 import { INTERFACE_TEXTS } from './interface-texts';
+import { OPENING_TEXTS } from './opening-texts';
 
 describe('Texts in two languages', () => {
   it('have both languages filled in', () => {
-    const blank = listBlankTexts({ INTERFACE_TEXTS });
+    const blank = listBlankTexts({ INTERFACE_TEXTS, OPENING_TEXTS });
 
     expect(blank)
       .withContext(`no translation for ${blank.join(', ')}`)
