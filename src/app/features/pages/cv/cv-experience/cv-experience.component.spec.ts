@@ -12,6 +12,7 @@ const SECTION = 'app-cv-experience';
 const CONTENTS = 'app-header + div';
 // Also translated; found by position, so that a missing `lang` fails.
 const SUMMARY = 'app-cv-summary > section:first-child';
+const SKILLS = 'app-cv-skills';
 
 describe('Résumé experience on the site', () => {
   restoreDocument();
@@ -125,9 +126,12 @@ describe('Résumé experience on the site', () => {
       await site.open(address);
 
       const summary = site.app.querySelector(SUMMARY)!;
+      const skills = site.app.querySelector(SKILLS)!;
       let outside = 0;
       for (const node of site.textNodes(CONTENTS)) {
-        const inside = section().contains(node) || summary.contains(node);
+        const inside = [section(), summary, skills].some((part) =>
+          part.contains(node),
+        );
         if (!inside) outside++;
         expect(node.parentElement!.closest('[lang]')!.getAttribute('lang'))
           .withContext(node.data.trim())

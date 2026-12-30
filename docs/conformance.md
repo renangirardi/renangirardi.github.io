@@ -32,7 +32,7 @@ Measured at commit fa5991d, in a temporary copy, with Node 26.15.1:
 | 9 | Ops/Infra, "Environment strategy" | GitHub Pages | Loremaster | accept |
 | 10 | Monitoring, 3 rules (note 10) | GitHub Pages | Loremaster | accept |
 | 11 | Ops/Infra, "Deploy platform" | `npm run deploy` | Loremaster | tooling |
-| 12 | Code Style, "Tooling" (format) | 30 files | Artificer | tooling |
+| 12 | Code Style, "Tooling" (format) | 29 files | Artificer | tooling |
 | 13 | Code Style, "File size" | CSS and HTML files | Artificer | accept |
 | 14 | UX/Frontend, accessibility | no template lint | Artificer | tooling |
 | 15 | Stack profile, Node version | `package.json` | Artificer | tooling |
@@ -92,12 +92,12 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 11. A deploy is published from a local folder, so it may match no commit.
     Direction: publish from CI, started by hand. It comes after row 4's CI.
     ADR 0001.
-12. `npm run format:check` fails: 22 TypeScript, 4 HTML, 2 CSS files and 2
+12. `npm run format:check` fails: 21 TypeScript, 4 HTML, 2 CSS files and 2
     `tsconfig` files (2026-12-30). Proposed: one formatting-only commit, now that
     `clean-clone-build` is done and build and tests can show nothing broke. It
     still needs the developer's explicit yes then.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 287.
+    file is over 300 lines today; the largest is `src/styles.css`, at 278.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in
@@ -132,7 +132,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     checks each entry against its model.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
-28. `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
+28. `contact-footer`, `site-header`, `about-gallery`, `project-page`. `resume-skills`: done.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: `resume-certificates`. Reduced motion: `steady-pages`.
@@ -144,7 +144,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 33. `content-in-repository` tests the content through the services.
     `test-suite-repair` took the tests off the network.
 34. Done by `unused-files-cleanup` and `home-projects`, which removed the switched-off section.
-35. 3 unused packages removed by `clean-clone-build`; the whole icon library stays for
-    `resume-skills`.
+35. 3 unused packages removed by `clean-clone-build`. Done by `resume-skills`: only the icons
+    used are imported from the icon library.
 36. Comments: done by `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).
 38. No longer applies: old author addresses were replaced in the history.

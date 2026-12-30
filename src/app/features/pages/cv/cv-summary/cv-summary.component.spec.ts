@@ -1,8 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
 
 import { CvSummaryComponent } from './cv-summary.component';
-import { FadeInDirective } from '../../../../core/directives/fade-in.directive';
 import { mountApp } from '../../../../../testing/mount-app';
 import { restoreDocument } from '../../../../../testing/restore-document';
 
@@ -23,43 +21,6 @@ describe('CvSummaryComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
-  it('should render the "Core Competencies" section', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(
-      compiled.querySelector('.cv-summary-container__skills h3')?.textContent,
-    ).toContain('Core Competencies');
-  });
-
-  it('keeps the fade-in on the skills block, and on nothing else', () => {
-    const faded = fixture.debugElement.queryAll(By.directive(FadeInDirective));
-
-    expect(faded.length).toBe(1);
-    const block = faded[0].nativeElement as HTMLElement;
-    expect(block.classList).toContain('fade-in');
-    expect(block.parentElement).toBe(
-      fixture.nativeElement.querySelector(':scope > section:nth-child(2)'),
-    );
-    expect(block.querySelectorAll('app-skill-bar').length).toBe(19);
-  });
-
-  it('should render multiple SkillBarComponent instances', () => {
-    const skillBars = fixture.debugElement.queryAll(By.css('app-skill-bar'));
-    expect(skillBars.length).toBeGreaterThan(0);
-  });
-
-  it('should render Technical Skills, Soft Skills and Languages sections', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(
-      compiled.querySelector('.cv-summary-container__skills-list')?.textContent,
-    ).toContain('Technical Skills');
-    expect(
-      compiled.querySelector('.cv-summary-container__skills-list')?.textContent,
-    ).toContain('Soft Skills');
-    expect(
-      compiled.querySelector('.cv-summary-container__skills-list')?.textContent,
-    ).toContain('Languages');
-  });
 });
 
 // The `resume-summary` Brief, criteria 1 to 3. Its "Look" table is in the
@@ -79,33 +40,6 @@ const PORTUGUESE = {
     'Engenheiro fullstack sênior, trabalho com Angular, React e Node.js. Trabalho com web desde 2010, quando comecei a criar sites em WordPress como analista de marketing, e estou na Dell Technologies desde 2020.',
 };
 
-// The skills, which stay in English.
-const SKILLS = [
-  'Core Competencies',
-  'Technical Skills',
-  'TypeScript',
-  'HTML/CSS',
-  'JavaScript',
-  'Angular',
-  'Node.js',
-  'React',
-  'React Native',
-  'Figma',
-  'Next.js',
-  'MongoDB',
-  'Soft Skills',
-  'Communication',
-  'Teamwork',
-  'Problem-solving',
-  'Adaptability',
-  'Leadership',
-  'Empathy',
-  'Languages',
-  'Portuguese',
-  'English',
-  'Spanish',
-];
-
 const REMOVED = [
   'Career Objectives',
   'Professional Summary',
@@ -117,7 +51,6 @@ const REMOVED = [
 
 // Found by position, so that a missing `lang` fails.
 const SUMMARY = 'app-cv-summary > section:first-child';
-const SKILLS_SECTION = 'app-cv-summary > section:nth-child(2)';
 
 describe('Résumé summary on the site', () => {
   restoreDocument();
@@ -156,10 +89,7 @@ describe('Résumé summary on the site', () => {
       const section = find(SUMMARY);
       const all = Array.from(section.querySelectorAll<HTMLElement>('*'));
 
-      expect(Array.from(host.children, (e) => e.tagName)).toEqual([
-        'SECTION',
-        'SECTION',
-      ]);
+      expect(Array.from(host.children, (e) => e.tagName)).toEqual(['SECTION']);
       expect(
         Array.from(
           section.querySelectorAll('h1, h2, h3, h4, h5, h6, p'),
@@ -179,18 +109,11 @@ describe('Résumé summary on the site', () => {
       ).toEqual([]);
     });
 
-    it(`keeps the skills' texts at ${address}`, async () => {
-      await site.open(address);
-
-      expect(site.textsOf(SKILLS_SECTION)).toEqual(SKILLS);
-    });
-
-    it(`has ${lang} around the summary and en around the skills at ${address}`, async () => {
+    it(`has ${lang} around the summary at ${address}`, async () => {
       await site.open(address);
 
       expect(languagesAround(SUMMARY)).toEqual([lang, lang]);
       expect(find(SUMMARY).getAttribute('lang')).toBe(lang);
-      expect(languagesAround(SKILLS_SECTION)).toEqual(SKILLS.map(() => 'en'));
       expect(find('app-cv-summary').querySelectorAll('[lang]').length).toBe(1);
     });
   }

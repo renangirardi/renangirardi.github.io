@@ -61,6 +61,13 @@ Summary of the Résumé, built site, checked by a script and by screenshots,
 heading and 15.2:1 for the paragraph. No text is cut or overlaps, also with the
 section's text at 200%; no Tab stop. The section adds no horizontal scroll.
 
+Skills of the Résumé, built site, checked by a script and by screenshots,
+2026-12-30 (`resume-skills`), on the same addresses and sizes: 19.65:1 for the
+heading and 17.5:1 for the group names and items. No text is cut or overlaps,
+also with the section's text at 200%, where long words break inside on phones;
+no Tab stop. The section adds no horizontal scroll: the page keeps its 3 px at
+320 px.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only. The closed mobile menu is still in the tab order; it now opens

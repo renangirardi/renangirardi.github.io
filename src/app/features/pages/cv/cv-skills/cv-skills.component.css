@@ -1,0 +1,71 @@
+/* The global sizes are in `rem`, which changes with the width of the screen.
+   This section keeps the design's values in px. */
+.skills {
+  padding: 72px max(5vw, 20px) 104px;
+  color: var(--color-text);
+}
+
+.skills__column {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.skills__heading {
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+/* On a phone, with enlarged text, a long word breaks rather than leave the
+   screen. */
+@media (max-width: 600px) {
+  .skills {
+    overflow-wrap: anywhere;
+  }
+}
+
+.groups {
+  list-style: none;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 64px;
+  padding: 20px 0;
+  border-top: 1.5px solid var(--color-border);
+}
+
+.group__name {
+  flex: 1 1 240px;
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+}
+
+/* The large grow factor gives this side nearly all the spare width. */
+.group__items {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.group__item {
+  padding: 5px 12px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}

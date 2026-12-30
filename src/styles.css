@@ -180,15 +180,6 @@ img {
   background-color: var(--color-background);
 }
 
-/* MISC */
-
-.divider {
-  height: 1px;
-  width: 100%;
-  margin-top: 1.6rem;
-  background-color: var(--color-border);
-}
-
 /******** FADE-IN ANIMATION ********/
 
 @keyframes fadeInSlideDown {

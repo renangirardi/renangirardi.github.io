@@ -1,0 +1,18 @@
+<section class="skills" [attr.lang]="language.current">
+  <div class="skills__column">
+    <h2 class="skills__heading">{{ language.text(texts.heading) }}</h2>
+
+    <ul class="groups">
+      @for (group of texts.groups; track group.name.en) {
+        <li class="group">
+          <h3 class="group__name">{{ language.text(group.name) }}</h3>
+          <ul class="group__items">
+            @for (item of group.items; track item) {
+              <li class="group__item">{{ label(item) }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -127,7 +127,7 @@ The first four entries share one branch, in this order, and one pull request whe
 - **guildhall-page** — `planned`. Guildhall in the case format.
 - **storva-page** — `planned`. Storva in the case format.
 - **sticker-story-page** — `planned`. Sticker Story in the case format.
-- **this-site-page** — `planned`. This site in the case format.
+- **this-site-page** — `planned`. This site as a case; its data still lists "Skill Bar Component".
 
 ### Planned: Résumé
 
@@ -135,8 +135,8 @@ The first four entries share one branch, in this order, and one pull request whe
   Replaces the objectives, summary and picture. Detail: `docs/features/resume-summary.md`.
 - **resume-experience** — `done`. Six jobs with what he did, in both languages, adding the
   senior role at Dell and Decision IT. Detail: `docs/features/resume-experience.md`.
-- **resume-skills** — `planned`. Technologies in groups, without percentages; replaces the skill
-  bars. Loads only the icons it uses.
+- **resume-skills** — `done`. Technologies in groups replace the skill bars. Loads only the
+  icons it uses. Detail: `docs/features/resume-skills.md`.
 - **resume-certificates** — `planned`. Degrees kept, a few certificates highlighted and the rest
   behind "see all". Replaces the current sortable list.
 - **resume-pdf** — `planned`. Résumé download in English and Portuguese, without an e-mail

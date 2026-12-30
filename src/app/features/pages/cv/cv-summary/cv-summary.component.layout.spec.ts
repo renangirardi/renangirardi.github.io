@@ -104,12 +104,11 @@ describe('Résumé summary motion and layout', () => {
     });
   }
 
-  // The space before the skills is the old section's own top padding.
-  for (const [width, sides, before] of [
-    [1600, 80, 90],
-    [1280, 64, 90],
-    [900, 45, 50.4],
-    [375, 20, 36],
+  for (const [width, sides] of [
+    [1600, 80],
+    [1280, 64],
+    [900, 45],
+    [375, 20],
   ] as const) {
     it(`keeps the design's spacing and column at ${width} px`, async () => {
       const page = await render();
@@ -119,14 +118,11 @@ describe('Résumé summary motion and layout', () => {
         const column = box(section.firstElementChild!);
         const heading = box(section.querySelector('h2')!);
         const text = box(section.querySelector('p')!);
-        // Read in the same task, before the fade-in can move the block.
-        const skills = page.querySelector('section:nth-child(2) > div')!;
         return {
           padding: styleOf(section).padding,
           background: styleOf(section).backgroundColor,
           column: [column.left, column.width],
           between: Math.round(text.top - heading.bottom),
-          before: Math.round((box(skills).top - box(section).bottom) * 10) / 10,
         };
       });
 
@@ -138,7 +134,6 @@ describe('Résumé summary motion and layout', () => {
         background: 'rgba(0, 0, 0, 0)',
         column: [sides + (inner - columnWidth) / 2, columnWidth],
         between: 24,
-        before,
       });
     });
   }

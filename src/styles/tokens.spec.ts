@@ -65,12 +65,6 @@ const rows: Row[] = [
   ...across(accents, pages, 4.5, 'accent text and links'),
   ...across(['onPrimary'], accents, 4.5, 'primary button'),
   ...across(edges, pages, 3, 'control border or focus outline'),
-  ...across(
-    ['borderStrong', 'textMuted', 'primary'],
-    ['border'],
-    3,
-    'skill bar fill on its track',
-  ),
   ...across(['textStrong', 'primary'], ['imageOverlay'], 4.5, 'project card'),
   ...across(
     ['textStrong', 'primary'],
