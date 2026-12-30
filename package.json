@@ -16,6 +16,10 @@
     "test:coverage": "ng test --code-coverage",
     "deploy": "npx angular-cli-ghpages --dir=dist/angular-site/browser",
     "check-code": "eslint . && node scripts/check-loose-styles.mjs",
+    "check:markdown": "node scripts/check-markdown-size.mjs",
+    "check:pages": "node scripts/check-page-files.mjs",
+    "test:ci": "npm run test:coverage -- --watch=false --browsers=ChromeHeadless --reporters=dots,seed --progress=false",
+    "check:ci": "npm run check-code && npm run check:markdown && npm run format:check && npm run typecheck && npm run test:ci && npm run audit:deps && npm run build && npm run check:pages",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json",
     "format:check": "prettier --check .",
     "audit:deps": "npm audit --audit-level=high"
