@@ -124,6 +124,24 @@
         "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "done", "checkpoint": "approved" }
       }
+    },
+    {
+      "slug": "portuguese-addresses",
+      "brief": "docs/features/portuguese-addresses.md",
+      "status": "in-progress",
+      "note": "Split from bilingual-site; the developer approved the split and the same address words under /pt on 2026-12-30. The other slices are bilingual-texts and language-alternates.",
+      "forgedAt": "2026-12-30T10:26:54Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T10:05:02Z",
+        "passing": 226,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "pending" },
+        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
+      }
     }
   ],
   "deploys": []

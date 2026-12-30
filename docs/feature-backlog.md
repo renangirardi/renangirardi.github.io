@@ -72,8 +72,14 @@ The first four entries share one branch, in this order, and one pull request whe
 - **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
   page with a way back instead of an empty or broken one. A `**` route makes the build fail until
   `list-page-addresses` skips it.
-- **bilingual-site** — `planned`. English at the main address and Portuguese under `/pt`, with the
-  mechanism that later entries use to supply their texts in both languages.
+- **portuguese-addresses** — `in-progress`. Every page also opens under `/pt`, in the same words,
+  with links that stay in the language; the texts there are still English. First of three slices of
+  the former `bilingual-site`. Detail: `docs/features/portuguese-addresses.md`.
+- **bilingual-texts** — `planned`. The format later entries use to supply texts in both languages,
+  with a check for missing ones. First used for menu, footer and tab titles, plus a minimal language
+  link that keeps the page. Comes before any entry that brings new texts.
+- **language-alternates** — `planned`. Each page tells search engines about its version in the other
+  language (`hreflang`). Comes after the page entries, when the Portuguese texts exist.
 - **visual-identity** — `planned`. The approved dark look: colors, type, logo and Cthulhu
   illustration style and buttons (`app-button`), shared by all pages; replaces the current colors
   and logo. Known defect: images have no dimensions, so the page shifts as they load.
