@@ -19,11 +19,11 @@ ones. The developer approved every Portuguese text below on 2026-12-30.
 
 **Dell Technologies**, then the tags Angular, Node.js, Express, MongoDB, Adobe Target:
 > I design and build internal tools for test monitoring and management. I also develop A/B tests
-> for Dell’s global e-commerce and act as focal point between development, QA and performance
+> for Dell’s global e‑commerce and act as focal point between development, QA and performance
 > analysis.
 
 > Projeto e desenvolvo ferramentas internas de monitoramento e gestão de testes. Também desenvolvo
-> testes A/B para o e-commerce global da Dell, como ponto focal entre desenvolvimento, QA e análise
+> testes A/B para o e‑commerce global da Dell, como ponto focal entre desenvolvimento, QA e análise
 > de resultados.
 
 **Guildhall**, two paragraphs, then the tags Node.js, CLI, Claude Code. Agents, in order: Herald,

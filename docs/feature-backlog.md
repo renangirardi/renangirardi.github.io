@@ -101,9 +101,9 @@ The first four entries share one branch, in this order, and one pull request whe
 
 - **home-opening** — `done`. Name, title, short introduction, Cthulhu illustration and a button to
   the projects, in both languages. Detail: `docs/features/home-opening.md`.
-- **home-projects** — `in-progress`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
-  Sticker Story. Replaces a half-built section that is switched off and holds sample content.
-  Detail: `docs/features/home-projects.md`.
+- **home-projects** — `done`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
+  Sticker Story, right after the opening, in both languages. Detail:
+  `docs/features/home-projects.md`.
 - **home-approach** — `planned`. Portrait and two short texts: business background, and working
   with AI agents. Replaces the current introduction and AI sections.
 - **home-experience** — `planned`. Short list of jobs, periods and companies. Replaces the current
