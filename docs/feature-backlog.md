@@ -99,10 +99,8 @@ The first four entries share one branch, in this order, and one pull request whe
 
 ### Planned: Home
 
-- **home-opening** — `planned`. Name, title, short introduction, Cthulhu illustration and a button
-  to the projects. Replaces the current welcome banner and its image slider.
-  Known defect: `homepage-banner.component.css` has a `change-image` animation that nothing uses and
-  that names images at paths that do not exist.
+- **home-opening** — `done`. Name, title, short introduction, Cthulhu illustration and a button to
+  the projects, in both languages. Detail: `docs/features/home-opening.md`.
 - **home-projects** — `planned`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
   Sticker Story. Replaces a half-built section that is switched off and holds sample content.
   Known defect: `homepage.component.html` has a value, `quaternary-background`, with no attribute.

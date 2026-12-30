@@ -112,17 +112,18 @@ detailed. They name the decision to take, not the answer.
    `404.html` identical to `index.html`, so an unknown address shows the
    shell with status 404.
 2. **Generating pages at build time** — `language-alternates`.
-   Angular's package for this (`@angular/ssr`) is not installed. Four places
+   Angular's package for this (`@angular/ssr`) is not installed. Three places
    use browser-only features while a component starts, and would fail
-   outside a browser: the home banner, the project list, the contact page
-   and the fade-in directive.
+   outside a browser: the project list, the contact page and the fade-in
+   directive.
 3. **Two languages under `/pt`** — `bilingual-texts`, and every entry with
    text. Settled: one build, the addresses under `/pt`, the language decided
    by the address alone, and links and `<html lang>` that follow it
    ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts
    in two languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the
-   menu, footer and tab titles written in it. Left: the page texts. Page
-   contents are still in English, and marked `en` (`app.component.html`).
+   menu, footer and tab titles written in it. The opening of Home is translated
+   and marked with the page's language. Left: the other page texts, still in
+   English and marked `en` (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The format gives one text in two languages one type, usable in interface
    texts and content files, with a check for a missing or empty side. The

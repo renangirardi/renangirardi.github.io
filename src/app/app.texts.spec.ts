@@ -180,7 +180,13 @@ describe('The site in two languages: texts, titles and marking', () => {
         const contents = site.textNodes('app-header + div');
         expect(contents.length).toBeGreaterThan(0);
         for (const node of contents) {
-          expect(languageAround(node)).withContext(node.data.trim()).toBe('en');
+          // At /pt, the opening of Home is the only part translated so far.
+          const translated =
+            address === '/pt' &&
+            node.parentElement!.closest('app-homepage-opening') !== null;
+          expect(languageAround(node))
+            .withContext(node.data.trim())
+            .toBe(translated ? 'pt-BR' : 'en');
         }
         expect(document.documentElement.lang).toBe(language);
       });

@@ -8,9 +8,6 @@ describe('HomepageComponent', () => {
   let fixture: ComponentFixture<HomepageComponent>;
 
   beforeEach(async () => {
-    // Keeps the banner's repeating timer, which nothing stops, from starting.
-    spyOn(window, 'setInterval');
-
     await TestBed.configureTestingModule({
       imports: [HomepageComponent, RouterModule.forRoot([])],
     }).compileComponents();

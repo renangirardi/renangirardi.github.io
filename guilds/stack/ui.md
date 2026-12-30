@@ -61,8 +61,7 @@ Found while documenting; not a full accessibility review.
   (`header.component.html`), the project cards (`portfolio.component.html`),
   the gallery and its close button (`image-gallery.component.html`), and
   the arrows and dots of the slider (`image-slider.component.html`).
-- Images with no `alt`: `homepage-about`, `homepage-banner`,
-  `image-slider`, and the enlarged image of `image-gallery`.
+- Images with no `alt`: `homepage-about`, `image-slider`, and the enlarged image of `image-gallery`.
 - An `<h1>` in both the header and the footer.
 - Two tab stops for one button: where the page imports `RouterModule`,
   `routerLink` applies to `app-button` and again to its inner `<button>`

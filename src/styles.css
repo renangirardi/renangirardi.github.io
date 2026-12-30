@@ -284,20 +284,6 @@ img {
     width: 100%;
   }
 
-  .image-slider {
-    width: 55%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    top: auto;
-    bottom: 8rem;
-  }
-
-  .circle-background {
-    height: auto;
-    width: 80%;
-    aspect-ratio: 1 / 1;
-  }
-
   .portfolio__latest-works {
     flex-direction: column;
   }

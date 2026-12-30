@@ -23,6 +23,13 @@ Built site, checked by a script and by screenshots, 2026-12-30
 - Not checked: LinkedIn's badge (not loaded there), the open list of the
   certificate order, and the Home section that is switched off.
 
+Opening of Home, built site, checked by a script, 2026-12-30 (`home-opening`),
+on `/` and `/pt` at 1280x800, 375x667, 320x568 and 1920x1080, against the
+lightest pixel behind each text, illustration included: the lowest ratios were
+5.25:1 for the name, 6.17:1 for the title, 8.67:1 for the paragraph and 11.02:1
+for the button label. No horizontal scroll, one Tab stop on the button, and
+its focus outline shows whole.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only. The closed mobile menu is still in the tab order; it now opens

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule, NgIf } from '@angular/common';
 
-import { HomepageBannerComponent } from './homepage-banner/homepage-banner.component';
+import { HomepageOpeningComponent } from './homepage-opening/homepage-opening.component';
 import { HomepageAboutComponent } from './homepage-about/homepage-about.component';
 import { HomepageAiComponent } from './homepage-ai/homepage-ai.component';
 import { HomepageCvComponent } from './homepage-cv/homepage-cv.component';
@@ -11,7 +11,7 @@ import { HomepagePortfolioComponent } from './homepage-portfolio/homepage-portfo
   selector: 'app-homepage',
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    HomepageBannerComponent,
+    HomepageOpeningComponent,
     HomepageAboutComponent,
     HomepageAiComponent,
     HomepageCvComponent,
