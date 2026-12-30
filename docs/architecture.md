@@ -116,7 +116,7 @@ detailed. They name the decision to take, not the answer.
 3. **Two languages under `/pt`** — `bilingual-site`, and every entry with
    text. Today all texts, page titles and button labels are written in the
    templates and routes, `<html lang="en">` is fixed, and some links are
-   absolute (`/cv`). The language mechanism affects the addresses, the build
+   absolute (`/resume`). The language mechanism affects the addresses, the build
    and the content format, so it should be settled before the page entries.
 4. **Content format** — `bilingual-site`, `project-page`, `resume-pdf`.
    The types hold one language, and dates are free text (`year: string`).
@@ -129,12 +129,11 @@ detailed. They name the decision to take, not the answer.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.
    Items without code, images or both must be valid.
-7. **Old addresses** — `new-addresses`, and the entries that replace each
-   page. The four old page addresses and the old project addresses
-   (`/portfolio/portfolio-item/...`) must lead to the new pages. The host
-   has no redirects, so they need static files or a rule in the
-   application. The old project names are `personal-website` and
-   `pantry-planner-mobile` (`src/app/core/content/portfolio.ts`).
+7. **Old addresses** — `contact-footer`. The old addresses of the pages that
+   moved are forwarded by the application: a redirect for each in
+   `src/app/app.routes.ts`, which keeps the query string and fragment and
+   leaves no history entry. The host has no redirects, so each old address
+   also gets its own files (`scripts/write-page-files.mjs`). Left: `/contact`.
 8. **Résumé PDF** — `resume-pdf`. Nothing in the project generates a PDF.
    The PDF and the page need the same content source, or they will differ.
 9. **Design tokens** — `visual-identity`. Colors are CSS variables plus
@@ -142,6 +141,6 @@ detailed. They name the decision to take, not the answer.
    TypeScript token file, which plain CSS files cannot read by themselves.
 
 ## Not decided here
-The new site's structure, its language mechanism, its page addresses and
-the way pages are generated belong to the Feature Briefs. A choice that
-changes this document comes back to it.
+The new site's structure, its language mechanism, the page addresses under
+`/pt` and the way pages are generated belong to the Feature Briefs. A choice
+that changes this document comes back to it.

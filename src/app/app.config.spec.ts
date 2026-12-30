@@ -49,7 +49,7 @@ describe('appConfig', () => {
       .createSpy('getExperienceItems')
       .and.returnValue(jobs.promise);
     const location = new SpyLocation();
-    location.setInitialPath('/cv');
+    location.setInitialPath('/resume');
 
     application = await bootstrapApplication(
       AppComponent,

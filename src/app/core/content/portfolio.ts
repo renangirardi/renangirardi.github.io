@@ -37,7 +37,7 @@ export const PORTFOLIO: PortfolioItem[] = [
       '<object type="image/svg+xml" data="https://gh-card.dev/repos/renangirardi/renangirardi.github.io.svg?link_target=_blank" ></object>',
     ],
     isFeatured: true,
-    route: 'personal-website',
+    route: 'this-site',
   },
   {
     title: 'Pantry Planner Mobile',
@@ -73,6 +73,6 @@ export const PORTFOLIO: PortfolioItem[] = [
       '<object type="image/svg+xml" data="https://gh-card.dev/repos/renangirardi/pantry-planner-mobile.svg?link_target=_blank" ></object>',
     ],
     isFeatured: true,
-    route: 'pantry-planner-mobile',
+    route: 'pantry-planner',
   },
 ];

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T02:58:00Z",
+  "updatedAt": "2026-12-30T09:50:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -99,6 +99,25 @@
         "passing": 142,
         "failing": []
       },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "new-addresses",
+      "brief": "docs/features/new-addresses.md",
+      "status": "done",
+      "note": "Warden: 7 non-blocking findings. On 2026-12-30 the developer accepted 7 (branch name) as-is and had 1 to 6 fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only. The re-review was clean but for two outdated lines in guilds/stack/build.md, fixed as text by the orchestrator with the developer's approval and no new review.",
+      "forgedAt": "2026-12-30T03:00:00Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T09:01:12Z",
+        "passing": 188,
+        "failing": []
+      },
+      "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },

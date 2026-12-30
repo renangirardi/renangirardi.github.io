@@ -14,17 +14,17 @@ export const routes: Routes = [
     title: 'Renan Girardi - Homepage',
   },
   {
-    path: 'about-me',
+    path: 'about',
     component: AboutMeComponent,
     title: 'Renan Girardi - About Me',
   },
   {
-    path: 'cv',
+    path: 'resume',
     component: CvComponent,
     title: 'Renan Girardi - Curriculum vitæ',
   },
   {
-    path: 'portfolio',
+    path: 'projects',
     component: PortfolioComponent,
     title: 'Renan Girardi - Portfolio',
   },
@@ -34,7 +34,22 @@ export const routes: Routes = [
     title: 'Renan Girardi - Contact',
   },
   {
-    path: 'portfolio/portfolio-item/:route',
+    path: 'projects/:route',
     component: PortfolioItemComponent,
+  },
+  // Old addresses, kept for links shared elsewhere. The router carries the
+  // query string and fragment over to the new one.
+  { path: 'about-me', redirectTo: 'about', pathMatch: 'full' },
+  { path: 'cv', redirectTo: 'resume', pathMatch: 'full' },
+  { path: 'portfolio', redirectTo: 'projects', pathMatch: 'full' },
+  {
+    path: 'portfolio/portfolio-item/personal-website',
+    redirectTo: 'projects/this-site',
+    pathMatch: 'full',
+  },
+  {
+    path: 'portfolio/portfolio-item/pantry-planner-mobile',
+    redirectTo: 'projects/pantry-planner',
+    pathMatch: 'full',
   },
 ];

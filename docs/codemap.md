@@ -32,7 +32,7 @@
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Application shell | header, footer, every page module |
-| `src/testing/` | Test entry point, network guard and fakes; only tests use it | models |
+| `src/testing/` | Test entry point and shared test helpers; only tests use it | models |
 | `scripts/` | Writes each address file after the build | list-page-addresses, content, `src/app/` |
 | `public/` | Images served as they are | — |
 
@@ -43,12 +43,16 @@
 - `src/styles.css` — global styles, color variables, grid
 - `src/app/app.routes.ts` — route table:
   - `/` — `src/app/features/pages/homepage/`
-  - `/about-me` — `src/app/features/pages/about-me/`
-  - `/cv` — `src/app/features/pages/cv/`
-  - `/portfolio` — `src/app/features/pages/portfolio/`
-  - `/portfolio/portfolio-item/:route` —
+  - `/about` — `src/app/features/pages/about-me/`
+  - `/resume` — `src/app/features/pages/cv/`
+  - `/projects` — `src/app/features/pages/portfolio/`
+  - `/projects/:route` —
     `src/app/features/pages/portfolio/portfolio-item/`
   - `/contact` — `src/app/features/pages/contact/`
+  - Old addresses, which forward: `/about-me` to `/about`, `/cv` to
+    `/resume`, `/portfolio` to `/projects`, and
+    `/portfolio/portfolio-item/personal-website` and `.../pantry-planner-mobile`
+    to `/projects/this-site` and `/projects/pantry-planner`
 
 ## External boundaries
 - `src/app/features/pages/contact/` — loads LinkedIn's badge script

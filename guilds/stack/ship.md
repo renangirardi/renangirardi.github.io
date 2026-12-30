@@ -50,8 +50,9 @@ GitHub Pages, at the repository's own address, with `/` as base path.
   reviewed on a local production build: `npx ng serve --configuration
   production`, a configuration that exists in `angular.json`.
 - **Addresses**: only files that exist are served with status 200.
-  `npm run build` makes them (`scripts/write-page-files.mjs`) for each page in
-  `src/app/app.routes.ts` other than `/`, project pages included:
+  `npm run build` makes them (`scripts/write-page-files.mjs`) for each path in
+  `src/app/app.routes.ts` other than `/`, project pages included, and for each
+  old address, which the application forwards to its new one:
   `<address>.html` and `<address>/index.html`, copies of `index.html`. Unknown
   addresses: `docs/architecture.md`, "Extensibility risks", 1.
 - **By hand, by the developer**: the Pages settings, branch protection on

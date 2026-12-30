@@ -65,10 +65,10 @@ The first four entries share one branch, in this order, and one pull request whe
 - **direct-links** — `done`. Every address the site has today opens directly with status 200,
   from files the build makes, instead of the 404 that GitHub Pages returns now. Detail:
   `docs/features/direct-links.md`.
-- **new-addresses** — `planned`. Pages move to their new addresses, still to be named, and the
-  site's links follow. The old ones (`/about-me`, `/cv`, `/portfolio`,
-  `/portfolio/portfolio-item/...`) forward to them; `/contact` is handled with `contact-footer`.
-  Split from `direct-links`.
+- **new-addresses** — `done`. Pages move to their new addresses and the site's links follow.
+  The old ones (`/about-me`, `/cv`, `/portfolio`, `/portfolio/portfolio-item/...`) forward to
+  them; `/contact` is handled with `contact-footer`. Split from `direct-links`. Names and detail:
+  `docs/features/new-addresses.md`.
 - **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
   page with a way back instead of an empty or broken one. A `**` route makes the build fail until
   `list-page-addresses` skips it.

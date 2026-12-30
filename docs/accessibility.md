@@ -5,8 +5,9 @@ Baseline: WCAG AA, as set in the UX/Frontend Guild, "Accessibility baseline
 code: `guilds/stack/ui.md`.
 
 ## Automated audits
-None run yet. No route is audited: `/`, `/about-me`, `/cv`, `/portfolio`,
-the project pages under `/portfolio/portfolio-item/` and `/contact`.
+None run yet. No route is audited: `/`, `/about`, `/resume`, `/projects`,
+the project pages under `/projects/` and `/contact`. The old addresses only
+forward to these.
 
 ## Screen-reader and keyboard checks
 None done yet.

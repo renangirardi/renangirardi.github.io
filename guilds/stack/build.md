@@ -13,7 +13,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 
 ## Framework
 - Angular 22 (`@angular/*` `^22.3.4`), with standalone components and
-  `zone.js` `~0.15`.
+  `zone.js` `~0.16`.
 - Build tools: `@angular/cli` and `@angular/build` 22 (`^22.3.2`), with
   TypeScript `~6.0` (they accept `>=6.0 <6.1`). `npm ci` needs no flags, and
   a clean clone compiles.
@@ -44,7 +44,7 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 | `/components` | `src/app/shared/components/`, `src/app/features/components/` |
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
 | UI behavior | `src/app/core/directives/` |
-| `/testing` | `src/testing/`: test entry point, network guard, fakes |
+| `/testing` | `src/testing/`: test entry point, shared test helpers |
 | Build scripts | `scripts/`: Node scripts that `npm run build` calls |
 
 Reason for these roles: `docs/adr/0002-roles-inside-core.md`.

@@ -43,7 +43,7 @@ export class PortfolioComponent {
   }
 
   navigateToPortfolioItem(item: PortfolioItem) {
-    this.router.navigate(['portfolio/portfolio-item', item.route]);
+    this.router.navigate(['projects', item.route]);
   }
 
   @HostListener('window:resize')

@@ -53,8 +53,8 @@ A public website, with no login, whose content is maintained only by Renan:
 ## Open questions / assumptions
 
 ### Decided at the Herald Checkpoint (2026-12-29)
-- **Current addresses** (`/about-me`, `/cv`, `/portfolio`, `/contact`) lead to the new pages. The
-  names of the new addresses are still open, for the Feature Briefs. Added at the Loremaster
+- **Current addresses** (`/about-me`, `/cv`, `/portfolio`, `/contact`) lead to the new pages. Renan
+  chose `/about`, `/resume` and `/projects` on 2026-12-30 (`docs/features/new-addresses.md`). Added at the Loremaster
   Checkpoint (2026-12-29): the old project addresses (`/portfolio/portfolio-item/...`) also lead to
   the new pages.
 - **Pages without a design** (Projects, Résumé, About) follow the approved look of Home and the
