@@ -24,3 +24,4 @@ Entry format:
 
 Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
+- [Translated UI text](2026-12-30-ui-text-in-other-languages.md) — Code Style — site, 2026-12-30
