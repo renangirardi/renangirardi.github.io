@@ -67,7 +67,7 @@ Found while documenting; not a full accessibility review.
 - Two tab stops for one button: where the page imports `RouterModule`,
   `routerLink` applies to `app-button` and again to its inner `<button>`
   (from reading, not tried).
-- Links with no name: `footer.component.html` line 62 (icon only) and
+- Links with no name: `footer.component.html` line 8 (icon only) and
   `contact.component.html` line 18 (empty).
 - `prefers-reduced-motion` is ignored: no style or script reads it.
 

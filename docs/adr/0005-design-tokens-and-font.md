@@ -38,5 +38,13 @@ Set aside:
 - Harder: `ng serve`, `ng build` and `ng test` run directly skip the `pre`
   scripts, and `npm start` does not see a change to the tokens until it is
   restarted or `npm run tokens` is run.
+- ESLint no longer reports some invalid values in a declaration that uses a
+  variable, such as `width: var(--color-text) soild`.
+- `check-loose-styles` searches the text and is not exhaustive. It misses, at
+  least: HTML inside `.ts` files, `'solid red'` in code, single-quoted or
+  `host` styles, `color(...)`, colors passed as a component input, a font
+  brought by `@import`, uppercase `FONT-FAMILY` and `VAR()`, and a last
+  declaration with no closing brace. It also accepts a variable defined only
+  in a comment. No current file has these forms (2026-12-30).
 - A new weight is free; italics are drawn by the browser, and a character
   outside the two files shows in the system font.

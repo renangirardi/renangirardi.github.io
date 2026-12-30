@@ -81,7 +81,7 @@ The first four entries share one branch, in this order, and one pull request whe
   `docs/features/bilingual-texts.md`.
 - **language-alternates** — `planned`. Each page tells search engines about its version in the other
   language (`hreflang`). Comes after the page entries, when the Portuguese texts exist.
-- **visual-identity** — `in-progress`. The approved dark look on every current page: colors, font,
+- **visual-identity** — `done`. The approved dark look on every current page: colors, font,
   buttons (`app-button`), focus outline, contrast, logo and favicon. Detail:
   `docs/features/visual-identity.md`.
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced

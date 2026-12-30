@@ -124,8 +124,8 @@
   }
 
   /* The closed menu is off screen but still in the tab order: it opens when
-     the keyboard enters it, so that the focus is never out of sight. */
-  /* An animation, because it also wins over the style that closing sets. */
+     the keyboard enters it, so that the focus is never out of sight. It is an
+     animation because that also wins over the style that closing sets. */
   .mobile-menu:focus-within {
     animation: show-menu 0.3s ease-in-out forwards;
   }

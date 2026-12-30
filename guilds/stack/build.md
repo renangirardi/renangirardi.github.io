@@ -45,7 +45,8 @@ No extra files. The other profile files are `test.md`, `ship.md` and
 | `/app` (screens) | `src/app/features/pages/`, `src/app/*.ts` |
 | UI behavior | `src/app/core/directives/` |
 | `/testing` | `src/testing/`: test entry point, shared test helpers |
-| Build scripts | `scripts/`: Node scripts that `npm run build` calls |
+| Design tokens, global styles | `src/styles/tokens.ts`, `src/styles.css` |
+| Scripts | `scripts/`: Node scripts that the npm scripts call |
 
 Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 
@@ -70,6 +71,8 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 - **ESLint** 10, config in `eslint.config.mts`: the recommended presets of
   `@eslint/js`, `typescript-eslint` and `@eslint/css`. Command:
   `npm run check-code`. It passes.
+- The same command runs `scripts/check-loose-styles.mjs`: no color or font
+  outside the tokens. What it misses: `docs/adr/0005-design-tokens-and-font.md`.
 - Size limits, in the JavaScript and TypeScript files: `max-lines` 300 and
   `max-lines-per-function` 50, blank lines and comments not counted; test
   files are exempt from the second. No file breaks them, so there is no
@@ -83,7 +86,8 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
   (`endOfLine: auto`), because git may check files out with CRLF.
 - The enabled ESLint presets have no formatting rules, so
   `eslint-config-prettier` is not needed.
-- Generated and ignored by ESLint: `dist/`, `.angular/`, `coverage/`.
+- Generated and ignored by ESLint: `dist/`, `.angular/`, `coverage/` and
+  `src/styles/tokens.css`, which `npm run tokens` writes.
 
 ## Naming
 Angular's own convention replaces the Guild's file-name rule:

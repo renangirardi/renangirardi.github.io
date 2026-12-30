@@ -164,8 +164,8 @@
     {
       "slug": "visual-identity",
       "brief": "docs/features/visual-identity.md",
-      "status": "in-progress",
-      "note": "Herald proposed a split; the developer approved it in two slices on 2026-12-30. The other slice is steady-pages. No characterization step: only the look changes, and it is compared in a browser before and after. Sentinel found color names and fonts in code that the loose-style check missed; Artificer fixed it before the Sentinel Checkpoint.",
+      "status": "done",
+      "note": "Herald proposed a split; the developer approved it in two slices on 2026-12-30. The other slice is steady-pages. No characterization step: only the look changes, and it is compared in a browser before and after. Sentinel found color names and fonts in code that the loose-style check missed; Artificer fixed it before the Sentinel Checkpoint. Warden: 5 non-blocking findings. On 2026-12-30 the developer accepted 1 (branch name) as-is and had 2 to 5 fixed as text by the orchestrator (limits of the loose-style check and of the ESLint rule recorded in ADR 0005, one comment, stale docs), without the fix cycle or a new review, which departs from the Guild.",
       "forgedAt": "2026-12-30T11:56:20Z",
       "baseline": {
         "recordedAt": "2026-12-30T11:50:30Z",
@@ -176,7 +176,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],
