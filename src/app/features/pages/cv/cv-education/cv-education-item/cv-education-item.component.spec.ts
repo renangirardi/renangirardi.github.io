@@ -75,3 +75,18 @@ describe('CvEducationItemComponent', () => {
     expect(skillEls.length).toBe(mockEducation.skills.length);
   });
 });
+
+describe('CvEducationItemComponent logo tile', () => {
+  it('stays white behind the dark university logos', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CvEducationItemComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CvEducationItemComponent);
+    fixture.detectChanges();
+    const tile = (fixture.nativeElement as HTMLElement).querySelector(
+      '.cv-education-container__logo',
+    )!;
+
+    expect(getComputedStyle(tile).backgroundColor).toBe('rgb(255, 255, 255)');
+  });
+});

@@ -77,6 +77,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "favicon.ico",
+                "input": "public",
+                "output": "site-icon"
               }
             ],
             "styles": ["src/styles/tokens.css", "src/styles.css"],

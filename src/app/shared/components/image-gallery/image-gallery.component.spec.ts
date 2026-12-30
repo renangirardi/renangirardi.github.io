@@ -142,3 +142,23 @@ describe('ImageGalleryComponent with images', () => {
     expect(getComputedStyle(modal()).display).toBe('block');
   });
 });
+
+describe('ImageGalleryComponent close button', () => {
+  it('has a dark background and a visible edge of its own, 48 px wide', async () => {
+    await TestBed.configureTestingModule({
+      imports: [ImageGalleryComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(ImageGalleryComponent);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLElement>('.modal')!.style.display = 'block';
+
+    const close = getComputedStyle(page.querySelector('.close')!);
+
+    expect(close.backgroundColor).toBe('rgba(3, 13, 16, 0.8)');
+    expect(close.borderTopColor).toBe('rgb(79, 138, 134)');
+    expect(close.color).toBe('rgb(255, 255, 255)');
+    expect(close.width).toBe('48px');
+    expect(close.height).toBe('48px');
+  });
+});

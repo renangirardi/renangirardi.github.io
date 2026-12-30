@@ -56,3 +56,21 @@ describe('CvEducationCertificateComponent', () => {
     expect(yearEl.textContent).toBe(String(mockCertificate.year));
   });
 });
+
+describe('CvEducationCertificateComponent title', () => {
+  it('is white with a yellow underline', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CvEducationCertificateComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CvEducationCertificateComponent);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    const link = getComputedStyle(page.querySelector('a')!);
+    const title = getComputedStyle(page.querySelector('h4')!);
+
+    expect(title.color).toBe('rgb(255, 255, 255)');
+    expect(link.textDecorationLine).toBe('underline');
+    expect(link.textDecorationColor).toBe('rgb(246, 203, 69)');
+  });
+});

@@ -62,3 +62,36 @@ describe('AboutMeAiComponent', () => {
     expect(link.nativeElement.textContent).toContain('@ai.cthulhu');
   });
 });
+
+describe('AboutMeAiComponent on the dark theme', () => {
+  let page: HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AboutMeAiComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(AboutMeAiComponent);
+    fixture.detectChanges();
+    page = fixture.nativeElement;
+  });
+
+  it('writes the AI tool names and Cthulhu bold and light, without animation', () => {
+    const names = page.querySelectorAll('p span[class]');
+
+    expect(names.length).toBeGreaterThan(8);
+    names.forEach((name) => {
+      const style = getComputedStyle(name);
+      expect(style.color)
+        .withContext(name.className)
+        .toBe('rgb(255, 255, 255)');
+      expect(style.fontWeight).withContext(name.className).toBe('700');
+      expect(style.animationName).withContext(name.className).toBe('none');
+    });
+  });
+
+  it('writes the Instagram link yellow', () => {
+    expect(getComputedStyle(page.querySelector('a')!).color).toBe(
+      'rgb(246, 203, 69)',
+    );
+  });
+});

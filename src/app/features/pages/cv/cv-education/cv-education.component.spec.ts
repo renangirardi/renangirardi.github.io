@@ -190,3 +190,25 @@ describe('CvEducationComponent on the real certificates', () => {
     expect(byNameThenYear).toEqual(byYear);
   });
 });
+
+describe('CvEducationComponent certificate order list', () => {
+  it('is light on dark, closed and open, with a control border', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CvEducationComponent],
+      providers: [
+        { provide: EducationService, useClass: MockEducationService },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CvEducationComponent);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const select = getComputedStyle(page.querySelector('select')!);
+    const option = getComputedStyle(page.querySelector('option')!);
+
+    for (const style of [select, option]) {
+      expect(style.backgroundColor).toBe('rgb(10, 34, 39)');
+      expect(style.color).toBe('rgb(234, 244, 241)');
+    }
+    expect(select.borderTopColor).toBe('rgb(79, 138, 134)');
+  });
+});

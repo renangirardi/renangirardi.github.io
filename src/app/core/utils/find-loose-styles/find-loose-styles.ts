@@ -31,8 +31,14 @@ const COLOR_VALUE =
   /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi;
 const ALLOWED_FONT =
   /^\s*(?:var\(--font-family\)|inherit|(["'])Material Symbols Outlined\1)\s*(?:!important\s*)?$/;
+// A font given to a property: \`el.style.fontFamily = 'x'\`, \`{ fontFamily: 'x' }\`.
+const SET_FONT =
+  /(?:font-?family['"]?\s*[=:,]|style\.font\s*=)\s*(["'`])((?:(?!\1).)*)\1/gi;
+// A string that is a CSS value: it starts with lengths, or it calls a function.
+const CSS_VALUE =
+  /^\s*(?:inset\s+)?(?:-?[\d.]+(?:px|rem|em)?\s+){0,3}-?[\d.]+(?:px|rem|em)\s|(?:gradient|shadow)\(/;
 const STYLE_ATTRIBUTE =
-  /(?:\s|\[)(?:style(?:\.[\w-]+)*|(?:attr\.)?(?:fill|stroke|color|stop-color|bgcolor|font-family|face))\]?\s*=\s*"([^"]*)"/g;
+  /(?:\s|\[)(?:ngStyle|style(?:\.[\w-]+)*|(?:attr\.)?(?:fill|stroke|color|stop-color|bgcolor|font-family|face))\]?\s*=\s*"([^"]*)"/g;
 
 function colorsInValue(value: string): string[] {
   const plain = value.replace(/url\([^)]*\)|--[\w-]+/g, ' ');
@@ -41,6 +47,12 @@ function colorsInValue(value: string): string[] {
     ...(plain.match(COLOR_VALUE) ?? []),
     ...names.filter((name) => NAMED_COLORS.has(name.toLowerCase())),
   ];
+}
+
+function findSetFonts(source: string): string[] {
+  return [...source.matchAll(SET_FONT)]
+    .filter(([, , value]) => !ALLOWED_FONT.test(value))
+    .map(([, , value]) => `font ${value}`);
 }
 
 function findInCss(source: string): string[] {
@@ -60,9 +72,12 @@ function findInHtml(source: string): string[] {
   const styleBlocks = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)];
   const attributes = [...html.matchAll(STYLE_ATTRIBUTE)].map(
     ([whole, value]) =>
-      /font-family|face/.test(whole.split('=')[0])
+      /font-?family|face/i.test(whole.split('=')[0])
         ? [`font ${value}`]
-        : colorsInValue(value.replace(/(?<![\w-])[\w-]+\s*:/g, ' ')),
+        : [
+            ...colorsInValue(value.replace(/(?<![\w-])[\w-]+\s*:/g, ' ')),
+            ...findSetFonts(value),
+          ],
   );
   const fonts = [...html.matchAll(/family=([^:&"]+)/g)]
     .filter(([, family]) => !family.startsWith('Material+Symbols'))
@@ -74,20 +89,32 @@ function findInHtml(source: string): string[] {
   ];
 }
 
+function findInString(text: string): string[] {
+  // Braces mean a style sheet, such as the inline \`styles\` of a component.
+  if (/\{[\s\S]*:[\s\S]*\}/.test(text)) {
+    const inCss = findInCss(text);
+    if (inCss.length > 0) return inCss;
+  }
+  const isColorName = NAMED_COLORS.has(text.trim().toLowerCase());
+  return [
+    ...(CSS_VALUE.test(text)
+      ? colorsInValue(text)
+      : [...(text.match(COLOR_VALUE) ?? []), ...(isColorName ? [text] : [])]),
+    ...(/font-?family\s*:/i.test(text) ? [`font in ${text}`] : []),
+  ];
+}
+
 function findInCode(source: string): string[] {
-  const tokens = source.match(
+  const strings: string[] = [];
+  const code = source.replace(
     /\/\/.*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`/g,
+    (token) => {
+      if (token.startsWith('/')) return ' ';
+      strings.push(token.slice(1, -1));
+      return token;
+    },
   );
-  return (tokens ?? [])
-    .filter((token) => !token.startsWith('/'))
-    .flatMap((token) => {
-      const text = token.slice(1, -1);
-      return [
-        ...(text.match(COLOR_VALUE) ?? []),
-        ...(NAMED_COLORS.has(text.trim().toLowerCase()) ? [text] : []),
-        ...(/font-?family\s*:/i.test(text) ? [`font in ${text}`] : []),
-      ];
-    });
+  return [...strings.flatMap(findInString), ...findSetFonts(code)];
 }
 
 export function listDefinedVariables(source: string): string[] {

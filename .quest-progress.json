@@ -165,7 +165,7 @@
       "slug": "visual-identity",
       "brief": "docs/features/visual-identity.md",
       "status": "in-progress",
-      "note": "Herald proposed a split; the developer approved it in two slices on 2026-12-30. The other slice is steady-pages. No characterization step: only the look changes, and it is compared in a browser before and after.",
+      "note": "Herald proposed a split; the developer approved it in two slices on 2026-12-30. The other slice is steady-pages. No characterization step: only the look changes, and it is compared in a browser before and after. Sentinel found color names and fonts in code that the loose-style check missed; Artificer fixed it before the Sentinel Checkpoint.",
       "forgedAt": "2026-12-30T11:56:20Z",
       "baseline": {
         "recordedAt": "2026-12-30T11:50:30Z",
@@ -175,7 +175,7 @@
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "done", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }

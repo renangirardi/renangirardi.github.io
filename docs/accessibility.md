@@ -8,8 +8,9 @@ code: `guilds/stack/ui.md`.
 No accessibility score yet: no audit tool is installed.
 
 ## Contrast
-The color pairs are in `src/styles/tokens.ts`. A permanent test of their WCAG
-ratios is criterion 4 of `docs/features/visual-identity.md`.
+The color pairs are in `src/styles/tokens.ts`. `src/styles/tokens.spec.ts`
+computes the WCAG ratio of each pair the site uses, one named test each, laying
+see-through layers over white. All pairs reach their minimum (2026-12-30).
 
 Built site, checked by a script and by screenshots, 2026-12-30
 (`visual-identity`), at 1280x800 and 375x667:

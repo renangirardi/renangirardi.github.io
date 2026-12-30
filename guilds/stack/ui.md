@@ -7,13 +7,13 @@
 > file confirms or no run has shown to work here.
 
 ## Accessibility tools
-None is installed. **Missing**:
+The color pairs have a contrast test, `src/styles/tokens.spec.ts`. No tool is installed.
+**Missing**:
 - Lint of templates (alternative text, labels, roles, clicks on elements
   that are not controls). Proposed: the template rules of `angular-eslint`
   (to confirm), inside `npm run check-code`.
 - Accessibility checks in component tests. Proposed: `axe-core` with
   Jasmine (to confirm).
-- Contrast test of the color pairs, in the test of the token file.
 - Audit of the running site, score 90 or more. There is no preview
   deployment (`ship.md`, "Host"), so it would run against a local
   production build. Proposed: Lighthouse (to confirm). Every address needs
