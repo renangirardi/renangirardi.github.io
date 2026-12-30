@@ -67,10 +67,12 @@ describe('The whole site under /pt', () => {
   const APPROACH = 'app-homepage-approach';
   const EXPERIENCE = 'app-homepage-experience';
 
-  // The summary, skills and experience of the Résumé.
+  // The summary, skills, experience, degrees and certificates of the Résumé.
   const RESUME_SUMMARY = 'app-cv-summary > section:first-child';
   const RESUME_SKILLS = 'app-cv-skills';
   const RESUME_EXPERIENCE = 'app-cv-experience';
+  const RESUME_EDUCATION = 'app-cv-education';
+  const RESUME_CERTIFICATES = 'app-cv-certificates';
 
   // The text of the contents, without that of the translated parts.
   function textOutsideTranslated(): string {
@@ -82,6 +84,8 @@ describe('The whole site under /pt', () => {
     copy.querySelector(RESUME_SUMMARY)?.remove();
     copy.querySelector(RESUME_SKILLS)?.remove();
     copy.querySelector(RESUME_EXPERIENCE)?.remove();
+    copy.querySelector(RESUME_EDUCATION)?.remove();
+    copy.querySelector(RESUME_CERTIFICATES)?.remove();
     return copy.textContent!;
   }
 
@@ -116,7 +120,7 @@ describe('The whole site under /pt', () => {
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
       // The page contents are still in English, but for four parts of Home
-      // and the summary, skills and experience of the Résumé.
+      // and five sections of the Résumé.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -143,10 +147,29 @@ describe('The whole site under /pt', () => {
         const section = contents().querySelector(`${RESUME_EXPERIENCE} > *`)!;
         const summary = contents().querySelector(RESUME_SUMMARY)!;
         const skills = contents().querySelector(`${RESUME_SKILLS} > *`)!;
-        expect(marked).toEqual([summary, skills, section]);
+        const degrees = contents().querySelector(`${RESUME_EDUCATION} > *`)!;
+        const certificates = contents().querySelector(
+          `${RESUME_CERTIFICATES} > *`,
+        )!;
+        // Links inside have a language of their own.
+        const outermost = marked.filter(
+          (element) =>
+            !marked.some(
+              (other) => other !== element && other.contains(element),
+            ),
+        );
+        expect(outermost).toEqual([
+          summary,
+          skills,
+          section,
+          degrees,
+          certificates,
+        ]);
         expect(summary.getAttribute('lang')).toBe('pt-BR');
         expect(skills.getAttribute('lang')).toBe('pt-BR');
         expect(section.getAttribute('lang')).toBe('pt-BR');
+        expect(degrees.getAttribute('lang')).toBe('pt-BR');
+        expect(certificates.getAttribute('lang')).toBe('pt-BR');
       } else {
         expect(marked).toEqual([]);
       }

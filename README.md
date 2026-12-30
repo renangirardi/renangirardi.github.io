@@ -32,7 +32,7 @@ I'm a Senior Fullstack Engineer, and I architected this project focusing on main
 - **Building over Importing:** Instead of installing third-party packages for UI elements, I engineered custom solutions for complex elements like the `image-slider` and `image-gallery`. This gave me 100% control over the DOM and styles.
 - **Dynamic Icon Rendering:** A small icon system that imports only the brand icons it uses from `simple-icons`, by name, and picks one at runtime by the technology's name (`simple-icons-slugs.ts`).
 - **Custom Directives for Performance:** Created a reusable `fade-in` directive using the Intersection Observer API to handle scroll animations natively, avoiding the overhead of heavy animation libraries.
-- **Strong Typing:** Leveraged TypeScript to its fullest by defining strict interfaces and models (e.g., `education.ts`, `certificate.ts`) for all data flowing through the `core` services.
+- **Strong Typing:** Leveraged TypeScript to its fullest by defining strict interfaces and models (e.g., `portfolio-item.ts`) for all data flowing through the `core` services.
 
 ## 🚀 How to Run Locally
 

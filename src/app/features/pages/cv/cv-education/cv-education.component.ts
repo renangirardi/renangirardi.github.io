@@ -1,57 +1,20 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
-import { Education } from '../../../../core/models/education';
-import { Certificate } from '../../../../core/models/certificate';
-import { EducationService } from '../../../../core/services/education.service';
-import { FadeInDirective } from '../../../../core/directives/fade-in.directive';
-
-import { CvEducationItemComponent } from './cv-education-item/cv-education-item.component';
-import { CvEducationCertificateComponent } from './cv-education-certificate/cv-education-certificate.component';
+import { RESUME_EDUCATION_TEXTS } from '../../../../core/content/resume-education-texts';
+import { LanguageService } from '../../../../core/services/language.service';
+import type { TranslatedText } from '../../../../core/utils/translated-text/translated-text';
 
 @Component({
   selector: 'app-cv-education',
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    CommonModule,
-    CvEducationItemComponent,
-    CvEducationCertificateComponent,
-    FadeInDirective,
-  ],
   templateUrl: './cv-education.component.html',
   styleUrl: './cv-education.component.css',
 })
 export class CvEducationComponent {
-  educationItems!: Education[];
-  certificates!: Certificate[];
-  sortedCertificates!: Certificate[];
+  protected readonly language = inject(LanguageService);
+  protected readonly texts = RESUME_EDUCATION_TEXTS;
 
-  constructor(private educationService: EducationService) {
-    this.educationService.getEducationItems().then((items) => {
-      this.educationItems = items;
-    });
-    this.educationService.getCertificates().then((certificates) => {
-      this.certificates = certificates;
-      this.sortedCertificates = certificates;
-    });
-  }
-
-  async sortCertificates(event: Event) {
-    const selectElement = event.target as HTMLSelectElement;
-    const selectedValue = selectElement.value;
-
-    const certificates = await this.educationService.getCertificates();
-
-    if (selectedValue === 'name') {
-      this.sortedCertificates = certificates.sort((a, b) =>
-        a.name.localeCompare(b.name),
-      );
-    } else if (selectedValue === 'year') {
-      this.sortedCertificates = certificates.sort((a, b) => b.year - a.year);
-    } else {
-      this.sortedCertificates = certificates.sort((a, b) =>
-        a.institution.localeCompare(b.institution),
-      );
-    }
+  protected label(tag: TranslatedText | string): string {
+    return typeof tag === 'string' ? tag : this.language.text(tag);
   }
 }

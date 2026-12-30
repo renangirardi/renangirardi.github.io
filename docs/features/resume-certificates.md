@@ -262,9 +262,9 @@ another assertion fails, stop and report; do not edit it.
 - **Query string or fragment** (`/resume?x=1`, `/pt/resume#top`): ignored, as today.
 
 ## Open questions / assumptions
-To be confirmed by the developer at this Checkpoint. "Approved" is only what
-`docs/approved/site-texts.md`, line 110, says: the three degrees, the four technologies highlighted,
-and the others behind "ver todos".
+Approved by the developer on 2026-12-30, after a simulation on the built site: the choices below,
+the texts and the look. `docs/approved/site-texts.md`, line 110, already had the three degrees, the
+four technologies highlighted, and the others behind "ver todos".
 
 - **Portuguese texts** of the degrees are new, written here. Course names have capitals, as names.
 - **2025 – 2026**: nothing says whether the FIAP course is finished. Only the years show.

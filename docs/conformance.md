@@ -77,7 +77,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
    there are no circular imports. Reading the imports found no violation.
    A tool would be a new package. `clean-clone-build`, which it waited for, is done.
 6. Logic inside components, each covered by the entry that replaces it:
-   - `cv-education.component.ts`, certificate order: `resume-certificates`
+   - `cv-education.component.ts`, certificate order: done by `resume-certificates`
    - `image-gallery.component.ts`, which images to show: `about-gallery`
    - `image-slider.component.ts`, next and previous image: `project-page`
    - `homepage-banner.component.ts`, rotation: removed by `home-opening`
@@ -97,7 +97,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     `clean-clone-build` is done and build and tests can show nothing broke. It
     still needs the developer's explicit yes then.
 13. ESLint's size rules read only JavaScript and TypeScript. No CSS or HTML
-    file is over 300 lines today; the largest is `src/styles.css`, at 278.
+    file is over 300 lines today; the largest is `src/styles.css`, at 271.
 14. The template rules need `angular-eslint`, a new package, in the version
     that matches Angular 22.
 15. No Node version was pinned. Done by `clean-clone-build`: `engines.node` in
@@ -135,7 +135,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 28. `contact-footer`, `site-header`, `about-gallery`, `project-page`. `resume-skills`: done.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
-    certificate part: `resume-certificates`. Reduced motion: `steady-pages`.
+    certificate part: done by `resume-certificates`. Reduced motion: `steady-pages`.
 31. `contact-footer` (script). The text font is in the site since
     `visual-identity`; Material Symbols still comes from Google. The content part
     is done by `content-in-repository`.
