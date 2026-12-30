@@ -62,9 +62,13 @@ The first four entries share one branch, in this order, and one pull request whe
     `homepage/midjourney-seeklogo.svg` and `homepage/openai-svgrepo-com.svg`.
   - Not `homepage/coming-soon.png`, `homepage/porfolio-personal-website.png` or
     `homepage/portfolio-sticker-story.png`: the section `home-projects` replaces still names them.
-- **direct-links** — `planned`. Half-built: the pages have addresses, but opening an inner one
-  directly returns 404 on GitHub Pages. Every inner page should open from its own link, and the old
-  addresses, including `/portfolio/portfolio-item/...`, should lead to the new pages.
+- **direct-links** — `in-progress`. Every address the site has today opens directly with status 200,
+  from files the build makes, instead of the 404 that GitHub Pages returns now. Detail:
+  `docs/features/direct-links.md`.
+- **new-addresses** — `planned`. Pages move to their new addresses, still to be named, and the
+  site's links follow. The old ones (`/about-me`, `/cv`, `/portfolio`,
+  `/portfolio/portfolio-item/...`) forward to them; `/contact` is handled with `contact-footer`.
+  Split from `direct-links`.
 - **not-found-page** — `planned`. An unknown address, including an unknown project, shows a clear
   page with a way back instead of an empty or broken one.
 - **bilingual-site** — `planned`. English at the main address and Portuguese under `/pt`, with the
