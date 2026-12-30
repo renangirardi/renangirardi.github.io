@@ -1,6 +1,12 @@
 <section class="container">
   <div class="col-2"></div>
   <h3 class="col-5">{{ text }}</h3>
-  <app-button class="col-3" [text]="btnText" [style]="'tertiary'" [size]="'medium'" [routerLink]="language.address('/' + nextPage)"></app-button>
+  <app-button
+    class="col-3"
+    [text]="btnText"
+    [style]="'tertiary'"
+    [size]="'medium'"
+    [routerLink]="language.address('/' + nextPage)"
+  ></app-button>
   <div class="col-2"></div>
 </section>

@@ -7,7 +7,7 @@ import { LanguageService } from '../../../../core/services/language.service';
   selector: 'app-cv-summary',
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './cv-summary.component.html',
-  styleUrl: './cv-summary.component.css'
+  styleUrl: './cv-summary.component.css',
 })
 export class CvSummaryComponent {
   protected readonly language = inject(LanguageService);

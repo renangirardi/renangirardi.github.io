@@ -9,8 +9,6 @@ import { ImageGalleryComponent } from '../../../../shared/components/image-galle
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ImageGalleryComponent, FadeInDirective],
   templateUrl: './about-me-ai.component.html',
-  styleUrl: './about-me-ai.component.css'
+  styleUrl: './about-me-ai.component.css',
 })
-export class AboutMeAiComponent {
-
-}
+export class AboutMeAiComponent {}

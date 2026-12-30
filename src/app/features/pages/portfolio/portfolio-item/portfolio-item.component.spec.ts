@@ -17,9 +17,8 @@ describe('PortfolioItemComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PortfolioItemComponent],
-      providers: [provideRouter([])]
-    })
-    .compileComponents();
+      providers: [provideRouter([])],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PortfolioItemComponent);
     component = fixture.componentInstance;

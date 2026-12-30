@@ -1,12 +1,12 @@
 .cv-education-container__content {
-    display: flex;
+  display: flex;
 
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 6.4rem;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6.4rem;
 
-    margin-bottom: 6.4rem;
+  margin-bottom: 6.4rem;
 }
 
 .cv-education-container__logo-column {
@@ -25,38 +25,38 @@
 }
 
 .cv-education-container__logo {
-    width: 100%;
-    background-color: var(--color-logo-tile-light);
-    padding: 3.2rem;
-    border-radius: var(--radius-surface);
+  width: 100%;
+  background-color: var(--color-logo-tile-light);
+  padding: 3.2rem;
+  border-radius: var(--radius-surface);
 }
 
 .cv-education-container__text {
-    font-size: 1.6rem;
-    line-height: 3.2rem;
+  font-size: 1.6rem;
+  line-height: 3.2rem;
 }
 
 .cv-education-container__text .material-symbols-outlined {
-    font-size: 4rem;
+  font-size: 4rem;
 }
 
 .cv__course {
-    font-weight: var(--font-weight-heavy);
-    font-size: 1.8rem;
-    line-height: 2.4rem;
+  font-weight: var(--font-weight-heavy);
+  font-size: 1.8rem;
+  line-height: 2.4rem;
 }
 
 .cv__skill-title {
-    font-weight: var(--font-weight-heavy);
-    font-size: 1.8rem;
-    line-height: 2.4rem;
-    margin-bottom: 1.6rem;
+  font-weight: var(--font-weight-heavy);
+  font-size: 1.8rem;
+  line-height: 2.4rem;
+  margin-bottom: 1.6rem;
 }
 
 .cv__university {
-    font-weight: 400;
-    font-size: 1.6rem;
-    margin-bottom: 0px;
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin-bottom: 0px;
 }
 
 .cv__year {

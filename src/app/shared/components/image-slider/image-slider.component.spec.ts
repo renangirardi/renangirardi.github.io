@@ -8,9 +8,8 @@ describe('ImageSliderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ImageSliderComponent]
-    })
-    .compileComponents();
+      imports: [ImageSliderComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ImageSliderComponent);
     component = fixture.componentInstance;
