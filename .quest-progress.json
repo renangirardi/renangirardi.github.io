@@ -129,7 +129,7 @@
       "slug": "portuguese-addresses",
       "brief": "docs/features/portuguese-addresses.md",
       "status": "in-progress",
-      "note": "Split from bilingual-site; the developer approved the split and the same address words under /pt on 2026-12-30. The other slices are bilingual-texts and language-alternates. Every link and address test this change touches already existed, so no characterization step was needed.",
+      "note": "Split from bilingual-site; the developer approved the split and the same address words under /pt on 2026-12-30. The other slices are bilingual-texts and language-alternates. Every link and address test this change touches already existed, so no characterization step was needed. Sentinel found languageOfAddress reading \"?pt\" as Portuguese; on 2026-12-30 the developer had it fixed by Artificer and reviewed right after, with no Checkpoint between them.",
       "forgedAt": "2026-12-30T10:26:54Z",
       "baseline": {
         "recordedAt": "2026-12-30T10:05:02Z",
@@ -139,7 +139,7 @@
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "done", "checkpoint": "pending" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
