@@ -18,8 +18,8 @@ Built site, checked by a script and by screenshots, 2026-12-30
   `/projects/this-site`, `/contact`, and the same under `/pt`.
 - Result: no visible text below 4.5:1, or 3:1 if large; no new horizontal
   scroll; the focus outline shows whole at every Tab stop.
-- States looked at in screenshots: open mobile menu, enlarged gallery image,
-  project card hover.
+- States looked at in screenshots: open mobile menu (gone since
+  `site-header`), enlarged gallery image, project card hover.
 - Not checked: LinkedIn's badge (not loaded there), which is gone since
   `contact-footer`. The certificate order it also left out is gone since
   `resume-certificates`.

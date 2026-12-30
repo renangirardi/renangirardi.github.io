@@ -6,7 +6,7 @@
 export function currentPageMark(
   shownAddress: string,
   linkAddress: string,
-  hasPagesUnder = false,
+  hasPagesUnder: boolean,
 ): 'page' | 'true' | null {
   const [path] = shownAddress.split(/[?#]/);
   if (path === linkAddress) return 'page';

@@ -1,5 +1,4 @@
-// What the layout specs of the Résumé sections read from a component laid out
-// at a given width.
+// What the layout specs read from a component laid out at a given width.
 import { inNarrowFrame } from './narrow-frame';
 
 // Lays the element out in a document of the given width, tall enough to have no

@@ -32,8 +32,4 @@ describe('currentPageMark', () => {
       expect(currentPageMark(shown, link, hasPagesUnder)).toBe(mark);
     });
   }
-
-  it('takes a link to have no pages under it unless told', () => {
-    expect(currentPageMark('/about/team', '/about')).toBeNull();
-  });
 });

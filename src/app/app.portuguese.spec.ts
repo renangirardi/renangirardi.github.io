@@ -40,7 +40,7 @@ describe('The whole site under /pt', () => {
     );
   }
 
-  // Only the language links are marked with a language of their own.
+  // Only the language link is marked with a language of its own.
   function internalLinks(selector = 'a[href]:not([lang])'): string[] {
     return Array.from(app.querySelectorAll(selector))
       .map((link) => link.getAttribute('href')!)
