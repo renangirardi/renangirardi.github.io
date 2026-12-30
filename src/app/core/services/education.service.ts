@@ -1,34 +1,19 @@
 import { Injectable } from '@angular/core';
 
-import { Education } from '../models/education';
+import { CERTIFICATES } from '../content/certificates';
+import { EDUCATION } from '../content/education';
 import { Certificate } from '../models/certificate';
-import { Gists } from '../utils/gists/gists';
+import { Education } from '../models/education';
 
 @Injectable({
   providedIn: 'root',
 })
 export class EducationService {
-  educationUrl = Gists.EDUCATION_URL;
-
-  certificatesUrl = Gists.CERTIFICATES_URL;
-
   async getEducationItems(): Promise<Education[]> {
-    try {
-      const response = await fetch(this.educationUrl);
-      return response.json();
-    } catch (error) {
-      console.error('Error fetching education items:', error);
-      return [];
-    }
+    return structuredClone(EDUCATION);
   }
 
   async getCertificates(): Promise<Certificate[]> {
-    try {
-      const response = await fetch(this.certificatesUrl);
-      return response.json();
-    } catch (error) {
-      console.error('Error fetching certificates:', error);
-      return [];
-    }
+    return structuredClone(CERTIFICATES);
   }
 }

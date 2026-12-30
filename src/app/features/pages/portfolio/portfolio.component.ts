@@ -1,4 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -11,6 +15,7 @@ import { TagComponent } from '../../../shared/components/tag/tag.component';
 
 @Component({
   selector: 'app-portfolio',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     InnerBannerComponent,
     NextPageComponent,
@@ -41,7 +46,7 @@ export class PortfolioComponent {
     this.router.navigate(['portfolio/portfolio-item', item.route]);
   }
 
-  @HostListener('window:resize', ['$event'])
+  @HostListener('window:resize')
   onResize() {
     this.checkViewport();
   }

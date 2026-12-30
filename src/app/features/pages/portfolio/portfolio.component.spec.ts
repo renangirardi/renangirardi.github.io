@@ -4,7 +4,7 @@ import {
   fakeAsync,
   tick,
 } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, provideRouter } from '@angular/router';
 import { By } from '@angular/platform-browser';
 
 import { PortfolioComponent } from './portfolio.component';
@@ -12,6 +12,7 @@ import { PortfolioService } from '../../../core/services/portfolio.service';
 import { PortfolioItem } from '../../../core/models/portfolio-item';
 import { NextPageComponent } from '../../components/next-page/next-page.component';
 import { InnerBannerComponent } from '../../components/inner-banner/inner-banner.component';
+import { deferred } from '../../../../testing/deferred';
 
 const mockPortfolioItems: PortfolioItem[] = [
   {
@@ -62,6 +63,7 @@ describe('PortfolioComponent', () => {
       providers: [
         { provide: PortfolioService, useClass: MockPortfolioService },
         { provide: Router, useClass: MockRouter },
+        { provide: ActivatedRoute, useValue: {} },
       ],
     }).compileComponents();
 
@@ -91,12 +93,14 @@ describe('PortfolioComponent', () => {
       By.directive(InnerBannerComponent),
     );
     expect(banner).toBeTruthy();
-    expect(banner.attributes['ng-reflect-title']).toBe('Portfolio');
+    const heading = fixture.nativeElement.querySelector('h1');
+    expect(heading?.textContent?.trim()).toBe('Portfolio');
   });
 
   it('should navigate to portfolio item when clicked', fakeAsync(() => {
     fixture.detectChanges();
     tick();
+    fixture.detectChanges();
 
     const firstItem = fixture.debugElement.query(
       By.css('.portfolio-item__container'),
@@ -111,6 +115,7 @@ describe('PortfolioComponent', () => {
   it('should set hoveredItem on mouseenter and clear on mouseleave', fakeAsync(() => {
     fixture.detectChanges();
     tick();
+    fixture.detectChanges();
 
     const firstItem = component.portfolioItems[0];
     const firstContainer = fixture.debugElement.query(
@@ -143,5 +148,80 @@ describe('PortfolioComponent', () => {
       "Would you like to get in touch now that you've explored my portfolio?",
     );
     expect(nextPageInstance.btnText).toBe('Contact');
+  });
+});
+
+describe('PortfolioComponent when the data arrives', () => {
+  it('shows the projects without a manual change detection', async () => {
+    const projects = deferred<PortfolioItem[]>();
+    await TestBed.configureTestingModule({
+      imports: [PortfolioComponent],
+      providers: [
+        provideRouter([]),
+        {
+          provide: PortfolioService,
+          useValue: { getPortfolioItems: () => projects.promise },
+        },
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(PortfolioComponent);
+    fixture.autoDetectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('.portfolio-item__container')).toBeNull();
+
+    projects.resolve(mockPortfolioItems);
+    await fixture.whenStable();
+
+    const shown = page.querySelectorAll<HTMLElement>(
+      '.portfolio-item__container',
+    );
+    expect(shown.length).toBe(2);
+    expect(shown[0].style.getPropertyValue('--bg')).toContain('image1.jpg');
+  });
+});
+
+describe('PortfolioComponent when the window is resized', () => {
+  let width: number;
+  let fixture: ComponentFixture<PortfolioComponent>;
+
+  const shownDetails = () =>
+    fixture.nativeElement.querySelectorAll('.portfolio-item-details').length;
+
+  async function resizeTo(newWidth: number) {
+    width = newWidth;
+    window.dispatchEvent(new Event('resize'));
+    await fixture.whenStable();
+  }
+
+  beforeEach(async () => {
+    width = 1200;
+    spyOnProperty(window, 'innerWidth').and.callFake(() => width);
+    await TestBed.configureTestingModule({
+      imports: [PortfolioComponent],
+      providers: [
+        provideRouter([]),
+        { provide: PortfolioService, useClass: MockPortfolioService },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(PortfolioComponent);
+    fixture.autoDetectChanges();
+    await fixture.whenStable();
+  });
+
+  it("shows every project's details without hovering at a width of 950", async () => {
+    expect(shownDetails()).toBe(0);
+
+    await resizeTo(950);
+
+    expect(shownDetails()).toBe(mockPortfolioItems.length);
+  });
+
+  it('hides the details again at a width of 951', async () => {
+    await resizeTo(950);
+    expect(shownDetails()).toBe(mockPortfolioItems.length);
+
+    await resizeTo(951);
+
+    expect(shownDetails()).toBe(0);
   });
 });

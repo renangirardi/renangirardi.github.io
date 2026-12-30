@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   AfterViewInit,
   Component,
   ElementRef,
@@ -10,6 +11,7 @@ import {
 
 @Component({
   selector: 'app-image-slider',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './image-slider.component.html',
   styleUrl: './image-slider.component.css',

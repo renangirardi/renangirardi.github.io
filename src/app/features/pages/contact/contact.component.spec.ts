@@ -1,12 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { ContactComponent } from './contact.component';
+import { takeViolations } from '../../../../testing/network-violations';
 
 describe('ContactComponent', () => {
   let component: ContactComponent;
   let fixture: ComponentFixture<ContactComponent>;
 
   beforeEach(async () => {
+    // Keeps LinkedIn's script off the page.
+    spyOn(ContactComponent.prototype, 'loadLinkedInScript');
+
     await TestBed.configureTestingModule({
       imports: [ContactComponent],
     }).compileComponents();
@@ -46,5 +50,22 @@ describe('ContactComponent', () => {
 
       done();
     });
+  });
+});
+
+describe('Network guard on added scripts', () => {
+  it('keeps a script from another host off the page and records it', () => {
+    const script = document.createElement('script');
+    script.src = 'https://example.invalid/badge.js';
+
+    document.body.appendChild(script);
+
+    expect(script.getAttribute('src')).toBeNull();
+    expect(takeViolations()).toEqual([
+      jasmine.stringContaining(
+        'script from another host: https://example.invalid/badge.js',
+      ),
+    ]);
+    script.remove();
   });
 });

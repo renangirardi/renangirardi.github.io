@@ -14,61 +14,89 @@ describe('ExperienceService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should return an array of experience items', async () => {
-    const items = await service.getExperienceItems();
-    expect(Array.isArray(items)).toBeTrue();
-    expect(items.length).toBeGreaterThan(0);
-  });
+  describe('getExperienceItems', () => {
+    it('should return an array of experience items', async () => {
+      const items = await service.getExperienceItems();
+      expect(Array.isArray(items)).toBeTrue();
+      expect(items.length).toBeGreaterThan(0);
+    });
 
-  it('should return experience items with required properties', async () => {
-    const items = await service.getExperienceItems();
-    items.forEach((item) => {
-      expect(item.icon).toBeDefined();
-      expect(item.job).toBeDefined();
-      expect(item.company).toBeDefined();
-      expect(item.year).toBeDefined();
-      expect(item.city).toBeDefined();
-      expect(Array.isArray(item.description)).toBeTrue();
-      expect(Array.isArray(item.skills)).toBeTrue();
-      expect(item.logo).toBeDefined();
+    it('should return experience items with required properties', async () => {
+      const items = await service.getExperienceItems();
+      items.forEach((item) => {
+        expect(item.icon).toBeDefined();
+        expect(item.job).toBeDefined();
+        expect(item.company).toBeDefined();
+        expect(item.year).toBeDefined();
+        expect(item.city).toBeDefined();
+        expect(Array.isArray(item.description)).toBeTrue();
+        expect(Array.isArray(item.skills)).toBeTrue();
+        expect(item.logo).toBeDefined();
+      });
+    });
+
+    it('should not mutate experienceItems when getExperienceItems is called', async () => {
+      const items = await service.getExperienceItems();
+      items.push({} as Experience);
+      expect(
+        await service.getExperienceItems().then((i) => i.length),
+      ).not.toEqual(items.length);
     });
   });
 
-  it('should not mutate experienceItems when getExperienceItems is called', async () => {
-    const items = await service.getExperienceItems();
-    items.push({} as Experience);
-    expect(
-      await service.getExperienceItems().then((i) => i.length),
-    ).not.toEqual(items.length);
-  });
+  describe('on the real content', () => {
+    it('lists Angular in the skills of a job at Dell Technologies', async () => {
+      const jobs = await service.getExperienceItems();
 
-  it('should contain specific experience data', async () => {
-    const items = await service.getExperienceItems();
-    const dellExperience = items.find(
-      (item) => item.company === 'Dell Technologies',
-    );
-    expect(dellExperience).toBeDefined();
-    expect(dellExperience?.skills).toContain('Angular');
-  });
+      const dellSkills = jobs
+        .filter((job) => job.company === 'Dell Technologies')
+        .flatMap((job) => job.skills);
 
-  it('should have unique job titles', async () => {
-    const items = await service.getExperienceItems();
-    const jobs = items.map((item) => item.job);
-    const uniqueJobs = Array.from(new Set(jobs));
-    expect(jobs.length).toEqual(uniqueJobs.length);
-  });
+      expect(dellSkills).toContain('Angular');
+    });
 
-  it('should have at least one skill per experience item', async () => {
-    const items = await service.getExperienceItems();
-    items.forEach((item) => {
-      expect(item.skills.length).toBeGreaterThan(0);
+    it('has a unique title for every job', async () => {
+      const titles = (await service.getExperienceItems()).map((job) => job.job);
+
+      const repeated = titles.filter((title, i) => titles.indexOf(title) !== i);
+
+      expect(titles.length).toBeGreaterThan(0);
+      expect(repeated).toEqual([]);
+    });
+
+    it('has at least one skill in every job, none of them blank', async () => {
+      const jobs = await service.getExperienceItems();
+
+      expect(jobs.length).toBeGreaterThan(0);
+      jobs.forEach((job) => {
+        expect(job.skills.length).withContext(job.job).toBeGreaterThan(0);
+        expect(job.skills.filter((skill) => !skill.trim()))
+          .withContext(job.job)
+          .toEqual([]);
+      });
+    });
+
+    it('has at least one description in every job, none of them blank', async () => {
+      const jobs = await service.getExperienceItems();
+
+      expect(jobs.length).toBeGreaterThan(0);
+      jobs.forEach((job) => {
+        expect(job.description.length).withContext(job.job).toBeGreaterThan(0);
+        expect(job.description.filter((text) => !text.trim()))
+          .withContext(job.job)
+          .toEqual([]);
+      });
     });
   });
 
-  it('should have at least one description per experience item', async () => {
-    const items = await service.getExperienceItems();
-    items.forEach((item) => {
-      expect(item.description.length).toBeGreaterThan(0);
-    });
+  it('gives the next call unchanged jobs after the returned ones are changed', async () => {
+    const jobs = await service.getExperienceItems();
+    const original = structuredClone(jobs);
+
+    jobs[0].job = 'Changed';
+    jobs[0].skills.push('Changed');
+    jobs.pop();
+
+    expect(await service.getExperienceItems()).toEqual(original);
   });
 });

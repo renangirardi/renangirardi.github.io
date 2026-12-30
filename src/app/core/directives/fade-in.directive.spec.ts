@@ -5,11 +5,13 @@ describe('FadeInDirective', () => {
   let element: HTMLDivElement;
   let elementRef: ElementRef;
   let directive: FadeInDirective;
+  const realIntersectionObserver = window.IntersectionObserver;
 
   // Mock IntersectionObserver
   class MockIntersectionObserver implements IntersectionObserver {
     public root: Element | Document | null = null;
     public rootMargin: string = '';
+    public scrollMargin: string = '';
     public thresholds: ReadonlyArray<number> = [];
     constructor(
       public callback: IntersectionObserverCallback,
@@ -35,6 +37,10 @@ describe('FadeInDirective', () => {
     (window as Window & typeof globalThis).IntersectionObserver =
       MockIntersectionObserver;
     directive = new FadeInDirective(elementRef);
+  });
+
+  afterEach(() => {
+    window.IntersectionObserver = realIntersectionObserver;
   });
 
   it('should create an instance', () => {

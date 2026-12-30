@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule, NgIf } from '@angular/common';
 
 import { HomepageBannerComponent } from './homepage-banner/homepage-banner.component';
@@ -9,6 +9,7 @@ import { HomepagePortfolioComponent } from './homepage-portfolio/homepage-portfo
 
 @Component({
   selector: 'app-homepage',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     HomepageBannerComponent,
     HomepageAboutComponent,

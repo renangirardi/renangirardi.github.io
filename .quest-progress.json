@@ -1,0 +1,93 @@
+{
+  "version": "3.0",
+  "questType": "web-app",
+  "updatedAt": "2026-12-30T02:15:48Z",
+  "foundation": {
+    "origin": "adopt",
+    "status": "done",
+    "completedAt": "2026-12-29T18:38:40Z",
+    "steps": {
+      "herald": { "status": "done", "checkpoint": "approved" },
+      "loremaster": { "status": "done", "checkpoint": "approved" },
+      "artificer": { "status": "done", "checkpoint": "approved" },
+      "warden": { "status": "done", "checkpoint": "approved" }
+    }
+  },
+  "features": [
+    {
+      "slug": "test-suite-repair",
+      "brief": "docs/features/test-suite-repair.md",
+      "status": "done",
+      "note": "Warden: 5 non-blocking findings. The developer accepted 3 and 5 as-is, and had 1, 2, 4 and the file count of conformance row 12 fixed as text and one comment by the orchestrator, without the fix cycle or a new review. That departs from the Guild and was approved on 2026-12-29.",
+      "forgedAt": "2026-12-29T18:48:39Z",
+      "baseline": {
+        "recordedAt": "2026-12-29T18:48:39Z",
+        "passing": 0,
+        "failing": [
+          "whole suite > does not start (Angular 19 with build tools 21)"
+        ]
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "clean-clone-build",
+      "brief": "docs/features/clean-clone-build.md",
+      "status": "done",
+      "note": "Artificer stopped at step 3 (Angular 22) on a difference in how the built index.html switches the stylesheet on. The developer accepted that one difference on 2026-12-29; it is recorded in the Brief. Any other still stops the work. Warden: 3 non-blocking findings, accepted as-is by the developer on 2026-12-30: no permanent check that the production build includes zone.js (add a smoke check with CI); Dependabot may propose TypeScript 6.1 or zone.js 0.16, not accepted yet; the impact list and the original comparison script were not kept, and the comparison was redone with an independent script. Sentinel and Warden ran in the cloud.",
+      "forgedAt": "2026-12-29T20:39:18Z",
+      "baseline": {
+        "recordedAt": "2026-12-29T20:39:18Z",
+        "passing": 136,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "content-in-repository",
+      "brief": "docs/features/content-in-repository.md",
+      "status": "done",
+      "note": "Warden: 4 non-blocking findings. The developer had 1, 2 and 3 (outdated sentences in the Quest Brief, the backlog and ship.md) fixed as text by the orchestrator, without the fix cycle or a new review. That departs from the Guild and was approved on 2026-12-30. Finding 4, the network-guard test in src/testing/, is accepted as-is: the Brief asks for that location.",
+      "forgedAt": "2026-12-30T01:22:21Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T01:22:21Z",
+        "passing": 137,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "unused-files-cleanup",
+      "brief": "docs/features/unused-files-cleanup.md",
+      "status": "done",
+      "note": "At the Herald Checkpoint the developer chose to have Artificer, Sentinel and Warden run in sequence for this small deletion, with one Checkpoint at the end. That departs from the Guild and was approved on 2026-12-30, for this feature only. Warden: 3 non-blocking findings. The file count in conformance row 12 was fixed as text without a new review; the unused banner animation went to the backlog (home-opening); the moderate ua-parser-js advisory, development only, is accepted as-is.",
+      "forgedAt": "2026-12-30T02:01:11Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T02:01:11Z",
+        "passing": 147,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    }
+  ],
+  "deploys": []
+}

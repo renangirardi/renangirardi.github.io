@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+
 import { ImageGalleryService } from './image-gallery.service';
 
 describe('ImageGalleryService', () => {
@@ -13,61 +14,44 @@ describe('ImageGalleryService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should return an array of images from getAboutMeImages1', () => {
-    const images = service.getAboutMeImages1();
+  it('should return an array of images from getAboutMeImages', async () => {
+    const images = await service.getAboutMeImages();
+
     expect(Array.isArray(images)).toBeTrue();
-    expect(images.length).toBe(6);
   });
 
-  it('should return an array of images from getAboutMeImages2', () => {
-    const images = service.getAboutMeImages2();
-    expect(Array.isArray(images)).toBeTrue();
-    expect(images.length).toBe(6);
-  });
+  it('should return images with src and alt properties in getAboutMeImages', async () => {
+    const images = await service.getAboutMeImages();
 
-  it('should return images with src and alt properties in getAboutMeImages1', () => {
-    const images = service.getAboutMeImages1();
+    expect(images.length).toBe(12);
     images.forEach((img) => {
-      expect(img.src).toBeDefined();
-      expect(img.alt).toBeDefined();
       expect(typeof img.src).toBe('string');
       expect(typeof img.alt).toBe('string');
     });
   });
 
-  it('should return images with src and alt properties in getAboutMeImages2', () => {
-    const images = service.getAboutMeImages2();
-    images.forEach((img) => {
-      expect(img.src).toBeDefined();
-      expect(img.alt).toBeDefined();
-      expect(typeof img.src).toBe('string');
-      expect(typeof img.alt).toBe('string');
-    });
+  it('should not mutate the images when modifying the returned array', async () => {
+    const images = await service.getAboutMeImages();
+
+    images.push({ src: 'extra.png', alt: 'Extra' });
+
+    expect((await service.getAboutMeImages()).length).toBe(12);
   });
 
-  it('should not mutate aboutMeImages1 when modifying returned array', () => {
-    const images = service.getAboutMeImages1();
-    images.push({ src: 'fake.jpg', alt: 'Fake' });
-    expect(service.getAboutMeImages1().length).toBe(6);
+  it('has 12 images, each with an alt text that is not blank', async () => {
+    const images = await service.getAboutMeImages();
+
+    expect(images.length).toBe(12);
+    expect(images.filter((image) => !image.alt.trim())).toEqual([]);
   });
 
-  it('should not mutate aboutMeImages2 when modifying returned array', () => {
-    const images = service.getAboutMeImages2();
-    images.push({ src: 'fake.jpg', alt: 'Fake' });
-    expect(service.getAboutMeImages2().length).toBe(6);
-  });
+  it('gives the next call unchanged images after the returned ones are changed', async () => {
+    const images = await service.getAboutMeImages();
+    const original = structuredClone(images);
 
-  it('should have alt text "AI Cthulhu" for all images in getAboutMeImages1', () => {
-    const images = service.getAboutMeImages1();
-    images.forEach((img) => {
-      expect(img.alt).toBe('AI Cthulhu');
-    });
-  });
+    images[0].alt = 'Changed';
+    images.pop();
 
-  it('should have alt text "AI Cthulhu" for all images in getAboutMeImages2', () => {
-    const images = service.getAboutMeImages2();
-    images.forEach((img) => {
-      expect(img.alt).toBe('AI Cthulhu');
-    });
+    expect(await service.getAboutMeImages()).toEqual(original);
   });
 });

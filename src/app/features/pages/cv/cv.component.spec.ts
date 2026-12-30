@@ -26,7 +26,8 @@ describe('CvComponent', () => {
   it('should render InnerBannerComponent with title "Curriculum vitæ"', () => {
     const innerBanner = fixture.debugElement.query(By.css('app-inner-banner'));
     expect(innerBanner).toBeTruthy();
-    expect(innerBanner.attributes['ng-reflect-title']).toBe('Curriculum vitæ');
+    const heading = fixture.nativeElement.querySelector('h1');
+    expect(heading?.textContent?.trim()).toBe('Curriculum vitæ');
   });
 
   it('should render CvSummaryComponent', () => {

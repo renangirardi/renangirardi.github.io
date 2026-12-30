@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   HostListener,
@@ -11,6 +12,7 @@ import { ImageGalleryItem } from '../../../core/models/image-gallery-item';
 
 @Component({
   selector: 'app-image-gallery',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule],
   templateUrl: './image-gallery.component.html',
   styleUrl: './image-gallery.component.css',
@@ -24,7 +26,7 @@ export class ImageGalleryComponent {
 
   imageGalleryItems: ImageGalleryItem[] = [];
 
-  @HostListener('document:keydown.escape', ['$event'])
+  @HostListener('document:keydown.escape')
   onEscKey() {
     this.closeModal();
   }

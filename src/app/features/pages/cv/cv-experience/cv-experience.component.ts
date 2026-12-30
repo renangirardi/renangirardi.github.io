@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { Experience } from '../../../../core/models/experience';
@@ -9,6 +9,7 @@ import { CvExperienceItemComponent } from './cv-experience-item/cv-experience-it
 
 @Component({
   selector: 'app-cv-experience',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, CvExperienceItemComponent, FadeInDirective],
   templateUrl: './cv-experience.component.html',
   styleUrl: './cv-experience.component.css',

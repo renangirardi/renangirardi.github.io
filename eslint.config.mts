@@ -13,6 +13,23 @@ export default defineConfig([
   },
   tseslint.configs.recommended,
   {
+    files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
+    rules: {
+      "max-lines": [
+        "error",
+        { max: 300, skipBlankLines: true, skipComments: true },
+      ],
+      "max-lines-per-function": [
+        "error",
+        { max: 50, skipBlankLines: true, skipComments: true },
+      ],
+    },
+  },
+  {
+    files: ["**/*.spec.ts"],
+    rules: { "max-lines-per-function": "off" },
+  },
+  {
     files: ["**/*.css"],
     plugins: { css },
     language: "css/css",

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
@@ -13,6 +13,7 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
 
 @Component({
   selector: 'app-homepage-cv',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     RouterModule,
     HomepageCvItemComponent,

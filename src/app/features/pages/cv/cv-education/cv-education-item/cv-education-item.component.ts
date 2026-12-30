@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { Education } from '../../../../../core/models/education';
@@ -8,6 +8,7 @@ import { TagComponent } from '../../../../../shared/components/tag/tag.component
 
 @Component({
   selector: 'app-cv-education-item',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CommonModule, TagComponent, FadeInDirective],
   templateUrl: './cv-education-item.component.html',
   styleUrl: './cv-education-item.component.css',

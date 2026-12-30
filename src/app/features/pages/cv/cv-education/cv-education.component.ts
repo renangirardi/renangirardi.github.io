@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { Education } from '../../../../core/models/education';
@@ -11,6 +11,7 @@ import { CvEducationCertificateComponent } from './cv-education-certificate/cv-e
 
 @Component({
   selector: 'app-cv-education',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     CvEducationItemComponent,

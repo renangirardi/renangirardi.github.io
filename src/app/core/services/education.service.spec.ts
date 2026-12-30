@@ -1,7 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { EducationService } from './education.service';
-import { Education } from '../models/education';
-import { Certificate } from '../models/certificate';
 
 describe('EducationService', () => {
   let service: EducationService;
@@ -9,45 +7,6 @@ describe('EducationService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(EducationService);
-
-    // Mock global fetch
-    spyOn(window, 'fetch').and.callFake((input: RequestInfo | URL) => {
-      const url = input.toString();
-
-      if (url.includes('education.json')) {
-        return Promise.resolve({
-          json: () =>
-            Promise.resolve([
-              {
-                icon: 'icon.png',
-                course: 'Computer Science',
-                university: 'Test University',
-                year: '2023',
-                description: 'Some description',
-                skills: ['Angular', 'TypeScript'],
-                logo: 'logo.png',
-                url: 'http://test.edu',
-              },
-            ] as Education[]),
-        } as Response);
-      }
-
-      if (url.includes('certificates.json')) {
-        return Promise.resolve({
-          json: () =>
-            Promise.resolve([
-              {
-                name: 'AWS Certified',
-                year: 2022,
-                institution: 'Amazon',
-                url: 'http://aws.amazon.com',
-              },
-            ] as Certificate[]),
-        } as Response);
-      }
-
-      return Promise.reject(new Error('Unknown URL'));
-    });
   });
 
   it('should be created', () => {
@@ -98,15 +57,24 @@ describe('EducationService', () => {
     });
   });
 
-  it('should handle fetch errors gracefully', async () => {
-    (window.fetch as jasmine.Spy).and.returnValue(
-      Promise.reject('Network error'),
-    );
+  it('gives the next call unchanged degrees after the returned ones are changed', async () => {
+    const degrees = await service.getEducationItems();
+    const original = structuredClone(degrees);
 
-    const items = await service.getEducationItems();
-    const certs = await service.getCertificates();
+    degrees[0].course = 'Changed';
+    degrees[0].skills.push('Changed');
+    degrees.pop();
 
-    expect(items).toEqual([]);
-    expect(certs).toEqual([]);
+    expect(await service.getEducationItems()).toEqual(original);
+  });
+
+  it('gives the next call unchanged certificates after the returned ones are changed', async () => {
+    const certificates = await service.getCertificates();
+    const original = structuredClone(certificates);
+
+    certificates[0].name = 'Changed';
+    certificates.pop();
+
+    expect(await service.getCertificates()).toEqual(original);
   });
 });

@@ -1,0 +1,14 @@
+# Guild files and Quest records
+guilds/
+.claude/
+.guildhall-lock.json
+.quest-progress.json
+*.md
+
+# Approved texts and design references
+docs/approved/
+
+# Generated
+dist/
+.angular/
+coverage/
