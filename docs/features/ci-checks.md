@@ -93,6 +93,8 @@ After this is merged and `CI passed` has run once:
 3. Turn on **Require a pull request before merging**, with 0 approvals, or he could not merge alone.
 4. Turn on **Require status checks to pass**, and add `CI passed`, from GitHub Actions.
 5. Keep **Block force pushes** on, and save. A red pull request must now show the merge blocked.
+6. **Settings**, **General**, **Pull Requests**: leave only **Allow merge commits** on. Added after
+   Warden's review: a squash would put on `main` a message no check has read.
 
 ## Edge cases
 - **A secret scan finds something.** On 2026-12-30 it found nothing in the 235 commits of `main` it

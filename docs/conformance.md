@@ -59,11 +59,12 @@ Measured at commit fa5991d, in a temporary copy, with Node 26.15.1:
 | 36 | Code Style, "Language" | 2 comments, `docs/approved/` | Warden | backlog; accept |
 | 37 | Documentation, accuracy | new docs | Warden | fix now |
 | 38 | Security, personal data | git history | Warden | closed |
-| 39 | Code Style, "Branch naming" | `claude/` branches | Herald | accept |
+| 39 | Code Style, "Branch naming", "Commits" | `claude/`, GitHub reverts | Herald | accept |
 
 The developer decided rows 1 to 11 at the Loremaster Checkpoint, 12 to 25 at
 Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
-`ci-checks` (2026-12-30).
+`ci-checks`, with the names GitHub's Revert button creates added at Sentinel's
+(2026-12-30).
 
 ### Notes
 1. The Brief keeps Angular and GitHub Pages as a constraint, with no

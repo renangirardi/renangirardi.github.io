@@ -81,7 +81,7 @@ The first four entries share one branch, in this order, and one pull request whe
   motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
   screen. Split from `visual-identity`. Today: Résumé certificates too tall at 375x667,
   2618 px (limit 2223); 3 px of sideways scroll on the Résumé at 320 px.
-- **ci-checks** — `in-progress`. GitHub runs every check on each pull request and each push to
+- **ci-checks** — `done`. GitHub runs every check on each pull request and each push to
   `main`, and one final check says whether all passed, so that Renan can block the merge of a
   broken change. Detail: `docs/features/ci-checks.md`.
 - **publish-from-github** — `planned`. A button on GitHub publishes the exact version that is on

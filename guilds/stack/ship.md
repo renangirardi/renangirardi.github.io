@@ -39,7 +39,10 @@ It checks and never publishes. By the step numbers of the Ops/Infra Guild:
 - The final job, `CI passed`, is the only check to require in GitHub.
 - Secret scan: the history of the checked commit. `gitleaks` 8.30.1 and its
   sha256 are in the workflow, and Dependabot does not update them. A false
-  alarm is ignored one finding at a time (`.gitleaksignore`), with the reason.
+  alarm is ignored one finding at a time, with the reason: its fingerprint, in
+  the log of the failed run, goes in `.gitleaksignore`.
+- A last commit with `[skip ci]` in its message starts no run: `CI passed` does
+  not report, and a required check then keeps the merge blocked.
 - Actions are pinned by commit SHA; Dependabot proposes updates monthly.
 - Git hooks (`commit-msg`, `pre-push`): none. **Missing**.
 
@@ -54,6 +57,8 @@ Not turned on yet. After the CI is on `main` and `CI passed` has run once:
    Actions.
 5. Keep **Block force pushes** on, and save. A red pull request must now show
    the merge blocked.
+6. **Settings**, **General**, **Pull Requests**: leave only **Allow merge
+   commits** on. A squash would put on `main` a message no check has read.
 
 ## Host
 GitHub Pages, at the repository's own address, with `/` as base path.
