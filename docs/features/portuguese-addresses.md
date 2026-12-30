@@ -117,11 +117,10 @@ English address; and the forwarding of old addresses, with its query string, fra
 - **Same words under `/pt`**, as in `/pt/projects`. Alternative set aside: translated words, as in
   `/pt/projetos`.
 
-### Stated to the developer, not chosen by him
-- **No redirect by browser language.** The decision card said so for every option, and he did not
-  object. A shared link opens in the language it was shared in.
+### Stated to the developer, who then approved the Brief (2026-12-30)
+- **No redirect by browser language.** A shared link opens in the language it was shared in.
 
-### Proposed defaults, to confirm at the Herald Checkpoint
+### Proposed defaults, confirmed at the Herald Checkpoint (2026-12-30)
 - **One build that picks the language from the address.** It adds no dependency, and one test run
   covers both languages. Alternative set aside: `@angular/localize`, with one build per language. It
   brings its own check for missing translations, but adds a package, translation files and a second
