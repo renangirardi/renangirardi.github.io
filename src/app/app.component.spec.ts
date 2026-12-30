@@ -28,7 +28,7 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
+    expect(compiled.querySelector('a.header__link')?.textContent).toContain(
       'Renan Girardi',
     );
   });
@@ -80,13 +80,13 @@ describe('HeaderComponent links, shown on an inner page', () => {
     return link;
   }
 
-  const desktopLinks = [
-    ['About me', '/about'],
-    ['Curriculum vitæ', '/resume'],
-    ['Portfolio', '/projects'],
+  const pageLinks = [
+    ['Projects', '/projects'],
+    ['Résumé', '/resume'],
+    ['About', '/about'],
   ];
-  for (const [label, address] of desktopLinks) {
-    it(`leads to ${address} with the desktop "${label}" link`, async () => {
+  for (const [label, address] of pageLinks) {
+    it(`leads to ${address} with the "${label}" link`, async () => {
       const link = linkByText('.nav a', label);
 
       expect(link.getAttribute('href')).toBe(address);
@@ -94,8 +94,8 @@ describe('HeaderComponent links, shown on an inner page', () => {
     });
   }
 
-  it('leads to the footer of the page with the desktop "Contact" link', async () => {
-    const link = linkByText('.header__contact-link a', 'Contact');
+  it('leads to the footer of the page with the "Contact" link', async () => {
+    const link = linkByText('.nav a', 'Contact');
     const address = `${innerPage}#contact`;
 
     expect(link.getAttribute('href')).toBe(address);
@@ -108,19 +108,4 @@ describe('HeaderComponent links, shown on an inner page', () => {
     expect(logo.getAttribute('href')).toBe('/');
     expect(await addressAfterClicking(logo)).toBe('/');
   });
-
-  // Ordinary links, which reload the page, so they are read and not clicked.
-  const mobileLinks = [
-    ['About me', '/about'],
-    ['Curriculum vitæ', '/resume'],
-    ['Portfolio', '/projects'],
-    ['Contact', `${innerPage}#contact`],
-  ];
-  for (const [label, address] of mobileLinks) {
-    it(`points the mobile "${label}" link to ${address}`, () => {
-      const link = linkByText('.mobile-menu a', label);
-
-      expect(link.getAttribute('href')).toBe(address);
-    });
-  }
 });

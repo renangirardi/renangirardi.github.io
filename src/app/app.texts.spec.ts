@@ -11,39 +11,10 @@ type Language = 'en' | 'pt-BR';
 
 const YEAR = 2031;
 
-// Every text of the header and of the footer, in the order of the page. "menu"
-// and "close" are icon names, the same in both languages.
+// Every text of the header and of the footer, in the order of the page.
 const HEADER: Record<Language, string[]> = {
-  en: [
-    'Renan Girardi',
-    'About me',
-    'Curriculum vitæ',
-    'Portfolio',
-    'Português',
-    'Contact',
-    'menu',
-    'close',
-    'About me',
-    'Curriculum vitæ',
-    'Portfolio',
-    'Contact',
-    'Português',
-  ],
-  'pt-BR': [
-    'Renan Girardi',
-    'Sobre',
-    'Currículo',
-    'Projetos',
-    'English',
-    'Contato',
-    'menu',
-    'close',
-    'Sobre',
-    'Currículo',
-    'Projetos',
-    'Contato',
-    'English',
-  ],
+  en: ['Renan Girardi', 'Projects', 'Résumé', 'About', 'Contact', 'PT'],
+  'pt-BR': ['Renan Girardi', 'Projetos', 'Currículo', 'Sobre', 'Contato', 'EN'],
 };
 const FOOTER: Record<Language, string[]> = {
   en: [
@@ -166,14 +137,14 @@ describe('The site in two languages: texts, titles and marking', () => {
     ];
     for (const [address, language] of pages) {
       it(`marks every text of ${address} with its language`, async () => {
-        const linkText = language === 'en' ? 'Português' : 'English';
+        const linkText = language === 'en' ? 'PT' : 'EN';
         const named = language === 'en' ? 'pt-BR' : 'en';
         await site.open(address);
 
         const around = [
           ...site.textNodes('app-header'),
           ...site.textNodes('app-footer'),
-        ].filter((node) => !['menu', 'close'].includes(node.data.trim()));
+        ];
         for (const node of around) {
           const text = node.data.trim();
           expect(languageAround(node))

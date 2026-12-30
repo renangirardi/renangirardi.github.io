@@ -86,7 +86,7 @@ describe('The whole site under /pt', () => {
     return copy.textContent!;
   }
 
-  const menu = ['Sobre', 'Currículo', 'Projetos'];
+  const menu = ['Projetos', 'Currículo', 'Sobre', 'Contato'];
   const footerLine = `© ${new Date().getFullYear()} Renan Girardi. Porto Alegre, Brasil.`;
 
   const project = PORTFOLIO[0].route;
@@ -108,14 +108,7 @@ describe('The whole site under /pt', () => {
       await open(portuguese);
 
       expect(textOutsideTranslated()).toBe(expected);
-      expect(textsOf('.nav a')).toEqual(menu);
-      expect(textsOf('.header__contact-link a:not([lang])')).toEqual([
-        'Contato',
-      ]);
-      expect(textsOf('.mobile-menu a:not([lang])')).toEqual([
-        ...menu,
-        'Contato',
-      ]);
+      expect(textsOf('.nav a:not([lang])')).toEqual(menu);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
       // The page contents are still in English, but for four parts of Home
       // and five sections of the Résumé.
@@ -176,38 +169,30 @@ describe('The whole site under /pt', () => {
         expect(marked.getAttribute('lang')).withContext(part).toBe('pt-BR');
       }
       const own = app.querySelectorAll('app-header [lang], app-footer [lang]');
-      expect(Array.from(own, (element) => element.textContent)).toEqual([
-        'English',
-        'English',
-      ]);
+      expect(Array.from(own, (element) => element.textContent)).toEqual(['EN']);
     });
 
     it(`has no link at ${portuguese} that leaves Portuguese, but the language link`, async () => {
       await open(portuguese);
 
       const links = internalLinks();
-      // The logo, four desktop links and four mobile links at least.
-      expect(links.length).toBeGreaterThanOrEqual(9);
+      // The logo, the three pages and Contact at least.
+      expect(links.length).toBeGreaterThanOrEqual(5);
       expect(links.filter((href) => !/^\/pt(\/|#|$)/.test(href))).toEqual([]);
-      expect(internalLinks('a[lang]')).toEqual([english, english]);
+      expect(internalLinks('a[lang]')).toEqual([english]);
     });
   }
 
   const headerLinks = [
     '/pt',
-    '/pt/about',
-    '/pt/resume',
     '/pt/projects',
-    '/about', // the desktop language link
-    '/pt/about#contact',
-    '/pt/about',
     '/pt/resume',
-    '/pt/projects',
+    '/pt/about',
     '/pt/about#contact',
-    '/about', // the mobile language link
+    '/about', // the language link
   ];
 
-  it('points the logo, the desktop menu and the mobile menu to /pt', async () => {
+  it('points the logo and the menu to /pt', async () => {
     await open('/pt/about');
 
     const links = Array.from(app.querySelectorAll('app-header a'), (link) =>
