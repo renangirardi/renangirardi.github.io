@@ -122,9 +122,10 @@ Artificer's and 26 to 38 at Warden's (2026-12-29), and 39 at Herald's of
 25. Done by `content-in-repository`: no content is fetched, and the build
     checks each entry against its model.
 26. Done, as are 30 and 37.
-27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
-28. `site-header`, `about-gallery`, `project-page`. `resume-skills` and
-    `contact-footer`: done.
+27. Keyboard: `projects-page`, `about-gallery`, `project-page`. `site-header`:
+    done.
+28. `about-gallery`, `project-page`. `resume-skills`, `contact-footer` and
+    `site-header`: done.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: done by `resume-certificates`. Reduced motion: `steady-pages`.

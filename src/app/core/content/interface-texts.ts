@@ -2,12 +2,16 @@ import type { TranslatedText } from '../utils/translated-text/translated-text';
 
 /** Texts of the menu, footer and tab titles, in both languages. */
 export const INTERFACE_TEXTS = {
-  menuAbout: { en: 'About me', 'pt-BR': 'Sobre' },
-  menuResume: { en: 'Curriculum vitæ', 'pt-BR': 'Currículo' },
-  menuProjects: { en: 'Portfolio', 'pt-BR': 'Projetos' },
+  menuAbout: { en: 'About', 'pt-BR': 'Sobre' },
+  menuResume: { en: 'Résumé', 'pt-BR': 'Currículo' },
+  menuProjects: { en: 'Projects', 'pt-BR': 'Projetos' },
   menuContact: { en: 'Contact', 'pt-BR': 'Contato' },
-  // Names the other language, in that language.
-  languageLink: { en: 'Português', 'pt-BR': 'English' },
+  // These two name the other language, in that language.
+  languageLink: { en: 'PT', 'pt-BR': 'EN' },
+  languageLinkLabel: {
+    en: 'PT: ver em português',
+    'pt-BR': 'EN: view in English',
+  },
   contactHeading: {
     en: 'Want to talk about work or ideas?',
     'pt-BR': 'Quer falar de trabalho ou trocar ideias?',

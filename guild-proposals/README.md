@@ -29,3 +29,4 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 - [Real key press](2026-12-30-real-key-press-check.md) — Testing/QA — site, 2026-12-30
 - [One final CI check](2026-12-30-one-final-ci-check.md) — Ops/Infra — site, 2026-12-30
 - [Gitleaks silent gaps](2026-12-30-gitleaks-silent-gaps.md) — Ops/Infra — site, 2026-12-30
+- [Fonts in layout tests](2026-12-30-layout-tests-wait-for-fonts.md) — Testing/QA — site, 2026-12-30

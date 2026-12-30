@@ -27,7 +27,6 @@ export const colors = {
   logoTileLight: '#ffffff',
   imageOverlay: 'rgb(3 13 16 / 0.82)',
   controlBackdrop: 'rgb(3 13 16 / 0.8)',
-  menuOverlay: 'rgb(2 8 9 / 0.75)',
   modalBackdrop: 'rgb(2 8 9 / 0.95)',
   shadow: 'rgb(2 8 9 / 0.5)',
   danger: '#991b1b',

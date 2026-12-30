@@ -56,12 +56,11 @@ How the Guild's "Semantic elements" and "Form labels" are met in Angular:
 
 ### Where the current code differs
 Found while documenting; not a full accessibility review.
-- Clicks on elements that are not controls: the mobile menu
-  (`header.component.html`), the project cards (`portfolio.component.html`),
-  the gallery and its close button (`image-gallery.component.html`), and
-  the arrows and dots of the slider (`image-slider.component.html`).
+- Clicks on elements that are not controls: the project cards
+  (`portfolio.component.html`), the gallery and its close button
+  (`image-gallery.component.html`), and the arrows and dots of the slider
+  (`image-slider.component.html`).
 - Images with no `alt`: `image-slider`, and the enlarged image of `image-gallery`.
-- An `<h1>` in the header.
 - Two tab stops for one button: where the page imports `RouterModule`,
   `routerLink` applies to `app-button` and again to its inner `<button>`
   (from reading, not tried).

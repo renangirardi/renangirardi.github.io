@@ -18,8 +18,8 @@ Built site, checked by a script and by screenshots, 2026-12-30
   `/projects/this-site`, `/contact`, and the same under `/pt`.
 - Result: no visible text below 4.5:1, or 3:1 if large; no new horizontal
   scroll; the focus outline shows whole at every Tab stop.
-- States looked at in screenshots: open mobile menu, enlarged gallery image,
-  project card hover.
+- States looked at in screenshots: open mobile menu (gone since
+  `site-header`), enlarged gallery image, project card hover.
 - Not checked: LinkedIn's badge (not loaded there), which is gone since
   `contact-footer`. The certificate order it also left out is gone since
   `resume-certificates`.
@@ -102,10 +102,21 @@ outline, and the next Tab reaches the LinkedIn link. The drawing is decoration
 (`alt=""`). No request goes to `linkedin.com`. With the root font size doubled,
 no page scrolls sideways more than it did before this change.
 
+Header, built site, checked by a script and by screenshots, 2026-12-30
+(`site-header`), on `/`, `/about`, `/resume`, `/projects`,
+`/projects/pantry-planner` and the same under `/pt`, at 1280x800, 768x1024,
+375x667, 360x740 and 320x568: the lowest text ratios are 19.65:1, and 14.97:1
+on the language link's hover fill; the underline is 12.67:1 and the language
+link's border 5.15:1. Every link is at least 44 px high. No text is cut or
+overlaps, also with the bar's text at 200%, and the header adds no horizontal
+scroll (the Résumé keeps its 3 px at 320 px). By keyboard, on `/about` and
+`/pt/resume`, Tab goes through the logo, the four links and the language link
+and then to the page, each focus outline shows whole, and Enter follows the
+logo and the page links.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
-outline only. The closed mobile menu is still in the tab order; it now opens
-while the focus is inside it.
+outline only.
 
 ## Known problems
 Found by reading the code, not by a full review. Decisions are in
