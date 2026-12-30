@@ -113,7 +113,7 @@ that `simple-icons-slugs.ts` names are imported, by name. Its 25 names keep the 
    - `guilds/stack/test.md`, lines 54-55: only `calculate-age.ts` is left without a test.
 
 ### Existing tests
-Baseline: 790 passing, 0 failing (2026-12-30, on d39e103).
+Baseline: 829 passing, 0 failing (2026-12-30): 790 on d39e103, plus 39 that record today's icons.
 
 - **`cv-summary.component.spec.ts`**:
   - Lines 27-62: the four tests of the skill bars go, with the imports on lines 2 and 5.

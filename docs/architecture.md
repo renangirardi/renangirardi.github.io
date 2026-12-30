@@ -37,9 +37,9 @@ visitors. It reads content only.
 - Education, certificates, projects and gallery images are four TypeScript
   files in `src/app/core/content/`, each typed with its model, so the build
   checks every entry. Git is the only store.
-- The summary and the experience of the Résumé are each a set of texts in two
-  languages in the same folder, with its own type. Their components read them
-  directly, with no service.
+- The summary, skills and experience of the Résumé are each a set of texts in
+  two languages in the same folder, with its own type. Their components read
+  them directly, with no service.
 - They are built into the application: the site makes no request for its
   content, and a content change needs a new deploy.
 - The content services in `src/app/core/services/` read these files and keep
@@ -83,9 +83,9 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   details page with no data to show.
 - The desktop menu navigates inside the application; the mobile menu uses
   ordinary links, so each tap loads the page again from the server.
-- The production build accepts up to 6 MB of initial files. The icon
-  component imports the whole `simple-icons` package, because it picks
-  icons by name at runtime. Reason for the limit: not recorded.
+- The production build warns at 1 MB of initial files and fails at 2 MB. The
+  icon component picks icons by name at runtime from those it imports by name
+  from `simple-icons`: the whole package would not fit.
 
 ## Publishing
 `npm run build` writes static files, and `npm run deploy` publishes them
@@ -124,8 +124,8 @@ detailed. They name the decision to take, not the answer.
    ([ADR 0003](adr/0003-language-from-the-address.md)); the format of texts in two
    languages ([ADR 0004](adr/0004-texts-in-two-languages.md)), and the menu,
    footer and tab titles written in it. All of Home is translated and marked
-   with the page's language, and so are the summary and the experience of the
-   Résumé. Left: the other page texts, still in English and marked `en`
+   with the page's language, and so are the summary, skills and experience of
+   the Résumé. Left: the other page texts, still in English and marked `en`
    (`app.component.html`).
 4. **Content format** — `bilingual-texts`, `project-page`, `resume-pdf`.
    The format gives one text in two languages one type, usable in interface
@@ -136,8 +136,8 @@ detailed. They name the decision to take, not the answer.
    lists, dates and the shape of projects in two languages.
 5. **Content read through asynchronous services** — every entry that adds a
    page. The content is already in the application, but each consumer of a
-   service still waits for a promise. The Résumé's summary and experience do
-   not. Making the services synchronous changes all pages and their tests.
+   service still waits for a promise. The Résumé's summary, skills and
+   experience do not. Making the services synchronous changes all pages and their tests.
 6. **Project fields** — `project-page`, `project-code-links`, `dell-page`.
    `PortfolioItem` has a description and a list of features, with no fields
    for problem, role, hardest part or result, and `links` has no labels.

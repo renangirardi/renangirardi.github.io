@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`resume-summary`).
+> of truth. Updated 2026-12-30 by Artificer (`resume-skills`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.
@@ -25,13 +25,12 @@
 | `src/app/shared/components/image-gallery/` | Enlargeable image grid | models, services |
 | `src/app/shared/components/image-slider/` | Slider for a list of images | — |
 | `src/app/shared/components/loading-indicator/` | Loading animation | — |
-| `src/app/shared/components/simple-icons/` | Icon of a technology | simple-icons-slugs |
-| `src/app/shared/components/skill-bar/` | Bar with a skill percentage | — |
+| `src/app/shared/components/simple-icons/` | Technology icon, by name | simple-icons-slugs |
 | `src/app/shared/components/tag/` | Technology label | simple-icons |
 | `src/app/features/components/` | Blocks used by several pages | button, services |
 | `src/app/features/pages/homepage/` | Home page | content, services, button |
 | `src/app/features/pages/about-me/` | About me | directives, calculate-age, image-gallery, blocks |
-| `src/app/features/pages/cv/` | CV | content, models, services, directives, tag, skill-bar, blocks|
+| `src/app/features/pages/cv/` | CV | content, models, services, directives, tag, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
 | `src/app/features/pages/contact/` | Contact page | loading-indicator, blocks |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |

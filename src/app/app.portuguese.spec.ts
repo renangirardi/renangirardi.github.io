@@ -67,8 +67,9 @@ describe('The whole site under /pt', () => {
   const APPROACH = 'app-homepage-approach';
   const EXPERIENCE = 'app-homepage-experience';
 
-  // The summary of the Résumé, without the skills, which follow it.
+  // The summary, skills and experience of the Résumé.
   const RESUME_SUMMARY = 'app-cv-summary > section:first-child';
+  const RESUME_SKILLS = 'app-cv-skills';
   const RESUME_EXPERIENCE = 'app-cv-experience';
 
   // The text of the contents, without that of the translated parts.
@@ -79,6 +80,7 @@ describe('The whole site under /pt', () => {
     copy.querySelector(APPROACH)?.remove();
     copy.querySelector(EXPERIENCE)?.remove();
     copy.querySelector(RESUME_SUMMARY)?.remove();
+    copy.querySelector(RESUME_SKILLS)?.remove();
     copy.querySelector(RESUME_EXPERIENCE)?.remove();
     return copy.textContent!;
   }
@@ -114,7 +116,7 @@ describe('The whole site under /pt', () => {
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
       // The page contents are still in English, but for four parts of Home
-      // and the summary and experience of the Résumé.
+      // and the summary, skills and experience of the Résumé.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -140,8 +142,10 @@ describe('The whole site under /pt', () => {
       } else if (english === '/resume') {
         const section = contents().querySelector(`${RESUME_EXPERIENCE} > *`)!;
         const summary = contents().querySelector(RESUME_SUMMARY)!;
-        expect(marked).toEqual([summary, section]);
+        const skills = contents().querySelector(`${RESUME_SKILLS} > *`)!;
+        expect(marked).toEqual([summary, skills, section]);
         expect(summary.getAttribute('lang')).toBe('pt-BR');
+        expect(skills.getAttribute('lang')).toBe('pt-BR');
         expect(section.getAttribute('lang')).toBe('pt-BR');
       } else {
         expect(marked).toEqual([]);

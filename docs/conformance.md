@@ -132,7 +132,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
     checks each entry against its model.
 26. Done, as are 30 and 37.
 27. Keyboard: `site-header`, `projects-page`, `about-gallery`, `project-page`.
-28. `contact-footer`, `site-header`, `resume-skills`, `about-gallery`, `project-page`.
+28. `contact-footer`, `site-header`, `about-gallery`, `project-page`. `resume-skills`: done.
 29. Colors, contrast and the fonts' tokens: done by `visual-identity`. Spacing,
     sizes and radii in the current pages: each entry that replaces a page. The
     certificate part: `resume-certificates`. Reduced motion: `steady-pages`.
@@ -144,7 +144,7 @@ rows 12 to 25 at Artificer's and 26 to 38 at Warden's, all on 2026-12-29.
 33. `content-in-repository` tests the content through the services.
     `test-suite-repair` took the tests off the network.
 34. Done by `unused-files-cleanup` and `home-projects`, which removed the switched-off section.
-35. 3 unused packages removed by `clean-clone-build`; the whole icon library stays for
-    `resume-skills`.
+35. 3 unused packages removed by `clean-clone-build`. Done by `resume-skills`: only the icons
+    used are imported from the icon library.
 36. Comments: done by `visual-identity`. `docs/approved/` is Portuguese by design (bilingual site).
 38. No longer applies: old author addresses were replaced in the history.

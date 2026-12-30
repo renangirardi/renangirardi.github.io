@@ -181,7 +181,7 @@ describe('The site in two languages: texts, titles and marking', () => {
         expect(contents.length).toBeGreaterThan(0);
         for (const node of contents) {
           // At /pt, four parts of Home are translated so far, and at
-          // /pt/resume, the summary and the experience.
+          // /pt/resume, the summary, the skills and the experience.
           const translated =
             (address === '/pt' &&
               node.parentElement!.closest(
@@ -189,7 +189,7 @@ describe('The site in two languages: texts, titles and marking', () => {
               ) !== null) ||
             (address === '/pt/resume' &&
               node.parentElement!.closest(
-                'app-cv-summary > section:first-child, app-cv-experience',
+                'app-cv-summary > section:first-child, app-cv-skills, app-cv-experience',
               ) !== null);
           expect(languageAround(node))
             .withContext(node.data.trim())

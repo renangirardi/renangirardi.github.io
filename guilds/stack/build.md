@@ -91,12 +91,12 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
 
 ## Naming
 Angular's own convention replaces the Guild's file-name rule:
-- Files: kebab-case with the kind as suffix — `skill-bar.component.ts`,
+- Files: kebab-case with the kind as suffix — `tag.component.ts`,
   `portfolio.service.ts`, `fade-in.directive.ts`. Tests: `.spec.ts`.
 - One folder per component, with its `.ts`, `.html`, `.css` and `.spec.ts`.
 - Pure functions: kebab-case file named after the export
   (`calculate-age.ts` exports `calculateAge`).
-- Classes: PascalCase with the kind (`SkillBarComponent`).
+- Classes: PascalCase with the kind (`TagComponent`).
 - Selectors: the `app` prefix of `angular.json` — `app-tag`, `appFadeIn`.
 
 Everything else follows the Code Style Guild.

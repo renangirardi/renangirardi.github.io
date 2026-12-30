@@ -293,14 +293,14 @@
       "status": "in-progress",
       "forgedAt": "2026-12-30T16:20:00Z",
       "baseline": {
-        "recordedAt": "2026-12-30T16:12:18Z",
-        "passing": 790,
+        "recordedAt": "2026-12-30T16:34:09Z",
+        "passing": 829,
         "failing": []
       },
-      "characterization": { "status": "done", "checkpoint": "pending" },
+      "characterization": { "status": "done", "checkpoint": "approved" },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "pending", "checkpoint": "pending" },
+        "artificer": { "status": "done", "checkpoint": "pending" },
         "sentinel": { "status": "pending", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }

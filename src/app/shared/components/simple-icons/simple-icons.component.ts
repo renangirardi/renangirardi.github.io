@@ -1,7 +1,60 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import * as simpleIcons from 'simple-icons';
+import {
+  SimpleIcon,
+  siAngular,
+  siCss,
+  siExpo,
+  siExpress,
+  siFigma,
+  siGit,
+  siHtml5,
+  siIonic,
+  siJasmine,
+  siJavascript,
+  siJest,
+  siMongodb,
+  siMongoose,
+  siMysql,
+  siNestjs,
+  siNextdotjs,
+  siNodedotjs,
+  siReact,
+  siReactivex,
+  siTailwindcss,
+  siTypescript,
+  siWordpress,
+} from 'simple-icons';
 import { simpleIconsSlugs } from './../../../core/utils/simple-icons-slugs/simple-icons-slugs';
+
+// Imported by name, so that the build carries only these, by their ids in
+// `simpleIconsSlugs`. A new name there needs its icon here.
+const ICONS = new Map<string, SimpleIcon>(
+  Object.entries({
+    siAngular,
+    siCss,
+    siExpo,
+    siExpress,
+    siFigma,
+    siGit,
+    siHtml5,
+    siIonic,
+    siJasmine,
+    siJavascript,
+    siJest,
+    siMongodb,
+    siMongoose,
+    siMysql,
+    siNestjs,
+    siNextdotjs,
+    siNodedotjs,
+    siReact,
+    siReactivex,
+    siTailwindcss,
+    siTypescript,
+    siWordpress,
+  }),
+);
 
 @Component({
   selector: 'app-simple-icons',
@@ -15,8 +68,7 @@ export class SimpleIconsComponent {
   @Input() size: number = 40;
   @Input() color?: string;
 
-  get icon() {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    return (simpleIcons as any)[simpleIconsSlugs[this.iconName]];
+  get icon(): SimpleIcon | undefined {
+    return ICONS.get(simpleIconsSlugs[this.iconName]);
   }
 }

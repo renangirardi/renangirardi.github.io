@@ -51,8 +51,7 @@
   `karma-coverage`, limited to that folder (to confirm). The HTML report
   and the totals are both written.
 - Reports go to `coverage/angular-site/`, which git ignores.
-- Two of its files, `calculate-age.ts` and `simple-icons-slugs.ts`, have no
-  test of their own.
+- One of its files, `calculate-age.ts`, has no test of its own.
 
 ## Layers
 - **Pure logic** (`src/app/core/utils/`): plain Jasmine, without `TestBed`.
