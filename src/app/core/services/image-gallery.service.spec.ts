@@ -37,4 +37,21 @@ describe('ImageGalleryService', () => {
 
     expect((await service.getAboutMeImages()).length).toBe(12);
   });
+
+  it('has 12 images, each with an alt text that is not blank', async () => {
+    const images = await service.getAboutMeImages();
+
+    expect(images.length).toBe(12);
+    expect(images.filter((image) => !image.alt.trim())).toEqual([]);
+  });
+
+  it('gives the next call unchanged images after the returned ones are changed', async () => {
+    const images = await service.getAboutMeImages();
+    const original = structuredClone(images);
+
+    images[0].alt = 'Changed';
+    images.pop();
+
+    expect(await service.getAboutMeImages()).toEqual(original);
+  });
 });

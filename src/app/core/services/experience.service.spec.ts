@@ -43,4 +43,60 @@ describe('ExperienceService', () => {
       ).not.toEqual(items.length);
     });
   });
+
+  describe('on the real content', () => {
+    it('lists Angular in the skills of a job at Dell Technologies', async () => {
+      const jobs = await service.getExperienceItems();
+
+      const dellSkills = jobs
+        .filter((job) => job.company === 'Dell Technologies')
+        .flatMap((job) => job.skills);
+
+      expect(dellSkills).toContain('Angular');
+    });
+
+    it('has a unique title for every job', async () => {
+      const titles = (await service.getExperienceItems()).map((job) => job.job);
+
+      const repeated = titles.filter((title, i) => titles.indexOf(title) !== i);
+
+      expect(titles.length).toBeGreaterThan(0);
+      expect(repeated).toEqual([]);
+    });
+
+    it('has at least one skill in every job, none of them blank', async () => {
+      const jobs = await service.getExperienceItems();
+
+      expect(jobs.length).toBeGreaterThan(0);
+      jobs.forEach((job) => {
+        expect(job.skills.length).withContext(job.job).toBeGreaterThan(0);
+        expect(job.skills.filter((skill) => !skill.trim()))
+          .withContext(job.job)
+          .toEqual([]);
+      });
+    });
+
+    it('has at least one description in every job, none of them blank', async () => {
+      const jobs = await service.getExperienceItems();
+
+      expect(jobs.length).toBeGreaterThan(0);
+      jobs.forEach((job) => {
+        expect(job.description.length).withContext(job.job).toBeGreaterThan(0);
+        expect(job.description.filter((text) => !text.trim()))
+          .withContext(job.job)
+          .toEqual([]);
+      });
+    });
+  });
+
+  it('gives the next call unchanged jobs after the returned ones are changed', async () => {
+    const jobs = await service.getExperienceItems();
+    const original = structuredClone(jobs);
+
+    jobs[0].job = 'Changed';
+    jobs[0].skills.push('Changed');
+    jobs.pop();
+
+    expect(await service.getExperienceItems()).toEqual(original);
+  });
 });

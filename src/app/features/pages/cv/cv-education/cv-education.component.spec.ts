@@ -156,3 +156,37 @@ describe('CvEducationComponent when the data arrives', () => {
     ).toBe('Angular Basics');
   });
 });
+
+describe('CvEducationComponent on the real certificates', () => {
+  it('shows the same order after sorting by name and then by year as by year alone', async () => {
+    await TestBed.configureTestingModule({
+      imports: [CvEducationComponent],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(CvEducationComponent);
+    const page = fixture.nativeElement as HTMLElement;
+    const settle = async () => {
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+    const sortBy = async (value: string) => {
+      const select = page.querySelector<HTMLSelectElement>('#sort-by')!;
+      select.value = value;
+      select.dispatchEvent(new Event('change'));
+      await settle();
+      return Array.from(
+        page.querySelectorAll('.cv-education-certificate__title'),
+        (title) => title.textContent,
+      );
+    };
+    fixture.detectChanges();
+    await settle();
+
+    const byYear = await sortBy('year');
+    const byName = await sortBy('name');
+    const byNameThenYear = await sortBy('year');
+
+    expect(byYear.length).toBeGreaterThan(0);
+    expect(byName).not.toEqual(byYear);
+    expect(byNameThenYear).toEqual(byYear);
+  });
+});

@@ -56,4 +56,25 @@ describe('EducationService', () => {
       );
     });
   });
+
+  it('gives the next call unchanged degrees after the returned ones are changed', async () => {
+    const degrees = await service.getEducationItems();
+    const original = structuredClone(degrees);
+
+    degrees[0].course = 'Changed';
+    degrees[0].skills.push('Changed');
+    degrees.pop();
+
+    expect(await service.getEducationItems()).toEqual(original);
+  });
+
+  it('gives the next call unchanged certificates after the returned ones are changed', async () => {
+    const certificates = await service.getCertificates();
+    const original = structuredClone(certificates);
+
+    certificates[0].name = 'Changed';
+    certificates.pop();
+
+    expect(await service.getCertificates()).toEqual(original);
+  });
 });
