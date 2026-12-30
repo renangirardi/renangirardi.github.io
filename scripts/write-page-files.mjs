@@ -26,7 +26,8 @@ const { listPageAddresses } = loadTypeScript(
   "src/app/core/utils/list-page-addresses/list-page-addresses.ts",
 );
 const { PORTFOLIO } = loadTypeScript("src/app/core/content/portfolio.ts");
-// Only the paths are read, so the page components are left out.
+// Imports are stubbed, so imported values are undefined. The listing needs
+// only each path and whether a route has a children or loadChildren key.
 const { routes } = loadTypeScript("src/app/app.routes.ts", () => ({}));
 
 const addresses = listPageAddresses(

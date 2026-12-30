@@ -92,18 +92,23 @@
       "slug": "direct-links",
       "brief": "docs/features/direct-links.md",
       "status": "in-progress",
-      "note": "Herald proposed a split; the developer approved it on 2026-12-30. The other slice is new-addresses.",
+      "note": "Herald proposed a split; the developer approved it on 2026-12-30. The other slice is new-addresses. Warden: 5 non-blocking findings. On 2026-12-30 the developer accepted 1 (no permanent test of scripts/write-page-files.mjs; add one with CI) and 5 (branch name) as-is, and had 2, 3 and 4 fixed with Artificer, Sentinel and Warden in sequence and no Checkpoint between them, which departs from the Guild, for this fix pass only. Project pages still have no tab title of their own; left for project-page.",
       "forgedAt": "2026-12-30T02:25:41Z",
       "baseline": {
         "recordedAt": "2026-12-30T02:25:41Z",
         "passing": 142,
         "failing": []
       },
+      "fixFindings": [
+        "2 (Artificer): scripts/write-page-files.mjs replaces every import of app.routes.ts by an empty object, so a route with imported children passes the build and its child pages get no file. Make it fail, and correct the comment 'Only the paths are read'.",
+        "3 (Sentinel): the 'No forgotten page' block of list-page-addresses.spec.ts imports app.routes from core/. Move it to src/app/app.routes.spec.ts, with no assertion changed.",
+        "4 (Artificer): docs/architecture.md says core/utils/ holds only two small files. The two guilds/stack/ sentences are corrected by the orchestrator."
+      ],
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
-        "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "artificer": { "status": "done", "checkpoint": "pending" },
+        "sentinel": { "status": "done", "checkpoint": "pending" },
+        "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }
   ],

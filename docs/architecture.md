@@ -62,8 +62,8 @@ No circular import was found by reading the imports; no tool checks it.
 
 ### Pure logic
 The folder the Guilds call `/lib` is `src/app/core/utils/`, with the types
-in `src/app/core/models/`. It holds only two small files. Most of the logic
-there is sits inside components (`docs/conformance.md`, row 6). The role of
+in `src/app/core/models/`. It holds little: most of the logic there is sits
+inside components (`docs/conformance.md`, row 6). The role of
 each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
 
 ### Behavior worth knowing

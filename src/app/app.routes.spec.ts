@@ -57,3 +57,44 @@ describe('Pages open directly', () => {
     ).toBeRejectedWithError(/NG04002/);
   });
 });
+
+// Criterion 2 of the `direct-links` Brief, on the site's own routes and
+// projects. A route or project that cannot be listed makes these throw.
+describe('No forgotten page', () => {
+  let addresses: string[];
+
+  beforeEach(() => {
+    addresses = listPageAddresses(
+      routes,
+      PORTFOLIO.map((project) => project.route),
+    );
+  });
+
+  function expectListed(address: string): void {
+    expect(addresses)
+      .withContext(`no file would be written for ${address}`)
+      .toContain(address);
+  }
+
+  it('lists the four inner pages of the site', () => {
+    ['/about-me', '/cv', '/portfolio', '/contact'].forEach(expectListed);
+  });
+
+  it('lists every page of the route table that has a fixed address', () => {
+    routes
+      .map((route) => route.path!)
+      .filter((path) => path !== '' && !path.includes(':'))
+      .forEach((path) => expectListed(`/${path}`));
+  });
+
+  it('lists every project of the portfolio', () => {
+    expect(PORTFOLIO.length).toBeGreaterThan(0);
+    PORTFOLIO.forEach((project) =>
+      expectListed(`/portfolio/portfolio-item/${project.route}`),
+    );
+  });
+
+  it('lists nothing for the project page without a project', () => {
+    expect(addresses).not.toContain('/portfolio/portfolio-item');
+  });
+});

@@ -19,10 +19,12 @@ export function listPageAddresses(
 }
 
 function addressesOfRoute(
-  { path, children, loadChildren }: RouteEntry,
+  route: RouteEntry,
   projectRoutes: readonly string[],
 ): string[] {
-  if (children || loadChildren) {
+  const { path } = route;
+  // By key, not value: the build reads every imported value as undefined.
+  if ('children' in route || 'loadChildren' in route) {
     throw new Error(`Cannot list the addresses nested under route "${path}".`);
   }
   if (path === '') return [];
