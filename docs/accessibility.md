@@ -36,6 +36,12 @@ and 320x568: the lowest text ratios were 14.72:1 for large text and 9.66:1 for
 the rest. No text is cut or overlaps, no horizontal scroll, three Tab stops on
 the three links, and each focus outline shows whole.
 
+Approach section of Home, built site, checked by a script and by screenshots,
+2026-12-30 (`home-approach`), on `/` and `/pt` at 1280x800, 768x1024, 375x667
+and 320x568: 10.66:1 for the headings and 14.72:1 for the paragraphs. No text
+is cut or overlaps, also with the text at 200%; no horizontal scroll, no Tab
+stop, and nothing moves when the portrait arrives.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab pass above covers the focus
 outline only. The closed mobile menu is still in the tab order; it now opens

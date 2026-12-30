@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-30T13:25:00Z",
+  "updatedAt": "2026-12-30T14:10:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -206,6 +206,24 @@
       "baseline": {
         "recordedAt": "2026-12-30T13:16:34Z",
         "passing": 652,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
+      "slug": "home-approach",
+      "brief": "docs/features/home-approach.md",
+      "status": "done",
+      "note": "At the Herald Checkpoint the developer approved the Brief and its Portuguese texts after seeing a simulation, and chose to have Artificer, Sentinel and Warden run in sequence up to the pull request, stopping only on a problem. That departs from the Guild and was approved on 2026-12-30, for this feature only. After Sentinel, the orchestrator removed a balanced line break on the headings, which neither the design nor the approved simulation has. Warden: clean, no findings.",
+      "forgedAt": "2026-12-30T13:50:47Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T13:50:47Z",
+        "passing": 679,
         "failing": []
       },
       "steps": {

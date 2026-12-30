@@ -104,8 +104,9 @@ The first four entries share one branch, in this order, and one pull request whe
 - **home-projects** — `done`. Dell, Guildhall and Storva highlighted, then Pantry Planner and
   Sticker Story, right after the opening, in both languages. Detail:
   `docs/features/home-projects.md`.
-- **home-approach** — `planned`. Portrait and two short texts: business background, and working
-  with AI agents. Replaces the current introduction and AI sections.
+- **home-approach** — `done`. Portrait and two short texts: business background, and working
+  with AI agents. Replaces the current introduction and AI sections. Detail:
+  `docs/features/home-approach.md`.
 - **home-experience** — `planned`. Short list of jobs, periods and companies. Replaces the current
   experience and education summary.
   Possible defect (not checked with the font): the icon name `School`, with a capital, may not show.

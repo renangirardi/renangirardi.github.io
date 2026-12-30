@@ -1,0 +1,21 @@
+<section class="approach" [attr.lang]="language.current">
+  <div class="approach__column">
+    <div class="portrait">
+      <img
+        class="portrait__image"
+        src="assets/images/homepage/portrait.webp"
+        [alt]="language.text(texts.portrait)"
+        width="400"
+        height="496"
+        loading="lazy"
+      />
+    </div>
+
+    @for (part of texts.parts; track part.heading.en) {
+      <div class="part">
+        <h2 class="part__heading">{{ language.text(part.heading) }}</h2>
+        <p class="part__paragraph">{{ language.text(part.paragraph) }}</p>
+      </div>
+    }
+  </div>
+</section>

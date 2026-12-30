@@ -64,12 +64,14 @@ describe('The whole site under /pt', () => {
   // The parts of Home that are in Portuguese; on English pages, in English.
   const OPENING = 'app-homepage-opening';
   const PROJECTS = 'app-homepage-projects';
+  const APPROACH = 'app-homepage-approach';
 
   // The text of the contents, without that of the translated parts.
   function textOutsideTranslated(): string {
     const copy = contents().cloneNode(true) as HTMLElement;
     copy.querySelector(OPENING)?.remove();
     copy.querySelector(PROJECTS)?.remove();
+    copy.querySelector(APPROACH)?.remove();
     return copy.textContent!;
   }
 
@@ -103,7 +105,7 @@ describe('The whole site under /pt', () => {
         'Contato',
       ]);
       expect(textsOf('app-footer p')).toEqual([footerLine]);
-      // The page contents are still in English, but for two parts of Home.
+      // The page contents are still in English, but for three parts of Home.
       expect(contents().getAttribute('lang')).toBe('en');
       const marked = Array.from(
         contents().querySelectorAll('[lang]:not([lang="en"])'),
@@ -111,9 +113,11 @@ describe('The whole site under /pt', () => {
       if (english === '/') {
         const opening = contents().querySelector(`${OPENING} > [lang]`)!;
         const projects = contents().querySelector(`${PROJECTS} > [lang]`)!;
-        expect(marked).toEqual([opening, projects]);
+        const approach = contents().querySelector(`${APPROACH} > [lang]`)!;
+        expect(marked).toEqual([opening, projects, approach]);
         expect(opening.getAttribute('lang')).toBe('pt-BR');
         expect(projects.getAttribute('lang')).toBe('pt-BR');
+        expect(approach.getAttribute('lang')).toBe('pt-BR');
         expect(
           textsOf(`${OPENING} h1, ${OPENING} p, ${OPENING} button`),
         ).toEqual([
@@ -175,7 +179,6 @@ describe('The whole site under /pt', () => {
     '/pt': [
       header,
       ['Ver projetos', '/pt/projects'],
-      ['Learn more about me', '/pt/about'],
       ['View the whole experience', '/pt/resume'],
       ['View all education', '/pt/resume'],
     ],

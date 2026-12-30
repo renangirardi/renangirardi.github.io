@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { HomepageOpeningComponent } from './homepage-opening/homepage-opening.component';
-import { HomepageAboutComponent } from './homepage-about/homepage-about.component';
-import { HomepageAiComponent } from './homepage-ai/homepage-ai.component';
+import { HomepageApproachComponent } from './homepage-approach/homepage-approach.component';
 import { HomepageCvComponent } from './homepage-cv/homepage-cv.component';
 import { HomepageProjectsComponent } from './homepage-projects/homepage-projects.component';
 
@@ -12,8 +11,7 @@ import { HomepageProjectsComponent } from './homepage-projects/homepage-projects
   imports: [
     HomepageOpeningComponent,
     HomepageProjectsComponent,
-    HomepageAboutComponent,
-    HomepageAiComponent,
+    HomepageApproachComponent,
     HomepageCvComponent,
   ],
   templateUrl: './homepage.component.html',
