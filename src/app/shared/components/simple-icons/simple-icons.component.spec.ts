@@ -8,9 +8,8 @@ describe('SimpleIconsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SimpleIconsComponent]
-    })
-    .compileComponents();
+      imports: [SimpleIconsComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SimpleIconsComponent);
     component = fixture.componentInstance;

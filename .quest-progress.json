@@ -325,9 +325,28 @@
       }
     },
     {
+      "slug": "ci-checks",
+      "brief": "docs/features/ci-checks.md",
+      "status": "done",
+      "note": "On 2026-12-30 the developer approved the Brief at the Herald Checkpoint with its proposed defaults: the formatting commit, claude/ branches, gitleaks as a program, the coverage floor raised by hand, seven criteria kept as one feature, and a throwaway pull request. No characterization step: the only existing code changed is formatted. At the Sentinel Checkpoint the developer approved the tests and asked to accept the names of GitHub's Revert button; the orchestrator changed the rule, its tests and the Brief (criterion 4) before Warden. Warden: no blocking findings, 6 non-blocking. The developer had the orchestrator fix 1 (the secret scan names what it finds), 2, 4 and 5 (texts), without the fix cycle or a new review, which departs from the Guild. Accepted as they are: 3 (commits that came from main may be checked again; to watch) and 6 (guildhall pinned by tag).",
+      "forgedAt": "2026-12-30T17:05:47Z",
+      "baseline": {
+        "recordedAt": "2026-12-30T17:05:47Z",
+        "passing": 866,
+        "failing": []
+      },
+      "steps": {
+        "herald": { "status": "done", "checkpoint": "approved" },
+        "artificer": { "status": "done", "checkpoint": "approved" },
+        "sentinel": { "status": "done", "checkpoint": "approved" },
+        "warden": { "status": "done", "checkpoint": "approved" }
+      }
+    },
+    {
       "slug": "resume-pdf",
       "brief": "docs/features/resume-pdf.md",
       "status": "in-progress",
+      "note": "main was merged in after the baseline, with ci-checks: 1060 passing, 0 failing on 2026-12-30.",
       "forgedAt": "2026-12-30T17:48:00Z",
       "baseline": {
         "recordedAt": "2026-12-30T17:42:46Z",

@@ -128,7 +128,7 @@ Colors: ink `#061f24` (the token `onPrimary`), soft `#3b5257`, link `#0b5563`, l
    - `guilds/stack/build.md`, lines 89-90 (generated files), by the orchestrator.
 
 ### Existing tests
-Baseline: 970 passing, 0 failing (2026-12-30, on 25545a0).
+Baseline: 970 passing, 0 failing (2026-12-30, on 25545a0); 1060 once `ci-checks` was merged in.
 
 - **`homepage-opening.component.spec.ts`**, lines 47-58: each list gains the button's text, last.
   Line 61: the name loses "and no résumé button". Exact texts and order stay asserted.

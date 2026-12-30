@@ -90,8 +90,9 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
 
 ## Publishing
 `npm run build` writes static files, and `npm run deploy` publishes them
-from the developer's machine. There is no CI. Detail:
-`guilds/stack/ship.md`.
+from the developer's machine. A CI on GitHub Actions
+(`.github/workflows/ci.yml`) checks every pull request and push to `main`; it
+publishes nothing. Detail: `guilds/stack/ship.md`.
 
 - Merging to `main` publishes nothing: production changes only when the
   deploy command runs.

@@ -11,6 +11,6 @@ export const appConfig: ApplicationConfig = {
       withInMemoryScrolling({
         scrollPositionRestoration: 'enabled',
       }),
-    )
-  ]
+    ),
+  ],
 };

@@ -1,7 +1,8 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`resume-certificates`).
+> of truth. Updated 2026-12-30 by Artificer (`ci-checks`,
+> `resume-certificates`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`.
@@ -16,6 +17,8 @@
 | `src/app/core/utils/translated-text/` | Texts in two languages; blank ones | page-language |
 | `src/app/core/utils/list-page-addresses/` | Page files needed; languages missing | page-language |
 | `src/app/core/utils/find-loose-styles/` | Colors and fonts written outside the tokens | — |
+| `src/app/core/utils/find-refused-names/` | Branch and commit names refused | — |
+| `src/app/core/utils/find-page-file-problems/` | Problems in built page files | page-language |
 | `src/app/core/content/` | The site content and interface texts | models, translated-text |
 | `src/app/core/services/` | Content, language | content, models, page-language, translated-text |
 | `src/app/core/directives/` | Fade-in when an element is scrolled into view | — |
@@ -36,7 +39,7 @@
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
 | `src/testing/` | Test entry point, shared helpers | models, services, contact, cv, `src/app/` |
 | `src/styles/` | Design tokens: colors, font, sizes; `tokens.css` is generated | — |
-| `scripts/` | Build, checks | list-page-addresses, find-loose-styles, page-language, `src/` |
+| `scripts/` | Build, checks | the `utils` for pages, styles and names, `src/` |
 | `public/` | Images and fonts (`assets/fonts/`) served as they are | — |
 
 ## Entry points
@@ -45,6 +48,11 @@
 - `scripts/write-token-css.mjs` — `npm run tokens`, before start, build and test
 - `scripts/check-loose-styles.mjs` — part of `npm run check-code`
 - `scripts/write-page-files.mjs` — second step of `npm run build`
+- `scripts/check-page-files.mjs` — `npm run check:pages`, after a build
+- `scripts/load-page-addresses.mjs` — the addresses, for the two scripts above
+- `scripts/check-markdown-size.mjs` — `npm run check:markdown`
+- `scripts/check-names.mjs` — first CI job of a pull request; needs no install
+- `.github/workflows/ci.yml` — CI; `npm run check:ci` runs most of it locally
 - `src/styles.css` — global styles, links, focus outline, grid
 - `src/app/app.routes.ts` — route table:
   - `/` — `src/app/features/pages/homepage/`

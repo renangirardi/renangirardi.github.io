@@ -5,8 +5,6 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
   templateUrl: './loading-indicator.component.html',
-  styleUrl: './loading-indicator.component.css'
+  styleUrl: './loading-indicator.component.css',
 })
-export class LoadingIndicatorComponent {
-
-}
+export class LoadingIndicatorComponent {}

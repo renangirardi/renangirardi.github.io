@@ -1,13 +1,8 @@
 # Feature backlog
 
-Candidate features for this Quest, in loose one-to-two-sentence
-form — not full specifications. Written by Herald in Adopt mode
-during `/quest-adopt`, and added to by Herald in Feature Brief
-Mode whenever `/quest-forge <feature>` forges a feature that
-wasn't already listed here. See the Product/Ideation Guild,
-"Feature backlog format," for the full rule this file follows.
-
-Each entry: one to two sentences, tagged with a status.
+Candidate features for this Quest, one or two loose sentences each, not full specifications.
+Written by Herald at `/quest-adopt`; Herald adds an entry when `/quest-forge <feature>` forges one
+not listed here. Full rule: Product/Ideation Guild, "Feature backlog format".
 
 - **Status values**: `planned` (not yet forged) | `in-progress`
   (a `/quest-forge` invocation is under way) | `done`
@@ -55,16 +50,14 @@ The first four entries share one branch, in this order, and one pull request whe
 - **unused-files-cleanup** — `done`. Delete what nothing uses; the site looks the same. Split
   from `content-in-repository`, and done right after it. Detail:
   `docs/features/unused-files-cleanup.md`.
-  - `src/app/features/components/inner-wip-content/`: `inner-wip-content.component.ts`, `.html`,
-    `.css` and `.spec.ts`.
+  - `src/app/features/components/inner-wip-content/`: its `.ts`, `.html`, `.css` and `.spec.ts`.
   - In `public/assets/images/`: `wip/wip-cthulhu.jpg` (only that component uses it),
     `logo-cthulhu.svg`, `homepage/linkedin_icon.svg`, `homepage/github-copilot-seeklogo.svg`,
     `homepage/midjourney-seeklogo.svg` and `homepage/openai-svgrepo-com.svg`.
   - Not `homepage/coming-soon.png`, `homepage/porfolio-personal-website.png` or
     `homepage/portfolio-sticker-story.png`: the section `home-projects` replaces still names them.
-- **direct-links** — `done`. Every address the site has today opens directly with status 200,
-  from files the build makes, instead of the 404 that GitHub Pages returns now. Detail:
-  `docs/features/direct-links.md`.
+- **direct-links** — `done`. Every address the site has today opens directly with status 200, from
+  files the build makes, not with GitHub Pages' 404. Detail: `docs/features/direct-links.md`.
 - **new-addresses** — `done`. Pages move to their new addresses and the site's links follow.
   The old ones (`/about-me`, `/cv`, `/portfolio`, `/portfolio/portfolio-item/...`) forward to
   them; `/contact` is handled with `contact-footer`. Split from `direct-links`. Names and detail:
@@ -87,6 +80,12 @@ The first four entries share one branch, in this order, and one pull request whe
 - **steady-pages** — `planned`. Images get dimensions, so pages do not shift as they load; reduced
   motion is respected; tall blocks always show despite the fade-in, which needs 30% of a block on
   screen. Split from `visual-identity`. Today: 3 px of sideways scroll on the Résumé at 320 px.
+- **ci-checks** — `done`. GitHub runs every check on each pull request and each push to
+  `main`, and one final check says whether all passed, so that Renan can block the merge of a
+  broken change. Detail: `docs/features/ci-checks.md`.
+- **publish-from-github** — `planned`. A button on GitHub publishes the exact version that is on
+  `main`. Replaces the local `npm run deploy`. Comes before or with the first publication, after
+  `ci-checks`. Settles rows 11 and 17 of `docs/conformance.md`.
 
 ### Planned: every page
 

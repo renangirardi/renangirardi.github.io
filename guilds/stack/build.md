@@ -79,10 +79,9 @@ Reason for these roles: `docs/adr/0002-roles-inside-core.md`.
   violation baseline. CSS and HTML files are not measured.
 - It does not check Angular templates. **Missing**. Proposed:
   `angular-eslint` (to confirm), in the version that matches Angular 22.
-- **Prettier** 3.6.2: config in `.prettierrc.json` (its defaults, with
+- **Prettier** 3.10.3: config in `.prettierrc.json` (its defaults, with
   single quotes in `*.ts`), ignored paths in `.prettierignore`. Command:
-  `npm run format:check`. It fails: the code was not written with it
-  (`docs/conformance.md`, row 12). Line endings are not checked
+  `npm run format:check`. It passes, and CI runs it. Line endings are not checked
   (`endOfLine: auto`), because git may check files out with CRLF.
 - The enabled ESLint presets have no formatting rules, so
   `eslint-config-prettier` is not needed.
@@ -136,4 +135,5 @@ No database, no migrations, no backup. Site content is TypeScript files in
 - `.gitignore` ignores `.env*` except `.env.example`.
 - Dependencies: `npm run audit:deps` (fails on `high` or `critical`), and
   Dependabot in `.github/dependabot.yml`.
-- **Missing**: secret scan.
+- Secret scan: `gitleaks` in CI, over the history (`ship.md`, "CI commands").
+  There is no local command.

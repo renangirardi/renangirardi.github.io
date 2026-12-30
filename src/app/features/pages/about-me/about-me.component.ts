@@ -12,11 +12,9 @@ import { NextPageComponent } from '../../components/next-page/next-page.componen
     InnerBannerComponent,
     AboutMeContentComponent,
     AboutMeAiComponent,
-    NextPageComponent
+    NextPageComponent,
   ],
   templateUrl: './about-me.component.html',
-  styleUrl: './about-me.component.css'
+  styleUrl: './about-me.component.css',
 })
-export class AboutMeComponent {
-
-}
+export class AboutMeComponent {}

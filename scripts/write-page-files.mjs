@@ -2,34 +2,11 @@
 // gets a copy of the application shell, in its language. Runs after `ng build`.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadTypeScript, refuseImport } from "./load-typescript.mjs";
+import { loadPageAddresses, pageLanguage } from "./load-page-addresses.mjs";
 
 const OUTPUT = "dist/angular-site/browser";
 
-const pageLanguage = loadTypeScript(
-  "src/app/core/utils/page-language/page-language.ts",
-);
-
-// For the files that need the real rule of languages, and nothing else.
-function requirePageLanguage(otherwise) {
-  return (name) =>
-    name.endsWith("/page-language") ? pageLanguage : otherwise(name);
-}
-
-const { listPageAddresses, listMissingAddresses } = loadTypeScript(
-  "src/app/core/utils/list-page-addresses/list-page-addresses.ts",
-  requirePageLanguage(refuseImport),
-);
-const { PORTFOLIO } = loadTypeScript("src/app/core/content/portfolio.ts");
-// Other imports are stubbed, so their values are undefined. The listing needs
-// only each path and which keys a route has.
-const { routes } = loadTypeScript(
-  "src/app/app.routes.ts",
-  requirePageLanguage(() => ({})),
-);
-const projectRoutes = PORTFOLIO.map((project) => project.route);
-
-const missing = listMissingAddresses(routes, projectRoutes);
+const { addresses, missing } = loadPageAddresses();
 if (missing.length > 0) {
   throw new Error(`Page files: no page for ${missing.join(", ")}`);
 }
@@ -45,7 +22,6 @@ function shellFor(address) {
   return shell.replace(tag, `$1${language}$2`);
 }
 
-const addresses = listPageAddresses(routes, projectRoutes);
 for (const address of addresses) {
   const page = shellFor(address);
   mkdirSync(join(OUTPUT, address), { recursive: true });

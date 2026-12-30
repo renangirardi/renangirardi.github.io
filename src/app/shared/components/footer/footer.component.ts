@@ -7,7 +7,7 @@ import { INTERFACE_TEXTS } from '../../../core/content/interface-texts';
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
   templateUrl: './footer.component.html',
-  styleUrl: './footer.component.css'
+  styleUrl: './footer.component.css',
 })
 export class FooterComponent {
   protected readonly language = inject(LanguageService);
@@ -17,5 +17,4 @@ export class FooterComponent {
   constructor() {
     this.currentYear = new Date().getFullYear();
   }
-
 }
