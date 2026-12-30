@@ -76,8 +76,6 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
   cache. Changing the certificate order asks for the certificates again.
 - An unknown address matches no route. An unknown project leaves the
   details page with no data to show.
-- `inner-wip-content`, in `src/app/features/components/`, is used only by
-  its own test.
 - The home page's projects section is switched off in the code.
 - The desktop menu navigates inside the application; the mobile menu uses
   ordinary links, so each tap loads the page again from the server.

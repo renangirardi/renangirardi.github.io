@@ -281,11 +281,6 @@ img {
     display: none;
   }
 
-  .wip-image {
-    width: 60vw;
-    height: auto;
-  }
-
   .ghost-column {
     display: none;
   }
