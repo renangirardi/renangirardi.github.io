@@ -1,7 +1,9 @@
 # ADR 0004: Each text written once, with both languages side by side
 
 ## Status
-Proposed
+Accepted
+
+Confirmed by the developer at /quest-forge, Artificer Checkpoint, 2026-12-30.
 
 ## Context
 ADR 0003 keeps one build for both languages, so the project needs its own
