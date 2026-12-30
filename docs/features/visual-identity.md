@@ -29,8 +29,9 @@ Colors the design lacks, such as the logo tiles and the layer over project image
 - **Buttons** (`app-button`). At least 48 px high, radius 8 px, 16 px bold text, no forced capitals.
   `primary` is yellow with dark text. `secondary` and `tertiary` are outlined, on `#030d10` or
   transparent. The names and sizes accepted by the component stay.
-- **Links and focus.** Links inside texts are yellow and underlined; menu links are light. Whatever
-  receives keyboard focus shows a 3 px solid `#f6cb45` outline, 3 px away from it.
+- **Links and focus.** Links inside texts are yellow and underlined; menu links are light.
+  Certificate titles are white with a yellow underline. Whatever receives keyboard focus shows a
+  3 px solid `#f6cb45` outline, 3 px away from it.
 - **Logo.** The approved drawing, a yellow rounded square with a dark Cthulhu head, replaces the one
   in the header and footer, and the favicon. Source: `deep-mark.svg` in the project's shared files,
   the design's `images/logo.svg`. The file named `logo.svg` there is a rejected version.
@@ -150,6 +151,8 @@ If another assertion fails, the change is wrong or the Brief is: stop and report
 ### Decided by the developer (2026-12-30)
 - **The split** into `visual-identity` and `steady-pages`, with the logo here and the footer's
   tentacles in `contact-footer`.
+- **Certificate titles** are white with a yellow underline, chosen at Artificer's Checkpoint: a long
+  list of yellow titles drew more attention than the jobs.
 - **The approved images may enter this public repository**, each with the entry that uses it. This
   replaces the rule that kept them out (`docs/quest-brief.md`, `docs/approved/README.md`).
 

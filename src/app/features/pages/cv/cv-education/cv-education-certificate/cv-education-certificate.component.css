@@ -44,4 +44,11 @@ h4 {
 
 a {
   display: block;
+  color: var(--color-text-strong);
+  text-decoration-color: var(--color-primary);
+}
+
+a:hover,
+a:active {
+  color: var(--color-primary-hover);
 }
