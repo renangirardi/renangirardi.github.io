@@ -26,3 +26,4 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
 - [Translated UI text](2026-12-30-ui-text-in-other-languages.md) — Code Style — site, 2026-12-30
 - [Mock check](2026-12-30-check-simulation-against-brief.md) — Product/Ideation — site, 2026-12-30
+- [Real key press](2026-12-30-real-key-press-check.md) — Testing/QA — site, 2026-12-30
