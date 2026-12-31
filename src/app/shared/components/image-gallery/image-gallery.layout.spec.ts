@@ -159,6 +159,24 @@ describe('about-gallery look', () => {
     ).toEqual(['0px', 'rgba(2, 8, 9, 0.95)', '20px', '24px', '20px', 'auto']);
   });
 
+  // Karma cannot send real keys. These two check what makes the scroll keys
+  // work; /mnt/project-files/about-gallery/conferir.cjs presses them.
+  // The keys scroll what holds the focused element, which a fixed one leaves.
+  it('keeps its only focusable element, the close button, not fixed and inside the dialog that scrolls', () => {
+    const dialog = openFirst();
+    one('figure').style.minHeight = '300vh';
+    const focusable = all('dialog :is(button, a[href], input, [tabindex])');
+
+    expect(focusable).toEqual([one('dialog button')]);
+    expect(css(focusable[0], 'position')).not.toEqual(['fixed']);
+    expect(css(dialog, 'overflow-y')).toEqual(['auto']);
+    expect(dialog.scrollHeight).toBeGreaterThan(dialog.clientHeight);
+  });
+
+  it('does not pass the scroll of the dialog on to the page behind', () => {
+    expect(css(openFirst(), 'overscroll-behavior-y')).toEqual(['contain']);
+  });
+
   // Window, and the figure's width: the least of the space, 900 and the height
   // less 160, but no less than 200, or than the space if that is less.
   const figures = [

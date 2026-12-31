@@ -232,6 +232,59 @@ describe('ImageGalleryComponent with images', () => {
     });
   }
 
+  // A drag, as the browser reports it: the press on one element, and the click
+  // on the nearest one that holds both ends, here the dialog.
+  const press = (on: Element) =>
+    on.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+  const clickOutside = () => {
+    press(dialog());
+    dialog().click();
+  };
+
+  for (const part of ['img', 'figcaption']) {
+    it(`stays open when a press on the ${part} is released outside the figure`, async () => {
+      await renderWithImages();
+      buttons()[0].click();
+
+      press(dialog().querySelector(part)!);
+      dialog().click();
+
+      expect(dialog().open).toBeTrue();
+    });
+  }
+
+  it('closes on a press and release outside the figure', async () => {
+    await renderWithImages();
+    buttons()[0].click();
+
+    clickOutside();
+
+    expect(dialog().open).toBeFalse();
+  });
+
+  it('closes on the next click outside after a drag that kept it open', async () => {
+    await renderWithImages();
+    buttons()[0].click();
+    press(enlarged());
+    dialog().click();
+
+    clickOutside();
+
+    expect(dialog().open).toBeFalse();
+  });
+
+  it('closes on a click outside after being closed by its button and reopened', async () => {
+    await renderWithImages();
+    buttons()[0].click();
+    press(closeButton());
+    closeButton().click();
+    buttons()[1].click();
+
+    clickOutside();
+
+    expect(dialog().open).toBeFalse();
+  });
+
   it('criterion 1: changes the texts and `lang` with the language of the address, without a reload', async () => {
     await renderWithImages();
     const read = () => [
