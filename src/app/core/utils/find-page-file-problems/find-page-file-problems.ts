@@ -16,6 +16,7 @@ export function findPageFileProblems(
   if (addresses.length === 0) return ['No page address was listed.'];
   const files = [
     ['index.html', '/'],
+    ['404.html', '/'],
     ...addresses.flatMap((address) => [
       [`${address.slice(1)}.html`, address],
       [`${address.slice(1)}/index.html`, address],

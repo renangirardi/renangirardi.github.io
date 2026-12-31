@@ -2,10 +2,8 @@
 // written here as the Brief has them, never read from the application. What
 // "Contact" does is in `app.contact.spec.ts`, and where the language link
 // leads, and that it reloads, in `app.language-link.spec.ts`.
-import { TestBed } from '@angular/core/testing';
 
 import { PORTFOLIO } from './core/content/portfolio';
-import { PortfolioService } from './core/services/portfolio.service';
 import { rgb, styleOf } from '../testing/layout';
 import { mountApp } from '../testing/mount-app';
 import { restoreDocument } from '../testing/restore-document';
@@ -96,11 +94,6 @@ describe('site-header criterion 1: the bar of every page', () => {
   }
 
   it('shows the bar at an unknown project', async () => {
-    spyOn(
-      TestBed.inject(PortfolioService),
-      'getPortfolioItemByRoute',
-    ).and.returnValue(new Promise<never>(() => undefined));
-
     await site.open('/projects/nope');
 
     expectBar(BAR.en);
@@ -253,11 +246,6 @@ describe('site-header criterion 3: the current page', () => {
   }
 
   it('marks "Projects" with "true" at an unknown project', async () => {
-    spyOn(
-      TestBed.inject(PortfolioService),
-      'getPortfolioItemByRoute',
-    ).and.returnValue(new Promise<never>(() => undefined));
-
     await site.open('/projects/nope');
 
     expect(marked(site.app)).toEqual([['Projects', 'true', true]]);

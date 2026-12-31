@@ -22,6 +22,9 @@ function shellFor(address) {
   return shell.replace(tag, `$1${language}$2`);
 }
 
+// What the host answers, with status 404, at an address with no file.
+writeFileSync(join(OUTPUT, "404.html"), shell);
+
 for (const address of addresses) {
   const page = shellFor(address);
   mkdirSync(join(OUTPUT, address), { recursive: true });

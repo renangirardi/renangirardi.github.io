@@ -56,7 +56,7 @@ describe('listPageAddresses', () => {
 
   const unguessablePaths = {
     'with another parameter': 'blog/:id',
-    'that matches anything': '**',
+    'that matches anything under /pt': 'pt/**',
     'that leaves the output folder': '../outside',
     'with a leading slash': '/about-me',
     'with a trailing slash': 'about-me/',
@@ -174,8 +174,8 @@ describe('listMissingAddresses', () => {
   });
 
   it('rejects a route it cannot list instead of passing it over', () => {
-    expect(() => listMissingAddresses([{ path: '**' }], [])).toThrowError(
-      'Cannot guess the addresses of route "**".',
+    expect(() => listMissingAddresses([{ path: 'blog/:id' }], [])).toThrowError(
+      'Cannot guess the addresses of route "blog/:id".',
     );
   });
 });

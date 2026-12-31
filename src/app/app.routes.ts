@@ -1,16 +1,18 @@
 import { inject } from '@angular/core';
-import { ResolveFn, Route, Router, Routes } from '@angular/router';
+import { CanMatchFn, ResolveFn, Route, Router, Routes } from '@angular/router';
 
 import { HomepageComponent } from './features/pages/homepage/homepage.component';
 import { AboutMeComponent } from './features/pages/about-me/about-me.component';
 import { CvComponent } from './features/pages/cv/cv.component';
 import { PortfolioComponent } from './features/pages/portfolio/portfolio.component';
 import { PortfolioItemComponent } from './features/pages/portfolio/portfolio-item/portfolio-item.component';
+import { NotFoundComponent } from './features/pages/not-found/not-found.component';
 import { INTERFACE_TEXTS } from './core/content/interface-texts';
 import {
   addressInLanguage,
   languageOfAddress,
 } from './core/utils/page-language/page-language';
+import { PORTFOLIO } from './core/content/portfolio';
 import { textIn } from './core/utils/translated-text/translated-text';
 
 // The text is read on navigation only: the build loads this file with its
@@ -19,6 +21,13 @@ function tabTitle(name: keyof typeof INTERFACE_TEXTS): ResolveFn<string> {
   return (_route, state) =>
     textIn(INTERFACE_TEXTS[name], languageOfAddress(state.url));
 }
+
+// An unknown project falls through to the not-found page. Like the titles, the
+// list is read on navigation only.
+const isProject: CanMatchFn = (route, segments) => {
+  const name = segments[route.path!.split('/').indexOf(':route')].path;
+  return PORTFOLIO.some((project) => project.route === name);
+};
 
 // Written once, with English paths. Each page also gets its Portuguese address below.
 const PAGES: Routes = [
@@ -45,6 +54,7 @@ const PAGES: Routes = [
   {
     path: 'projects/:route',
     component: PortfolioItemComponent,
+    canMatch: [isProject],
   },
 ];
 
@@ -81,5 +91,11 @@ export const routes: Routes = [
         fragment: 'contact',
       }),
     pathMatch: 'full',
+  },
+  // Last, so that it takes only what nothing above does, in both languages.
+  {
+    path: '**',
+    component: NotFoundComponent,
+    title: tabTitle('titleNotFound'),
   },
 ];

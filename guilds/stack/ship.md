@@ -86,8 +86,9 @@ GitHub Pages, at the repository's own address, with `/` as base path.
   `<address>.html` and `<address>/index.html`, copies of `index.html`. The
   Portuguese addresses, under `/pt`, get files too; their only difference from
   `index.html` is the language (`<html lang="pt-BR">`). The build fails if a
-  page lacks one of the two languages. Unknown
-  addresses: `docs/architecture.md`, "Extensibility risks", 1.
+  page lacks one of the two languages. It also
+  writes `404.html`, identical to `index.html`: any other address answers 404
+  with it and shows the not-found page.
 - **By hand, by the developer**: the Pages settings, branch protection on
   `main`, and an uptime monitor account.
 
