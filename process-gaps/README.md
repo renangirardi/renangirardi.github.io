@@ -23,3 +23,4 @@ Entry format:
 
 Format: `- [Title](file.md) — <affected area> — <Quest, date>`
 
+- [Build scripts untested](2026-12-31-build-scripts-have-no-tests.md) — testing — site, 2026-12-31

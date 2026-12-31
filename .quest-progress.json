@@ -445,7 +445,7 @@
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
-        "sentinel": { "status": "pending", "checkpoint": "pending" },
+        "sentinel": { "status": "done", "checkpoint": "pending" },
         "warden": { "status": "pending", "checkpoint": "pending" }
       }
     }

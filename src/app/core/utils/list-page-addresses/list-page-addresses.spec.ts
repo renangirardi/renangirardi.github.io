@@ -20,6 +20,12 @@ describe('listPageAddresses', () => {
     expect(listPageAddresses([{ path: '' }], [])).toEqual([]);
   });
 
+  it('gives no address to the route that matches anything', () => {
+    expect(listPageAddresses([{ path: 'a' }, { path: '**' }], [])).toEqual([
+      '/a',
+    ]);
+  });
+
   it('gives one address to each project of the project page', () => {
     const addresses = listPageAddresses([PROJECT_PAGE], ['zebra', 'apple-2']);
 
@@ -80,6 +86,12 @@ describe('listPageAddresses', () => {
     expect(() =>
       listPageAddresses([{ path: 'blog', children: [{ path: 'a' }] }], []),
     ).toThrowError('Cannot list the addresses nested under route "blog".');
+  });
+
+  it('rejects a route that matches anything and has child routes', () => {
+    expect(() =>
+      listPageAddresses([{ path: '**', children: [] }], []),
+    ).toThrowError('Cannot list the addresses nested under route "**".');
   });
 
   it('rejects a route that loads its child routes later', () => {
@@ -171,6 +183,12 @@ describe('listMissingAddresses', () => {
     const forward = { path: 'old', redirectTo: 'about' };
 
     expect(listMissingAddresses([...site, forward], ['zebra'])).toEqual([]);
+  });
+
+  it('asks for no Portuguese version of the route that matches anything', () => {
+    expect(listMissingAddresses([...site, { path: '**' }], ['zebra'])).toEqual(
+      [],
+    );
   });
 
   it('rejects a route it cannot list instead of passing it over', () => {

@@ -72,6 +72,12 @@ describe('criterion 6: page files of a build', () => {
     });
   }
 
+  it('names 404.html with the wrong base', () => {
+    expect(
+      problemsWith({ '404.html': page('en', '<base href="/site/">') }),
+    ).toEqual(['404.html: no <base href="/">']);
+  });
+
   it('accepts a self-closed base and other attributes before the language', () => {
     const written =
       '<html class="a" lang="en"><head><base href="/" /></head></html>';
