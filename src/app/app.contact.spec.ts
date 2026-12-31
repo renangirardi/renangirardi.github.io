@@ -193,7 +193,7 @@ describe('"Contact" in the header', () => {
     expect(window.scrollY).toBe(500);
   });
 
-  it('shows the footer at an unknown address, drawing no page', async () => {
+  it('shows the footer at an address the router rejects, drawing no page', async () => {
     await site.open('/nope(a:b)');
     expect(footerInView()).toBeFalse();
 

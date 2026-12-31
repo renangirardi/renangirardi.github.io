@@ -62,7 +62,7 @@ The first four entries share one branch, in this order, and one pull request whe
   The old ones (`/about-me`, `/cv`, `/portfolio`, `/portfolio/portfolio-item/...`) forward to
   them; `/contact` is handled with `contact-footer`. Split from `direct-links`. Names and detail:
   `docs/features/new-addresses.md`.
-- **not-found-page** — `in-progress`. An unknown address, including an unknown project, shows a
+- **not-found-page** — `done`. An unknown address, including an unknown project, shows a
   clear page with two ways out instead of an empty or broken one, in both languages. The build
   writes `404.html`. Detail: `docs/features/not-found-page.md`.
 - **portuguese-addresses** — `done`. Every page also opens under `/pt`, in the same words,

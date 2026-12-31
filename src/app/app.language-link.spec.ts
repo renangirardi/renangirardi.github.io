@@ -77,7 +77,7 @@ describe('The language link', () => {
     expectLanguageLink('PT', '/pt/resume');
   });
 
-  it('leads from the address the browser still shows after an unknown one', async () => {
+  it('leads from an unknown address to its other-language form', async () => {
     await site.open('/about');
 
     await expectAsync(site.router.navigateByUrl('/nope')).toBeResolved();

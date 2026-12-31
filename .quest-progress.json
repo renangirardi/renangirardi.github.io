@@ -1,7 +1,7 @@
 {
   "version": "3.0",
   "questType": "web-app",
-  "updatedAt": "2026-12-31T14:40:00Z",
+  "updatedAt": "2026-12-31T15:45:00Z",
   "foundation": {
     "origin": "adopt",
     "status": "done",
@@ -435,7 +435,8 @@
     {
       "slug": "not-found-page",
       "brief": "docs/features/not-found-page.md",
-      "status": "in-progress",
+      "status": "done",
+      "note": "The developer approved every Checkpoint one by one, the plan after seeing a simulation. No characterization step: existing tests cover the code changed. The orchestrator applied the guilds/stack/ship.md edit the Brief asks for. Warden: no blocking findings, 3 non-blocking (a line in docs/architecture.md, one in guilds/stack/ship.md, four outdated test names). The developer had the orchestrator fix them, without the fix cycle or a new review, which departs from the Guild. Left as they are, and told to the developer: addresses with router syntax or a broken percent sign do not reach the page, and no permanent test compares 404.html with index.html (process-gaps).",
       "forgedAt": "2026-12-31T14:40:00Z",
       "baseline": {
         "recordedAt": "2026-12-31T14:35:22Z",
@@ -446,7 +447,7 @@
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
         "sentinel": { "status": "done", "checkpoint": "approved" },
-        "warden": { "status": "done", "checkpoint": "pending" }
+        "warden": { "status": "done", "checkpoint": "approved" }
       }
     }
   ],

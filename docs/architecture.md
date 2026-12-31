@@ -82,8 +82,10 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
 - Each component with content from a service asks for it when it is created,
   with no cache.
 - An unknown address, an unknown project among them, shows the not-found
-  page: the last route, `**`. The project routes match known names only. An
-  address the router cannot read, such as `/nope(a:b)`, shows no page.
+  page: the last route, `**`. The project routes match known names only.
+  Two exceptions: router syntax, such as `/nope(a:b)`, shows only header and
+  footer, and a broken percent sign, such as `/100%`, opens Home. In both, the
+  address becomes `/`.
 - The header's one menu, for every width, navigates inside the application;
   only the language link loads the page again from the server. "Contact"
   brings the footer of the page shown into view

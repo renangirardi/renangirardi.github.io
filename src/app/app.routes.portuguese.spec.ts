@@ -166,7 +166,7 @@ describe('Addresses that look Portuguese', () => {
       .map((route) => `/pt/${route.path}`),
   ];
   for (const address of unknown) {
-    it(`has no page at ${address}`, async () => {
+    it(`shows the not-found page at ${address}`, async () => {
       await router.navigateByUrl(address);
 
       expect(router.url).toBe(address);

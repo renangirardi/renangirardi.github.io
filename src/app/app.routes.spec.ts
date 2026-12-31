@@ -81,7 +81,7 @@ describe('Pages open directly', () => {
     });
   }
 
-  it('has no page at the project address without a project', async () => {
+  it('shows the not-found page at the project address without a project', async () => {
     const page = await open('/portfolio/portfolio-item');
 
     expect(router.url).toBe('/portfolio/portfolio-item');
