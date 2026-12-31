@@ -146,5 +146,5 @@ The first four entries share one branch, in this order, and one pull request whe
 - **about-page** — `done`. Short text about Renan and his interests, in both languages.
   Replaces the longer story, and with it the fade-in animation. Detail:
   `docs/features/about-page.md`.
-- **about-gallery** — `in-progress`. The 12 Cthulhu images in the new look, with alternative texts
+- **about-gallery** — `done`. The 12 Cthulhu images in the new look, with alternative texts
   in both languages and enlarging by keyboard. Detail: `docs/features/about-gallery.md`.

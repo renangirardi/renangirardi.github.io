@@ -220,5 +220,6 @@ assertion fails, stop and report; do not edit it.
 4. **No arrows**: to see another image, close and open. Set aside: previous and next.
 
 **Assumptions**
-- The page behind the dialog may still scroll with the wheel, as today.
+- The page behind the dialog does not scroll, by wheel or keys. (Until the fix pass: "may still
+  scroll with the wheel, as today".)
 - One Artificer pass: one component, six criteria, no new route or `/lib` module.

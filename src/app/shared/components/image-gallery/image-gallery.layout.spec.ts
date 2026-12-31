@@ -160,7 +160,7 @@ describe('about-gallery look', () => {
   });
 
   // Karma cannot send real keys. These two check what makes the scroll keys
-  // work; /mnt/project-files/about-gallery/conferir.cjs presses them.
+  // work; the browser check of the Brief's criterion 5 pressed them.
   // The keys scroll what holds the focused element, which a fixed one leaves.
   it('keeps its only focusable element, the close button, not fixed and inside the dialog that scrolls', () => {
     const dialog = openFirst();
