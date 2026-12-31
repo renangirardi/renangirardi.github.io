@@ -166,10 +166,12 @@ describe('Addresses that look Portuguese', () => {
       .map((route) => `/pt/${route.path}`),
   ];
   for (const address of unknown) {
-    it(`has no page at ${address}`, async () => {
-      await expectAsync(router.navigateByUrl(address)).toBeRejectedWithError(
-        /NG04002/,
-      );
+    it(`shows the not-found page at ${address}`, async () => {
+      await router.navigateByUrl(address);
+
+      expect(router.url).toBe(address);
+      const page = router.routerState.snapshot.root.firstChild!;
+      expect(page.routeConfig?.path).toBe('**');
     });
 
     it(`writes no file for ${address}`, () => {
@@ -183,19 +185,19 @@ describe('Addresses that look Portuguese', () => {
     });
   }
 
-  // As today, the project page opens and the address stays.
+  // The project routes match known names only; the address stays.
   const projectAddresses = [
-    ['/projects/nope', 'projects/:route', 'nope'],
-    ['/pt/projects/nope', 'pt/projects/:route', 'nope'],
-    ['/projects/pt', 'projects/:route', 'pt'],
+    ['/projects/nope', 'nope'],
+    ['/pt/projects/nope', 'nope'],
+    ['/projects/pt', 'pt'],
   ];
-  for (const [address, path, project] of projectAddresses) {
-    it(`opens the project page for "${project}" at ${address}`, async () => {
+  for (const [address, project] of projectAddresses) {
+    it(`has no project page for "${project}" at ${address}`, async () => {
       await router.navigateByUrl(address);
 
       const page = router.routerState.snapshot.root.firstChild!;
-      expect(page.routeConfig?.path).toBe(path);
-      expect(page.paramMap.get('route')).toBe(project);
+      expect(page.routeConfig?.path).toBe('**');
+      expect(page.paramMap.get('route')).toBeNull();
       expect(router.url).toBe(address);
     });
   }

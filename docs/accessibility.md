@@ -138,6 +138,16 @@ key presses from the close button, at 640x360 and 667x300, and at 667x375 and
 dialog and the page behind stays still; it also stays still when the dialog has
 nothing to scroll, at 1280x800 and 375x667. Checked in Chromium only.
 
+Not-found page, built site, checked by a script and by screenshots, 2026-12-31
+(`not-found-page`), on `/nope`, `/pt/nope`, `/projects/nope` and
+`/pt/projects/nope` at 1280x800, 768x1024, 375x667, 320x568 and 667x375,
+against the lightest pixel behind each text, illustration included: the lowest
+text ratio is 8.76:1 and the second link's border 4.12:1. No text is cut or
+overlaps and there is no sideways scroll, also with the section's text at 200%.
+Tab goes from the language link to the two links and then to the footer's link,
+each focus outline shows whole, and Enter follows both links. Nothing moves
+when the illustration arrives. Checked in Chromium only.
+
 ## Screen-reader and keyboard checks
 No screen-reader check yet. Keyboard: the Tab passes above cover the focus
 outline and, on About, opening and closing an enlarged image.

@@ -81,8 +81,11 @@ each sub-folder of `core/` is in [ADR 0002](adr/0002-roles-inside-core.md).
 - Pages are loaded together: no route is lazy-loaded. Reason not recorded.
 - Each component with content from a service asks for it when it is created,
   with no cache.
-- An unknown address matches no route. An unknown project leaves the
-  details page with no data to show.
+- An unknown address, an unknown project among them, shows the not-found
+  page: the last route, `**`. The project routes match known names only.
+  Two exceptions: router syntax, such as `/nope(a:b)`, shows only header and
+  footer, and a broken percent sign, such as `/100%`, opens Home. In both, the
+  address becomes `/`.
 - The header's one menu, for every width, navigates inside the application;
   only the language link loads the page again from the server. "Contact"
   brings the footer of the page shown into view
@@ -111,16 +114,14 @@ publishes nothing. Detail: `guilds/stack/ship.md`.
 Places where the current structure may not hold once a backlog entry is
 detailed. They name the decision to take, not the answer.
 
-1. **Direct links on a static host** — `not-found-page`.
+1. **Direct links on a static host** — settled by `not-found-page`.
    GitHub Pages answers 200 only for files that exist, so `npm run build`
    copies the application shell to the files of each page address
    (`scripts/write-page-files.mjs`; a route whose addresses it cannot list,
-   or a page in one language only, fails the build or the test suite).
-   Left for `not-found-page`: unknown addresses and unknown projects,
-   including the `.html` forms of the page files, which
-   answer 200 with no route behind them. The `gh-pages` branch holds a
-   `404.html` identical to `index.html`, so an unknown address shows the
-   shell with status 404.
+   or a page in one language only, fails the build or the test suite; `**`
+   gets none). It also writes it to `404.html`, so an unknown address shows
+   the not-found page with status 404. The `.html` forms of the page files
+   answer 200, because the files exist, and show that page too.
 2. **Generating pages at build time** — `language-alternates`.
    Angular's package for this (`@angular/ssr`) is not installed. One place
    uses browser-only features while a component starts, and would fail

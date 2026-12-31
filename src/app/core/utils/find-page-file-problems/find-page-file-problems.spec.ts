@@ -6,6 +6,7 @@ const page = (language: string, base = '<base href="/">') =>
 const ADDRESSES = ['/projects/x', '/pt', '/pt/projects/x', '/ptolemy'];
 const BUILD: Record<string, string> = {
   'index.html': page('en'),
+  '404.html': page('en'),
   'projects/x.html': page('en'),
   'projects/x/index.html': page('en'),
   'pt.html': page('pt-BR'),
@@ -35,6 +36,7 @@ describe('criterion 6: page files of a build', () => {
 
   const wrongLanguages = [
     ['index.html', 'pt-BR', 'en'],
+    ['404.html', 'pt-BR', 'en'],
     ['projects/x.html', 'pt-BR', 'en'],
     ['pt.html', 'en', 'pt-BR'],
     ['pt/projects/x/index.html', 'en', 'pt-BR'],
@@ -69,6 +71,12 @@ describe('criterion 6: page files of a build', () => {
       ]);
     });
   }
+
+  it('names 404.html with the wrong base', () => {
+    expect(
+      problemsWith({ '404.html': page('en', '<base href="/site/">') }),
+    ).toEqual(['404.html: no <base href="/">']);
+  });
 
   it('accepts a self-closed base and other attributes before the language', () => {
     const written =

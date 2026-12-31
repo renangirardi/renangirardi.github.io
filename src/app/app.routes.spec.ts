@@ -81,10 +81,11 @@ describe('Pages open directly', () => {
     });
   }
 
-  it('has no page at the project address without a project', async () => {
-    await expectAsync(
-      router.navigateByUrl('/portfolio/portfolio-item'),
-    ).toBeRejectedWithError(/NG04002/);
+  it('shows the not-found page at the project address without a project', async () => {
+    const page = await open('/portfolio/portfolio-item');
+
+    expect(router.url).toBe('/portfolio/portfolio-item');
+    expect(page.routeConfig?.path).toBe('**');
   });
 });
 
@@ -117,7 +118,7 @@ describe('No forgotten page', () => {
   it('lists every page of the route table that has a fixed address', () => {
     routes
       .map((route) => route.path!)
-      .filter((path) => path !== '' && !path.includes(':'))
+      .filter((path) => path !== '' && path !== '**' && !path.includes(':'))
       .forEach((path) => expectListed(`/${path}`));
   });
 
@@ -271,9 +272,11 @@ describe('Old addresses forward to the new ones', () => {
   });
 
   it('does not forward an unknown project under the old address', async () => {
-    await expectAsync(
-      router.navigateByUrl('/portfolio/portfolio-item/nope'),
-    ).toBeRejectedWithError(/NG04002/);
+    await router.navigateByUrl('/portfolio/portfolio-item/nope');
+
+    expect(router.url).toBe('/portfolio/portfolio-item/nope');
+    const page = router.routerState.snapshot.root.firstChild!;
+    expect(page.routeConfig?.path).toBe('**');
   });
 
   // An old project name was never an address under the new parent.
@@ -282,6 +285,8 @@ describe('Old addresses forward to the new ones', () => {
       await router.navigateByUrl(`/projects/${name}`);
 
       expect(router.url).toBe(`/projects/${name}`);
+      const page = router.routerState.snapshot.root.firstChild!;
+      expect(page.routeConfig?.path).toBe('**');
       expect(PORTFOLIO.map((project) => project.route)).not.toContain(name);
     });
   }

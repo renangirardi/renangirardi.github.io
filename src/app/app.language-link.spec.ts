@@ -1,10 +1,8 @@
 // Criterion 2 of the `bilingual-texts` Brief: the link to the other language.
-import { TestBed } from '@angular/core/testing';
 import { NavigationEnd } from '@angular/router';
 import { filter, firstValueFrom } from 'rxjs';
 
 import { PORTFOLIO } from './core/content/portfolio';
-import { PortfolioService } from './core/services/portfolio.service';
 import { mountApp } from '../testing/mount-app';
 import { restoreDocument } from '../testing/restore-document';
 
@@ -49,14 +47,6 @@ describe('The language link', () => {
   ];
   for (const [address, text, destination] of rows) {
     it(`reads "${text}" on ${address} and leads to ${destination}`, async () => {
-      if (address.endsWith('/nope')) {
-        // The project page fails to draw once it learns that there is no
-        // such project, as it did before this feature. Keep the answer out.
-        spyOn(
-          TestBed.inject(PortfolioService),
-          'getPortfolioItemByRoute',
-        ).and.returnValue(new Promise<never>(() => undefined));
-      }
       await site.open(address);
 
       expectLanguageLink(text, destination);
@@ -87,14 +77,14 @@ describe('The language link', () => {
     expectLanguageLink('PT', '/pt/resume');
   });
 
-  it('leads from the address the browser still shows after an unknown one', async () => {
+  it('leads from an unknown address to its other-language form', async () => {
     await site.open('/about');
 
-    await expectAsync(site.router.navigateByUrl('/nope')).toBeRejected();
+    await expectAsync(site.router.navigateByUrl('/nope')).toBeResolved();
     await site.settle();
 
-    expect(site.location.path()).toBe('/about');
-    expectLanguageLink('PT', '/pt/about');
+    expect(site.location.path()).toBe('/nope');
+    expectLanguageLink('PT', '/pt/nope');
   });
 
   it('stays on this site at an address that names another', async () => {

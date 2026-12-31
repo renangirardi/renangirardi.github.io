@@ -1,0 +1,108 @@
+.not-found {
+  position: relative;
+  overflow: hidden;
+  padding: 0 max(5vw, 20px);
+}
+
+/* Behind the text. */
+.not-found__illustration {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: clamp(480px, 46vw, 620px);
+  transform: translateX(-50%);
+}
+
+@supports (mask-image: none) or (-webkit-mask-image: none) {
+  .not-found__illustration {
+    mask-image: linear-gradient(
+      transparent 0,
+      var(--color-background) 22%,
+      var(--color-background) 60%,
+      transparent 88%
+    );
+  }
+}
+
+.not-found__content {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(260px, 26vw, 340px) 0 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.not-found__heading,
+.not-found__paragraph {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.not-found__heading {
+  font-size: clamp(40px, 5.2vw, 64px);
+  line-height: 1.05;
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: -0.02em;
+  color: var(--color-text-strong);
+}
+
+.not-found__paragraph {
+  max-width: 46ch;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-text-soft);
+}
+
+@supports (text-wrap: pretty) {
+  .not-found__paragraph {
+    text-wrap: pretty;
+  }
+}
+
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.not-found__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-touch-target);
+  padding: 0 24px;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  /* 24 px, and it grows with the text, which may wrap. */
+  line-height: 1.5;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  color: var(--color-text-strong);
+}
+
+.not-found__link:hover,
+.not-found__link:active {
+  color: var(--color-text-strong);
+  background-color: var(--color-surface-raised);
+}
+
+.not-found__link--main {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.not-found__link--main:hover,
+.not-found__link--main:active {
+  border-color: var(--color-primary-hover);
+  background-color: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}

@@ -86,6 +86,6 @@ A public website, with no login, whose content is maintained only by Renan:
   - `homepage.component.html` line 7 has a value with no attribute name. Fixed by `home-projects`
     (2026-12-30).
   - `app.routes.ts` has no route for unknown addresses, and an unknown project address leaves the
-    project page without data.
+    project page without data. Fixed by `not-found-page` (2026-12-31).
 - `README.md` needs an update with the new site.
 - No dependency on an application or service that does not exist yet was identified.

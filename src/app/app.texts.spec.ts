@@ -39,6 +39,8 @@ const TITLED: [string, Language, string][] = [
   ['/pt/about', 'pt-BR', 'Renan Girardi - Sobre'],
   ['/pt/resume', 'pt-BR', 'Renan Girardi - Currículo'],
   ['/pt/projects', 'pt-BR', 'Renan Girardi - Projetos'],
+  ['/nope', 'en', 'Renan Girardi - Page not found'],
+  ['/pt/nope', 'pt-BR', 'Renan Girardi - Página não encontrada'],
 ];
 
 describe('The site in two languages: texts, titles and marking', () => {
@@ -174,7 +176,8 @@ describe('The site in two languages: texts, titles and marking', () => {
               node.parentElement!.closest(
                 'app-cv-summary > section:first-child, app-cv-skills, app-cv-experience, app-cv-education, app-cv-certificates',
               ) !== null) ||
-            address === '/pt/about';
+            address === '/pt/about' ||
+            address === '/pt/nope';
           expect(languageAround(node))
             .withContext(node.data.trim())
             .toBe(translated ? 'pt-BR' : 'en');

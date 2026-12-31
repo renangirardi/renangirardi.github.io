@@ -1,0 +1,23 @@
+<section class="not-found" [attr.lang]="language.current">
+  <img
+    class="not-found__illustration"
+    src="assets/images/homepage/abyss-eyes.svg"
+    alt=""
+    width="640"
+    height="760"
+  />
+  <div class="not-found__content">
+    <h1 class="not-found__heading">{{ language.text(texts.heading) }}</h1>
+    <p class="not-found__paragraph">{{ language.text(texts.paragraph) }}</p>
+    <div class="not-found__actions">
+      <a
+        class="not-found__link not-found__link--main"
+        [routerLink]="language.address('/')"
+        >{{ language.text(texts.homeLink) }}</a
+      >
+      <a class="not-found__link" [routerLink]="language.address('/projects')">{{
+        language.text(texts.projectsLink)
+      }}</a>
+    </div>
+  </div>
+</section>

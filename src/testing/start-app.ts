@@ -46,14 +46,15 @@ function bootstrapAt(browser: MockPlatformLocation): Promise<ApplicationRef> {
       providers: [
         { provide: PlatformLocation, useValue: browser },
         { provide: APP_BASE_HREF, useValue: '/' },
-        // An unknown address is an error of the router, expected here.
+        // An address the router rejects, such as `/nope(a:b)`, is expected here.
         { provide: ErrorHandler, useValue: { handleError: () => undefined } },
       ],
     }),
   );
 }
 
-// The end of the first navigation: the router's scroll, or its failure.
+// The end of the first navigation: the router's scroll, or its failure, as at
+// `/nope(a:b)`.
 function firstScroll(router: Router): Promise<unknown> {
   return firstValueFrom(
     router.events.pipe(

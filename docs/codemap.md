@@ -1,7 +1,7 @@
 # Codemap
 
 > Index of the codebase, not documentation of it: the code is the source
-> of truth. Updated 2026-12-30 by Artificer (`about-gallery`).
+> of truth. Updated 2026-12-31 by Artificer (`not-found-page`).
 >
 > "Depends on" uses the last folder of a module's path; `blocks` is
 > `src/app/features/components/`. In the `services` row, `utils` is `page-language` and
@@ -35,6 +35,7 @@
 | `src/app/features/pages/about-me/` | About me | content, services, image-gallery |
 | `src/app/features/pages/cv/` | CV | content, services, translated-text, resume-download, blocks |
 | `src/app/features/pages/portfolio/` | Projects | models, services, tag, image-slider, blocks |
+| `src/app/features/pages/not-found/` | Page of an unknown address | content, services |
 | `src/app/` (root files) | Shell | header, footer, pages, content, page-language, translated-text |
 | `src/testing/` | Test entry point, shared helpers | models, services, cv, `src/app/` |
 | `src/styles/` | Design tokens: colors, font, sizes; `tokens.css` is generated | — |
@@ -70,6 +71,8 @@
     to `/projects/this-site` and `/projects/pantry-planner`
   - `/contact` forwards to Home's footer, `/#contact`; contact is the footer
     of every page, not a page
+  - `**`, any other address, an unknown project among them —
+    `src/app/features/pages/not-found/`
 
 ## External boundaries
 - `src/index.html` — loads the Material Symbols icon font from Google Fonts;

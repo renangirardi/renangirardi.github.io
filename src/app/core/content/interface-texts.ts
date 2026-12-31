@@ -41,4 +41,8 @@ export const INTERFACE_TEXTS = {
     en: 'Renan Girardi - Portfolio',
     'pt-BR': 'Renan Girardi - Projetos',
   },
+  titleNotFound: {
+    en: 'Renan Girardi - Page not found',
+    'pt-BR': 'Renan Girardi - Página não encontrada',
+  },
 } satisfies Record<string, TranslatedText>;

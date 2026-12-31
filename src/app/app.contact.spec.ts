@@ -36,6 +36,8 @@ describe('"Contact" in the header', () => {
 
   const project = PORTFOLIO[0].route;
   const pages = [
+    ['/nope', '/nope#contact', '/pt/nope#contact'],
+    ['/pt/nope', '/pt/nope#contact', '/nope#contact'],
     ['/', '/#contact', '/pt#contact'],
     ['/about?x=1', '/about?x=1#contact', '/pt/about?x=1#contact'],
     ['/resume', '/resume#contact', '/pt/resume#contact'],
@@ -191,8 +193,8 @@ describe('"Contact" in the header', () => {
     expect(window.scrollY).toBe(500);
   });
 
-  it('shows the footer at an unknown address, drawing no page', async () => {
-    await site.open('/nope');
+  it('shows the footer at an address the router rejects, drawing no page', async () => {
+    await site.open('/nope(a:b)');
     expect(footerInView()).toBeFalse();
 
     click(link(CONTACT));

@@ -43,8 +43,8 @@ export class ContactService {
   }
 
   private async writeAddress(): Promise<void> {
-    // At an unknown address the router has no page, and going to the address
-    // would draw Home: only the address changes.
+    // At an address the router rejects, such as `/nope(a:b)`, it has no page,
+    // and going to the address would draw Home: only the address changes.
     if (!this.router.routerState.snapshot.root.firstChild) {
       this.location.go(this.address);
       return;

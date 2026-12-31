@@ -56,7 +56,8 @@ function addressesOfRoute(
   if ('children' in route || 'loadChildren' in route) {
     throw new Error(`Cannot list the addresses nested under route "${path}".`);
   }
-  if (path === '') return [];
+  // `**` shows the not-found page, served by the host's 404.html.
+  if (path === '' || path === '**') return [];
   if (path !== undefined && PROJECT_PAGE_PATHS.includes(path)) {
     return addressesOfProjects(path, projectRoutes);
   }
