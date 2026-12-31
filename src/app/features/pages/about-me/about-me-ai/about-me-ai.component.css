@@ -12,13 +12,3 @@
 app-image-gallery {
   display: block;
 }
-
-app-image-gallery + app-image-gallery {
-  margin-top: var(--gutter-desktop);
-}
-
-@media (max-width: 950px) {
-  app-image-gallery + app-image-gallery {
-    margin-top: var(--gutter-mobile);
-  }
-}

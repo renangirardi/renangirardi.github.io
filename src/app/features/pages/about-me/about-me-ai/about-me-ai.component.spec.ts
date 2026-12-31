@@ -22,19 +22,11 @@ describe('AboutMeAiComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render two image galleries with correct galleryImages input', () => {
+  it('should render one image gallery', () => {
     const galleries = fixture.debugElement.queryAll(
       By.directive(ImageGalleryComponent),
     );
-    expect(galleries.length).toBe(2);
-
-    const firstGallery = galleries[0]
-      .componentInstance as ImageGalleryComponent;
-    const secondGallery = galleries[1]
-      .componentInstance as ImageGalleryComponent;
-
-    expect(firstGallery.galleryImages).toBe('about-me-1');
-    expect(secondGallery.galleryImages).toBe('about-me-2');
+    expect(galleries.length).toBe(1);
   });
 
   it('should have a link to Instagram profile', () => {

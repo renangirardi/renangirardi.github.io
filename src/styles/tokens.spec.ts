@@ -74,6 +74,7 @@ const rows: Row[] = [
   ),
   ...across(['textMuted', 'textStrong'], ['controlBackdrop'], 3, 'slider dots'),
   ...across(edges, ['modalBackdrop'], 3, 'around the enlarged image'),
+  ...across(['text'], ['modalBackdrop'], 4.5, 'caption of the enlarged image'),
 ];
 
 describe('Contrast of the color pairs in the token file', () => {

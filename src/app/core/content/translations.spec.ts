@@ -4,6 +4,7 @@ import { listBlankTexts } from '../utils/translated-text/translated-text';
 import { ABOUT_TEXTS } from './about-texts';
 import { APPROACH_TEXTS } from './approach-texts';
 import { EXPERIENCE_TEXTS } from './experience-texts';
+import { GALLERY_IMAGES } from './gallery-images';
 import { INTERFACE_TEXTS } from './interface-texts';
 import { OPENING_TEXTS } from './opening-texts';
 import { PROJECTS_TEXTS } from './projects-texts';
@@ -29,6 +30,7 @@ describe('Texts in two languages', () => {
       RESUME_SKILLS_TEXTS,
       RESUME_SUMMARY_TEXTS,
       RESUME_PDF_TEXTS,
+      GALLERY_IMAGES,
     });
 
     expect(blank)

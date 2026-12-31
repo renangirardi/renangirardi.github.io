@@ -1,16 +1,50 @@
-<div class="container-sec">
-  <div *ngFor="let item of imageGalleryItems" class="col-2 imageItem">
-    <img
-      #myImg
-      id="myImg"
-      (click)="openModal(myImg)"
-      [src]="item.src"
-      [alt]="item.alt"
-    />
-  </div>
+<ul class="gallery">
+  @for (image of images; track image.src) {
+    <li>
+      <button
+        #opener
+        type="button"
+        class="gallery__button"
+        aria-haspopup="dialog"
+        (click)="open(image, opener, dialog)"
+      >
+        <img
+          class="gallery__image"
+          [src]="image.src"
+          [alt]="language.text(image.alt)"
+          width="1024"
+          height="1024"
+          loading="lazy"
+        />
+      </button>
+    </li>
+  }
+</ul>
 
-  <div #modal class="modal" (click)="onBackgroundClick($event)">
-    <span #close class="close" (click)="closeModal()">&times;</span>
-    <img #img01 class="modal-content" (click)="$event.stopPropagation()" />
-  </div>
-</div>
+<dialog
+  #dialog
+  class="enlarged"
+  [attr.aria-label]="caption || null"
+  (pointerdown)="notePress($event)"
+  (click)="closeOnOutsideClick($event)"
+  (close)="returnFocus()"
+>
+  <button
+    type="button"
+    class="enlarged__close"
+    [attr.aria-label]="language.text(texts.close)"
+    (click)="dialog.close()"
+  >
+    &times;
+  </button>
+  <figure class="enlarged__figure">
+    <img
+      class="enlarged__image"
+      [attr.src]="opened?.src ?? null"
+      alt=""
+      width="1024"
+      height="1024"
+    />
+    <figcaption class="enlarged__caption">{{ caption }}</figcaption>
+  </figure>
+</dialog>

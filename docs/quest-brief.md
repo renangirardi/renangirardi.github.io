@@ -21,8 +21,9 @@ A public website, with no login, whose content is maintained only by Renan:
 - Everything in English at the main address and in Portuguese under `/pt`, with a language button
   at the top of every page.
 - Home highlights Dell, Guildhall and Storva, and also shows Pantry Planner and Sticker Story.
-- Projects link to their code where it is public. The Dell page has no internal screens or data,
-  and Sticker Story has no code link while its repository is private.
+- Projects link to their code where it is public. Dell has no page, link, image or code, only text,
+  and Sticker Story has no code link while its repository is private. (Renan, 2026-12-30, during
+  `/quest-forge about-gallery`; it was "The Dell page has no internal screens or data".)
 - The résumé can be read on the site and downloaded as a PDF. Renan presents as Senior Fullstack
   Engineer; his job title at Dell is Senior Software Engineer.
 - About is a short text with his interests, the Cthulhu gallery and the Instagram @ai.cthulhu link.

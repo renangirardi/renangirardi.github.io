@@ -120,12 +120,27 @@ About, built site, checked by a script and by screenshots, 2026-12-30
 rest. No text is cut or overlaps and there is no sideways scroll, also with the
 text of the new sections at 200%. Tab goes through the header to the Instagram
 link and then to the footer's link, each focus outline shows whole, and Escape
-closes an enlarged image. The gallery's images cannot be reached by keyboard
-(`about-gallery`).
+closes an enlarged image. The gallery's images could not be reached by keyboard
+until `about-gallery`.
+
+About's gallery, built site, checked by a script and by screenshots, 2026-12-30
+(`about-gallery`), on `/about` and `/pt/about` at 1280x800, 768x1024, 375x667,
+320x568 and 667x375: Tab goes from the Instagram link through the 12 images to
+the footer's link, each focus outline shows whole and the focused image has its
+full color. Enter and Space open an image as a modal dialog, with the focus on
+the close button; Tab does not reach the page behind, Escape closes it and the
+focus returns to that image. The caption is at least 16.51:1, counted over a
+white page behind the backdrop. With the section's and the caption's text at
+200%, no text is cut, the page does not scroll sideways, and scrolling the
+dialog reaches the whole caption. The gallery has no animation or transition. With real
+key presses from the close button, at 640x360 and 667x300, and at 667x375 and
+320x568 with the caption at 200%, the arrow, Page, End and Home keys scroll the
+dialog and the page behind stays still; it also stays still when the dialog has
+nothing to scroll, at 1280x800 and 375x667. Checked in Chromium only.
 
 ## Screen-reader and keyboard checks
-No screen-reader check yet. Keyboard: the Tab pass above covers the focus
-outline only.
+No screen-reader check yet. Keyboard: the Tab passes above cover the focus
+outline and, on About, opening and closing an enlarged image.
 
 ## Known problems
 Found by reading the code, not by a full review. Decisions are in

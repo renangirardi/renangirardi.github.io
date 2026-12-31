@@ -4,6 +4,9 @@ import { ImageGalleryItem } from '../app/core/models/image-gallery-item';
 export function fakeImages(count: number): ImageGalleryItem[] {
   return Array.from({ length: count }, (_, index) => ({
     src: `fake-image-${index + 1}.png`,
-    alt: `Fake image ${index + 1}`,
+    alt: {
+      en: `Fake image ${index + 1}`,
+      'pt-BR': `Imagem falsa ${index + 1}`,
+    },
   }));
 }

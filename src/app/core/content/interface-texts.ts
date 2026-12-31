@@ -12,6 +12,7 @@ export const INTERFACE_TEXTS = {
     en: 'PT: ver em português',
     'pt-BR': 'EN: view in English',
   },
+  close: { en: 'Close', 'pt-BR': 'Fechar' },
   contactHeading: {
     en: 'Want to talk about work or ideas?',
     'pt-BR': 'Quer falar de trabalho ou trocar ideias?',

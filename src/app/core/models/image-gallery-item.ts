@@ -1,4 +1,6 @@
+import type { TranslatedText } from '../utils/translated-text/translated-text';
+
 export interface ImageGalleryItem {
   src: string;
-  alt: string;
+  alt: TranslatedText;
 }

@@ -155,7 +155,7 @@ describe('The site in two languages: texts, titles and marking', () => {
         expect(contents.length).toBeGreaterThan(0);
         for (const node of contents) {
           // At /pt, four parts of Home are translated so far, at /pt/resume,
-          // five sections of the Résumé, and at /pt/about, three parts. The
+          // five sections of the Résumé, and /pt/about whole. The
           // links of the degrees and certificates have their own language,
           // checked in their specs.
           if (
@@ -174,10 +174,7 @@ describe('The site in two languages: texts, titles and marking', () => {
               node.parentElement!.closest(
                 'app-cv-summary > section:first-child, app-cv-skills, app-cv-experience, app-cv-education, app-cv-certificates',
               ) !== null) ||
-            (address === '/pt/about' &&
-              node.parentElement!.closest(
-                'app-about-me > section, app-about-me-ai [lang]',
-              ) !== null);
+            address === '/pt/about';
           expect(languageAround(node))
             .withContext(node.data.trim())
             .toBe(translated ? 'pt-BR' : 'en');
