@@ -60,7 +60,7 @@
     "karma-jasmine-html-reporter": "~2.3.0",
     "pdfkit": "^0.21.0",
     "prettier": "3.10.3",
-    "typescript": "~6.0.3",
+    "typescript": "~7.1.2",
     "typescript-eslint": "^8.36.0"
   }
 }
